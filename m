@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795969543;
-	b=hQ7UDGL04oxXTY5+zg2PHHszQMhF64RvX+Fd2ybAy3MExBcJBRiqEp9bXqEONEC1YdIi
-	 rw7moz8U+JjFgXQD3sAtEwGp+GHd0VFe0AWDWheLkyZzTYocbbFNIR9yhMFiwZl2R/f0a
-	 zxrTfEIpdiGl3/XklAib0AlcwjZkLtgg7lMyjEe8YA2qNnjZu8IiFz3frR5BDKzwf58bE
-	 FMgmfh9GcR6hTMbgDQrIcip20Zf5dBbLEyxtZjxgS1Ze3TozepA21RPN9M+hErGLnv+db
-	 7KV2FZali0j0m5rZXtfPLBh/0pxnWLFTBlCBM73xjQ7KRgW6fiq6esRNTynoURyPdwQ==
+	t=1795969548;
+	b=5Xh/dxd4PLg3sZHnN+7F9N+5sBAff61YXsSKgCLKH996RyWXaVR3U1Nd5p99xPLoKwes
+	 TMKHfcGyNTdNHczC5Hn7mcBnKbjk39GJ0a3if3wvoSy9Iu4ibKuyQ+x0CK3rxyxZmqJKg
+	 icFuI3+N8+qhh+3+V0dIajcy5eKFl8q+wTybpQziBD9u+RaLOTuRZpMJjju8AglEXPn+c
+	 uXYUOsSV7E7V8l4PTYQ71X8UcDmv9knZ2/HVpSSqbdnzdpAIszpW2PwQONtpkBdZKQQzW
+	 6qv7eHSd0r+hXveoCRQWZwwW2T7VYcnn++7YYeW8wxKyexcnkeT5I9sEZ6TmWFAl0Eg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795969543;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=BsSqFHZDjr//Xtzkgz3/EZbuJNrKugyQ1cVjtR7tl6E=;
-	b=e3Bof4XFOCx1qoF7XQgIoN94h6Qkc3y+pYBdMB4GfrGOMOBoBOQZ7vIJ/SQpayTEom34
-	 HhJD5wV6qCu4C2knnl3E1rRRqPTCAn2/GlimMoLqR/bRp9fdwWdgR3loqlX9dM4/qa4QK
-	 bP3YURgrOQOXseAawu8bJ2OrR1isoc/XdcVvAC0fxERPiFFXDyPOTiJma2xr3uBNbmy46
-	 woEXqJDnA+dd6hBoh1IY5naNB6SrY8p14w9vnE/pD5LNCyLHC5084x5xwuIyITlLK2iu/
-	 avRxIXRvg58mIXEfO3bt2WfooNanfyBEg+Z4wYpmFbgj6PFT8c3rtE8msSaoPUvrH3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969548;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MErQwMYEiCHiZD2cgtQJvIswWMmVcXIutqdVABBz72U=;
+	b=tqXm7FUGrrCjjq/C201nRVgMNElZggei0vfVmzt2o+kGOrPDeux+xXD/Z2HVxxOXYMVS
+	 n8z3NasJK4qgY1tX/2C+dmYe6yDhCAL27ow/aiS/jI6ipXr0v7Vfkxnqrz9SQlYJHqwrA
+	 +RWOrpKbwbRN5t+zY72ih3w2gatjLijZ2bbcMSVZJVoPKA9Ng1cuxF8mQXfdRvzY+sbCV
+	 F79N1mxpel9BDRjIF+xs4lj2Sr/iaptCGlcG5y+x4w1O9Al80PDzhmlYJNdFLPhwB2kUt
+	 jNfR6IAWKdk+NIjsrQR35j2W3AaxnNjt/Q6QKNXQtACq8POJAPNODNSZCWo0aiLehoQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LpjWATIr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XevIHUuM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB85606A323;
-	Sun, 29 Nov 2026 16:25:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B3D606A31C;
+	Sun, 29 Nov 2026 16:25:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LpjWATIr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XevIHUuM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795969543;
-	b=Qj1ccDicZJUqBnFRAqkr86ROZlmKseKdx6f1eVRFrbjK3Ldk/beiMslcCHHW1UhaPS+n
-	 ODWc3jyUQqE7Y7KlhdBsGbz+ysBWRkDGeXTEFhBbK7bJchQYsW7sruBzEA8ORn+aK4DOh
-	 aQhJQxnJZgnQ6I4Wimj5C3l5D8RCCollqmUjiCgDEvQ2bH39B9JiEFNiygMJJc0zUjJ2T
-	 PEWHaOKfRNNHpiBgrKl4Cxk6THHQavZi5SxcGIhmKwk/PInUVMddjU5k9k0f+TsMHdsir
-	 nv6P3OUnCUiUZRQoUomA98LQ+R4Mnul6a5aZxdYeuHXT98YtYz8n3unwiIKmMXxHqIw==
+	t=1795969547;
+	b=yQz8irXbRY1/dlLMdOAUkdjf6SulbhjgF6qucTaIZeBwqwfnxbG6PPNGMiIbQY7l6XNp
+	 v+1Fic2KCiygObCeWjqBrTLhfTsy6R8I/6ix4uIOe1reS19rkDITEGg5KB8J3OHvRJ1s9
+	 63KC5VKd3YIyz/YbKbxW9Rr+cDqUvctv3zptDxKYikfWd+PVOnEwAjAoU4ujaY5PchX0T
+	 eWA1tuyVpR2k5IpDhAU/ViPJ8/XqCKpqxHjQGTrE2ORwnke+ejgo1EBxc+WCDoZlhhjMx
+	 tll3FfZpQQqMWLK/3MCqbNWubKYmo5YRNji1YbtZLEmDzM11SMaGZQiPHyvbhmqVa1A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795969543;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	c=relaxed/relaxed; t=1795969547;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=BsSqFHZDjr//Xtzkgz3/EZbuJNrKugyQ1cVjtR7tl6E=;
-	b=CkmPIY6t6ao58yyh6uijdUuCl/or/f0Mh/RWNsU68JnKipErU9E1U10LAWOkNpm0RBcI
-	 Pz6a3Vk3+lF4CZjWbKIaV2pECy3ecepZ8cWaphMwqhnRXM4XEV7dJ+Fg4qMNh3wXmwJJa
-	 n1hQTd587tYtCwu7GGODlBe61kua5qwZEh6SUTg6bX/xzqgNrdHg25vA4jqNGhf3sd1sX
-	 B5gVo2AJRw610h57OMnrf2FYDiyYXpD2HBFU+WSEQW4Lk/NGRf414TOLKatwFe97FvkeF
-	 eZo5YufjiHY7p7SmHJXl0/ucGyTu8Mhsc0qhrsPPehAqE01+xyQSF3Ugd9Eg93CktuQ==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MErQwMYEiCHiZD2cgtQJvIswWMmVcXIutqdVABBz72U=;
+	b=TDO1l7mx6/gIHYhdEiCwe0mW+f/meZOOSyxmJuGzvx7wuLRVA7qZpbVkalqBIZCnDs1+
+	 Kf6dzRNRfnLWc5WaU6RZqWYSNnTpRMOg8c/3SwhB0HtPhre0raMJrTuBLdrh2T9nRgff0
+	 48WftUy7wKfPrxmm0bekn4v2tcei2Kco93O/GAN54dN8a31xfUmiRW7RVZdBL7s3fXtFM
+	 XTZqCd9Q16NMQSDqSrCjjMEXXfxb523dO+kBIdTP8v6TlF9sEf1McSRxC7KT1EKJqgyKa
+	 /zRwyAMDZp/9WHr0psG/SiL6HD5TRz5y/b69SIf43/Rsjta1b06Q6IvqshESGgQ4toA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 69D7D1F00923;
+	by smtp.kernel.org (Postfix) with ESMTPS id 84D871F00925;
 	Sun, 29 Nov 2026 16:25:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795969542;
-	bh=BsSqFHZDjr//Xtzkgz3/EZbuJNrKugyQ1cVjtR7tl6E=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=LpjWATIrLZaqpaIR5SDtRach+5jwqMhifeecpjHOFP4YGPIkQ+dwc0qCCfkbblzEJ
-	 9GMETCtimwC1Oh2tkxADudW2I4acyrZCXSCFVHMggmHZxQCPnPhGmRe9bQN6s3vEZ9
-	 yGkCvI1ScXZAzdiNayW8Vo3gWGrQXA+2kKdoiPN/+JG92MksPhQd1mhx8aKuUB+QXK
-	 CFlXjTmHb3ERxGa8kqyBWqWMFGv/3pSaLCq9aYjEPurhBUEcNX01fF0Ljx0eZR2VX7
-	 LWgoMX3fO4Qk9ldVUWcPH3ktOK3VOfCdLmWVGjItMa3oBjS76INS1cvBUgtQdIQnXv
-	 NA4mkaYgfnbPg==
+	s=k20260515; t=1795969547;
+	bh=MErQwMYEiCHiZD2cgtQJvIswWMmVcXIutqdVABBz72U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=XevIHUuMDXixHDEDGBBSQKwHeBZ92HEuZoLYm8jKTF5wncclBKTNbzcozyWM806RS
+	 v2+qzjZva+L+vo36V9ueDoE53heO4K8LZ5/G4SLJggk8Jrc8ZsBM4Z+a+48SZSe6+3
+	 +6I+Iq6nZ/+JElOdsbqF3Tbgk/0oHbULxomsgm1icpIcfSnbWQ5SqNplyjtRwNbdD7
+	 rlNDicUu7gCc9CX/7XHuxCMM8ueXcY6+bkP7KQinO0RbnKB7aGUup22apX3IncnnOq
+	 GuXfI0qJqTi9/cIAqSx6kx0cy07pBQ4o7dtpxHfCnqMdDJOTjK4V1IZgh93GoghniV
+	 Idw7g2XiqvWvA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BEA4F4E516;
-	Sun, 29 Nov 2026 16:25:35 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 11D034E51A;
+	Sun, 29 Nov 2026 16:25:36 +0000 (UTC)
 From: Joas Antonio dos Santos via B4 Relay <devnull+joasantonio108.gmail.com@kernel.org>
-Subject: [PATCH net v4 0/2] nfc: st21nfca: fix SE APDU request race
- condition
-Date: Sun, 29 Nov 2026 16:25:35 +0000
-Message-Id: <20261129-st21nfca-v2-v4-0-7d18b104ad46@gmail.com>
+Date: Sun, 29 Nov 2026 16:25:37 +0000
+Subject: [PATCH net v4 2/2] nfc: st21nfca: prevent double completion of SE
+ APDU request
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -85,95 +84,112 @@ List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAP9RDGsC/22NQQrCMBBFryKzNpKZtjG68h7iIiSTNmBbSUpQS
- u9uyKqCMJv/P+/NColj4ATXwwqRc0hhnkpojwewg5l6FsGVDCRJIUot0kI4eWtEJuFb23mtkFt
- UUIhXZB/e1XaHiRd4lHIIaZnjp37IVKe/snJSkEP2znfGdfrWjyY8T3Yeqyc3Oxbpl20KazWeJ
- ZG6sMQ9u23bF0XWoUznAAAA
+Message-Id: <20261129-st21nfca-v2-v4-2-7d18b104ad46@gmail.com>
+References: <20261129-st21nfca-v2-v4-0-7d18b104ad46@gmail.com>
+In-Reply-To: <20261129-st21nfca-v2-v4-0-7d18b104ad46@gmail.com>
 To: david@ixit.cz, krzk@kernel.org, joasantonio108@gmail.com
 Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
  linux-kernel@vger.kernel.org, horms@kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795969535; l=3074;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795969535; l=3220;
  i=joasantonio108@gmail.com; s=20261031; h=from:subject:message-id;
- bh=UHQEKDG+zDXlSglJZcRIuqsZukpW1gTKpNR53sSUBxk=;
- b=3LJSQlTVTyu7U4xVc462Xe8G2qGSexXZCgvEWvs9kOWWnyTeSRsOHjefvzdJ4gw/69CqPipx4
- WQxW43rEH2iDVyIdYzkTjtfa6WSZc5e0hcoYa6z0bYz8waa0izH0L1Y
+ bh=pD6itiUASKDLB1kcs4yFpVu4eTLyxU6GaTSomgb5dQE=;
+ b=NmvA1Yfcp9pUiEPmNSdAhTNb0QW/4tPj5+GT4cnYxZqjdh279jLHvZBm7SFho/fY9kUTRw79E
+ Ofu0NiXAOpaCYOqSwqsRqoNcvGvrKE6DqC2D90X1KOY2YWBnQz3RcZ2
 X-Developer-Key: i=joasantonio108@gmail.com; a=ed25519;
  pk=ZxAznJT/FcPPdzLrDDFJQm4LLjjHVGBBqDSG3TXS23w=
 X-Endpoint-Received: by B4 Relay for joasantonio108@gmail.com/20261031 with
  auth_id=1371
 X-Original-From: Joas Antonio dos Santos <joasantonio108@gmail.com>
 Reply-To: joasantonio108@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The BWI timeout work and the EVT_TRANSMIT_DATA handler can both
-complete the same SE APDU request.  The callback frees its context, so
-the second completion is a use-after-free followed by a double free.
+From: Joas Antonio dos Santos <joasantonio108@gmail.com>
 
-  1/2: Add a spinlock around bwi_active, cb and cb_context in the
-       paths that use them.
-  2/2: Use the lock to complete a request only once and to reject
-       overlapping requests.
+Use the spinlock added in the previous commit to prevent completing an
+SE APDU request more than once.  Without this, the timeout work handler
+(st21nfca_se_wt_work) and the EVT_TRANSMIT_DATA event handler can both
+invoke the callback for the same request.  The callback frees its
+context, so the second call is a use-after-free followed by a double
+free.
 
-The series is build-tested only (W=1, arm64); I do not have the
-hardware.
+Check bwi_active under the lock in both completion paths and only
+complete a request that is still pending.  A response that arrives
+after the timeout still gets its EVT_SE_END_OF_APDU_TRANSFER, as
+before, but no callback.
 
-Not addressed here, all older than this series and pointed out by the
-Sashiko reviews of v2 and v3:
+Also reject a new SE APDU request in st21nfca_hci_se_io() with -EBUSY
+while one is in progress, instead of overwriting the callback and
+context of the pending request.  The callback is not called in that
+case, so free the context like the -ENODEV path does; nfc_se_io() does
+not free it once the driver has been called.
 
-- st21nfca_se_deinit() can leave bwi_timer armed when info is freed
-   (it runs before nfc_hci_unregister_device() and only deletes the
-   timer when bwi_active is set), and it drops a pending request
-   without completing it.  The remove ordering needs its own patch.
- - EVT_TRANSMIT_DATA carries no request id, so a response that arrives
-   after its request timed out can still be taken for the answer to the
-   next request.
- - When nfc_hci_send_event() fails in st21nfca_hci_se_io() the request
-   stays pending until the BWI timeout completes it with -ETIME.
- - drivers/nfc/st-nci/se.c has the same double completion.  I will send
-   a separate patch for it once the approach here is agreed on.
+Found by code review.
 
+Fixes: 2130fb97fecf ("NFC: st21nfca: Adding support for secure element")
+Cc: Simon Horman <horms@kernel.org>
+Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
 ---
-Changes in v4:
-- 1/2: st21nfca_se_deinit() takes se_lock around its read and clear of
-  bwi_active (Simon Horman).  The teardown ordering itself is still left
-  for a follow-up.
-- Link to v3: https://lore.kernel.org/r/20261112-st21nfca-v2-v3-0-c81702269e01@gmail.com
+ drivers/nfc/st21nfca/se.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-Changes in v3:
-- 2/2: free cb_context when a request is rejected with -EBUSY; it was
-  leaked (Sashiko).
-- 2/2: still send EVT_SE_END_OF_APDU_TRANSFER for a response that
-  arrives after the timeout, as before the series; only the callback is
-  skipped (Sashiko).
-- 1/2: comment on what se_lock protects (checkpatch), commit message
-  no longer claims every access is serialized.
-- Rebased on v7.4-rc3+, target tree added to the subject.
-- Link to v2: https://lore.kernel.org/r/20261110-st21nfca-v2-v2-0-cf9102b314cb@gmail.com
+diff --git a/drivers/nfc/st21nfca/se.c b/drivers/nfc/st21nfca/se.c
+index 3726b00b7580..33882f873909 100644
+--- a/drivers/nfc/st21nfca/se.c
++++ b/drivers/nfc/st21nfca/se.c
+@@ -228,6 +228,12 @@ int st21nfca_hci_se_io(struct nfc_hci_dev *hdev, u32 se_idx,
+ 	switch (se_idx) {
+ 	case ST21NFCA_ESE_HOST_ID:
+ 		spin_lock(&info->se_info.se_lock);
++		if (info->se_info.bwi_active) {
++			spin_unlock(&info->se_info.se_lock);
++			/* The callback is not called, see the comment below */
++			kfree(cb_context);
++			return -EBUSY;
++		}
+ 		info->se_info.cb = cb;
+ 		info->se_info.cb_context = cb_context;
+ 		info->se_info.bwi_active = true;
+@@ -269,6 +275,10 @@ static void st21nfca_se_wt_work(struct work_struct *work)
+ 						se_info.timeout_work);
+ 
+ 	spin_lock(&info->se_info.se_lock);
++	if (!info->se_info.bwi_active) {
++		spin_unlock(&info->se_info.se_lock);
++		return;
++	}
+ 	info->se_info.bwi_active = false;
+ 	cb = info->se_info.cb;
+ 	cb_context = info->se_info.cb_context;
+@@ -383,6 +393,7 @@ int st21nfca_apdu_reader_event_received(struct nfc_hci_dev *hdev,
+ 					u8 event, struct sk_buff *skb)
+ {
+ 	int r = 0;
++	bool active;
+ 	se_io_cb_t cb;
+ 	void *cb_context;
+ 	struct st21nfca_hci_info *info = nfc_hci_get_clientdata(hdev);
+@@ -395,6 +406,7 @@ int st21nfca_apdu_reader_event_received(struct nfc_hci_dev *hdev,
+ 		cancel_work_sync(&info->se_info.timeout_work);
+ 
+ 		spin_lock(&info->se_info.se_lock);
++		active = info->se_info.bwi_active;
+ 		info->se_info.bwi_active = false;
+ 		cb = info->se_info.cb;
+ 		cb_context = info->se_info.cb_context;
+@@ -405,7 +417,9 @@ int st21nfca_apdu_reader_event_received(struct nfc_hci_dev *hdev,
+ 		if (r < 0)
+ 			goto exit;
+ 
+-		cb(cb_context, skb->data, skb->len, 0);
++		/* The request may have been completed by the timeout already */
++		if (active)
++			cb(cb_context, skb->data, skb->len, 0);
+ 		break;
+ 	case ST21NFCA_EVT_WTX_REQUEST:
+ 		mod_timer(&info->se_info.bwi_timer, jiffies +
 
-Changes in v2:
-- Use a spinlock instead of plain bwi_active flag checks (Simon Horman).
-- Split into two patches: locking, then the completion fix.
-- Set bwi_active before mod_timer().
-- Copy cb/cb_context under the lock, call it after unlocking.
-- Reject overlapping se_io requests with -EBUSY.
-- Drop the Assisted-by trailer.
-- Link to v1: https://lore.kernel.org/r/179332800288.52644.8728400883396719965@gmail.com
-
----
-Joas Antonio dos Santos (2):
-      nfc: st21nfca: add spinlock to serialize SE APDU request state
-      nfc: st21nfca: prevent double completion of SE APDU request
-
- drivers/nfc/st21nfca/se.c       | 48 ++++++++++++++++++++++++++++++++++++-----
- drivers/nfc/st21nfca/st21nfca.h |  2 ++
- 2 files changed, 45 insertions(+), 5 deletions(-)
----
-base-commit: 9d66f26fefacebfeed15de31c1123451a17ff119
-change-id: 20261108-st21nfca-v2-f4c5f861e416
-
-Best regards,
 -- 
-Joas Antonio dos Santos <joasantonio108@gmail.com>
+2.43.0
 
 
