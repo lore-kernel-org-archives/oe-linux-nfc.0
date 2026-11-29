@@ -1,57 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795875222;
-	b=LRQ2f6xUQf/IyiE2ZbFTcny2v6CuihwdOXgTrTb/eE8PBTfg2ktE77hncL7ispkADJVT
-	 QSAUhPa6fNJ6JCH/NPvZK1uuOxpazSt1NVi1ndwL1vxnt8ekiXiaxBq09oZTltp+fA7SH
-	 Jrx9l40PpiAkUa+a2WX7UbJ5N8Cb/DaaVHSn/IGLsBUyUR3PGynhTtH+JP/GC2w72Za5H
-	 jKgqquefIbwC9d6zdx+RjXkJPGg+8yq1Zh6IF7fvIeDrKznflpC9TyRRvpyn/6/Lq8AeL
-	 d5CQGjEeQr4T9z8+uk8L/N2LJWS8ZkOYWxjgSnX/187QejGbgo+jCSjAURM2h35u29A==
+	t=1795962269;
+	b=1Xl4CmN1X42v7XiO8vissfdLp/v7WgSkuxEA/1IpvP5kZdGMOvgSAUkJpyL28vwfhPZr
+	 e9OdBeys/UAD18nJErzfjwd+VYhY80uPPtwPL6M04Q8yW9PH+b+6ix5xM34aSCl8cd55j
+	 3sBVyChJAQzISpbaku8zwoJORTkGMebJP4yw82NGYKr0KvtwO1IV6BJw1PRr5dVTaeP6A
+	 JTOPpFl5HxHtWcr3T3AjtcPOLZsM26K/tDF2OmyQl7xD5W1Ngwxi+pM7aVV6LPxG1sxX3
+	 0E2Bq14PetGAIwFNrh5tTnA6lJMPEPiow3i+YWkCFKZBqSDp0i82pjhkAM2YgT0K71A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795875222;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LsodqXcZa0UHB181ZZOcveL5yhIK0evm2ZkAitBAPEI=;
-	b=2i/sgJZ28lDvzKTngs6w15jskmvwvd6qRApm34ST2RH6jzDyVn7n93LqgHXNElej/MW+
-	 /TsmEDfHkVJHQPwIdzKmVErCqTLwJrPoUZdUFZn6p45ZxiQpFSjhpkQn1BazyHbHzXYCt
-	 4Fj7ensOX7/jtbUP7ypbKdp8ToY4CdIS8rCfWVIR8OlAD4zwsn8/5tkQb6LjabtnSF8d7
-	 OtZNfCEsLhfjAbBq/E4yuxRS0jgYO+m7hcmXN2iCdL6UExNIoY+NuMhCCYHiPsYD/CB28
-	 ZhPlr7hs46rH57stgr6dhgIDL47b89J0dSxpirpuXBxdTQl+RCCcT0OMztXpX5QhC7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795962269;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=eqLg2H4/Tf/Vbltle5aE9vABgi3SNh7y9jE7w2tnPqA=;
+	b=pwA9rf9lCGiduyFmZClgeGQ5fd0n+C+OgGJYo+7FOZzYG5sfsePx4vq1he8RGLg21Ds5
+	 CtdT7pwogQ08nzPOQAIV5fgyJplnFxGdb4vjhTKuiSFZOkdy354ahZVXhyB+ljHyNaOfF
+	 jCWHI03M+W4z72DxgbAFY1GxOmxFJHW133wfVb8GzFmIZTLzWu+bbT+mYbGd+K+b6sDNr
+	 6IDiSCQuu6toPfvYP402ugqK8GoCdMm0HfY7P30jPbGAlOhdGr+evTpry4x5p4Qo71Xap
+	 B8ntWcAcLO/6Pf3l2grqVltqrJvo+zRW6v8pJOJO6+FfZLm441HSJBW2Z3JCc358Wkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nW0MJA8y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pMuKOtHk;
+	arc=none smtp.remote-ip=209.85.219.69
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7542B606A325;
-	Sat, 28 Nov 2026 14:13:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 013E3606A31C
+	for <oe-linux-nfc@lists.linux.dev>; Sun, 29 Nov 2026 14:24:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 013E3606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nW0MJA8y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B08D11F00898;
-	Sat, 28 Nov 2026 14:13:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795875222;
-	bh=LsodqXcZa0UHB181ZZOcveL5yhIK0evm2ZkAitBAPEI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nW0MJA8yt2Oq/PvWfW02oRhwcCr6slMH2qkxLs/c87z+kZ+VbtNIirAJlaOfj24uG
-	 ySvqjy76mfruqnOA8TEusfSXVVf6ekSBzkgXHLAF/PUx6MzOYe6COsCkVFz3kX3EBi
-	 l2ZPZkVJW7Xrk4YQIn0qJ4JHVqIvSSuZ513tsgWCHtC5KMeWk8SoWcJZ2dLFCSSSah
-	 T62Twp37bPzs3jQg7l68tuR0AFSPaHiJvlP8xJZQmLDe+PqAj33T25t5pwssUzZbeU
-	 CZW49Nk9FNCrT8xDwCcJDgzYUyZooc0K9jb5/vIdBsjOQA7UStUU0/aISYJS7tW1Ht
-	 4w1CsJ0Du6Ecw==
-Subject: Re: [PATCH v5 5/5] nfc: preserve NCI data status error codes
-From: netdev-bot+sashiko@kernel.org
-To: luob87709@gmail.com
-Cc: oe-linux-nfc@lists.linux.dev, johan@kernel.org, david@ixit.cz,
- kuba@kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Sat, 28 Nov 2026 14:13:41 +0000
-Message-ID: <179587522130.3135.16484405009456028236@kernel.org>
-In-Reply-To: <20261127134029.1813-6-luob87709@gmail.com>
-References: <20261127134029.1813-6-luob87709@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pMuKOtHk
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-92125693bc6so187988026d6.1
+        for <oe-linux-nfc@lists.linux.dev>; Sun, 29 Nov 2026 06:24:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795962268; x=1796567068; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eqLg2H4/Tf/Vbltle5aE9vABgi3SNh7y9jE7w2tnPqA=;
+        b=pMuKOtHkkBLrBFHSgolhYyik9E0hU6Pf8cEKaJTc3LYE8wp95LPnJ7ty8D0oFnNcOb
+         aUphPZyiKtO0ecppwEU5XKpfaUMUpiZOM6vBhdZTYgNMuiaUtS0j46TS3Df8ASoCbPsS
+         VWea/ieNoA/Pn8BYXEqlFet4te6ed0AQyBiku2/2LQjt9a8nv/PmOwXhOGGp7SJTMv0Z
+         hkYOKO0ys5Px4omooreRBy3Q8TZkim+iQLGHxA89XfnWC2Tbz2mhOb7zLqhYAliUnw6X
+         YmJiEwRt9ChER9g+dIXKX3rPcttCDRKIjV26F0Nk8+mRfEskzp+m2/i2njObK1lG9o4G
+         ASOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795962268; x=1796567068;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eqLg2H4/Tf/Vbltle5aE9vABgi3SNh7y9jE7w2tnPqA=;
+        b=QXOguoEXlZV1W8U4ODxh4LBdQsyaqB5NB+94vnJ6piER3LquZ/56CDr/cJ3ZmKIxUO
+         792pe2F1INceCPPBNWLtOyNTH3AFaYvZeSjF4MziTgaDApoZLgI4YGiKOcvZQxWe7ES0
+         t0tPrckRrLI6XZncT500nlkli2FbLaRqZngvZwknoQsFUO6Kxry7nq7ali+jAxovUd6Q
+         AJvarN2Jb66DICaqKpwj65uFeqNpxF5KkAbLw4/CqKHqbw/4wRpCBg97ow/m9G23pNaZ
+         mHBSCweODlWq8SHLu6ua/8aFRKMXEHnuqVgVu+wbqzS4UAEs9by4Ip1TZ1Z/SF4MuB4V
+         elNw==
+X-Gm-Message-State: APuU4Z9wzt1X1NVTJ9DgK6uMivkUf2seA6VEYPTMT01u7v+EZ+wUlfZs
+	0+6E2a/PpLMQ/j7/bRecCHOPHF7tLPSOuTQOcbXrjnWg/6qdpOF0kgxSJKfcb3WMYCpGiABzn8X
+	Jg/7h0SO1YA==
+X-Received: from qvbne1.prod.google.com ([2002:a05:6214:4241:b0:921:1d17:172e])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:3d01:b0:921:6588:53ef
+ with SMTP id 6a1803df08f44-92165885458mr361090096d6.27.1795962267776; Sun, 29
+ Nov 2026 06:24:27 -0800 (PST)
+Date: Sun, 29 Nov 2026 09:24:26 -0500
+In-Reply-To: <20261123023548.3351531-2-piyus@iiitd.ac.in>
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -60,121 +76,73 @@ List-Subscribe: <mailto:oe-linux-nfc+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261123023548.3351531-1-piyus@iiitd.ac.in> <20261123023548.3351531-2-piyus@iiitd.ac.in>
+Message-ID: <willemb.360aecefa3166@google.com>
+Subject: Re: [PATCH net 1/3] net/nfc: llcp: fix the 16-bit truncation that
+ overruns the SNL response skb
+From: willemb@google.com
+To: Piyus Kedia <piyus@iiitd.ac.in>, David Heidelberg <david@ixit.cz>, netdev@vger.kernel.org
+Cc: oe-linux-nfc@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Kapil Vaswani <kapil@presceralabs.ai>, Piyus Kedia <piyus@iiitd.ac.in>
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Piyus Kedia wrote:
+> nfc_llcp_allocate_snl() accumulates the allocation size in a u16 while the
+> length it is given is a size_t:
 
-Low priority / nit picks for your consideration:
+> 	u16 size = 0;
+> 	...
+> 	size += tlv_length;
 
-- [Low] The commit message understates how userspace sees the bug.
-- [Low] In nci_nfcc_loopback_cb() (net/nfc/nci/core.c), the `else
-  nci_req_complete(ndev, NCI_STATUS_FAILED);` branch for err > 0 is dead…
+> 	skb = alloc_skb(size, GFP_KERNEL);
 
---
+> nfc_llcp_recv_snl() builds one SDRES TLV for every SDREQ TLV of a received
+> SNL PDU and passes the total as tlv_length.  Each inbound SDREQ costs  
+> three
+> bytes - type, length, tid - and each SDRES it produces is four, so the
+> total
+> is four thirds of the PDU and about 48 KiB of SDREQs drives it past 65535.
+> The sum then wraps, alloc_skb() reserves a fraction of what is needed, and
+> nfc_llcp_send_snl_sdres() puts every entry of the list into it anyway:
 
-nfc: preserve NCI data status error codes
+> 	hlist_for_each_entry_safe(sdp, n, tlv_list, node) {
+> 		skb_put_data(skb, sdp->tlv, sdp->tlv_len);
 
-The patch changes the status parameter of nci_add_rx_data_frag() from __u8
-to int. Before, the negative errno from nci_to_errno() was truncated into
-an unrelated positive value. With the change, the original errno reaches
-nci_data_exchange_complete() and the AF_NFC raw socket.
+> skb_put() runs out of tailroom and trips skb_over_panic().  With 16400
+> SDREQs the accumulated length is 65600, which truncates to 64:
 
-> For userspace AF_NFC raw sockets, this corrupts the reported error: for
-> example, an NCI status error mapped to -EBUSY (-16) is truncated to
-> 240 and negated to SO_ERROR=-240 instead of reporting EBUSY (16).
+>    skbuff: skb_over_panic: text:... len:382 put:4 head:... data:... tail:0
+>    kernel BUG at net/core/skbuff.c:215!
+>    RIP: 0010:skb_over_panic+0xcd/0xd0
+>     skb_put
+>     skb_put_data
+>     nfc_llcp_send_snl_sdres
+>     nfc_llcp_recv_snl
+>     nfc_llcp_rx_skb
+>     nfc_llcp_rx_work
+>     process_scheduled_works
 
-[Severity: Low]
-Should this paragraph also describe what recv() returns on the raw socket
-before this patch? The wrong SO_ERROR value doesn't seem to be the only
-symptom userspace sees.
+> Hold the size in a size_t so the value that reaches alloc_skb() is the one
+> the caller computed.  A request that large may now fail the allocation
+> instead, which the existing IS_ERR() path in both callers already handles.
 
-With the old __u8 parameter, -EBUSY arrives as 240 and gets passed down
-this path:
+> How this was found: by AI-driven fuzzing built on top of syzkaller.  Its
+> analysis was then checked by hand against the code, the fault was
+> reproduced
+> on net.git main under KASAN, and the patched kernel is clean on the same
+> reproducer with ordinary NFC LLCP traffic unaffected.
 
-nci_add_rx_data_frag()->nci_data_exchange_complete()->
-  rawsock_data_exchange_complete()->rawsock_report_error()
+> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 
-net/nfc/rawsock.c:rawsock_report_error() {
-    ...
-	sk->sk_err = -err;
-    ...
-}
+For all three patches in this series:
 
-That stores -240 in sk_err. On the next recv(), sock_error() returns
--xchg(&sk->sk_err, 0), which is +240.
+https://patchwork.kernel.org/project/netdevbpf/list/?series=1219102
 
-__skb_recv_datagram() only retries on -EAGAIN, so it returns NULL with
-*err = 240. rawsock_recvmsg() then returns that value as is:
+Patches targeting net must include valid Fixes tags; please add Fixes tags  
+to all three patches, include a cover letter for the series, and CC the  
+maintainers listed by get_maintainer.pl before respinning.
 
-net/nfc/rawsock.c:rawsock_recvmsg() {
-    ...
-	skb = skb_recv_datagram(sk, flags, &rc);
-	if (!skb)
-		return rc;
-    ...
-}
-
-So userspace sees a successful read of 240 bytes with nothing copied into
-its buffer, and 240 can be larger than the buffer it passed in. The other
-mapped statuses behave the same way: -EBADMSG gives 182, -EPROTO 185,
--ETIMEDOUT 146, -ECOMM 186 and -ENOSYS 218.
-
-The code change fixes this path as well. Could the commit message mention
-the phantom read so stable maintainers can see the full impact?
-
-> diff --git a/net/nfc/nci/data.c b/net/nfc/nci/data.c
-> index 3bbebb9505545..4a2326a337649 100644
-> --- a/net/nfc/nci/data.c
-> +++ b/net/nfc/nci/data.c
-> @@ -213,13 +213,11 @@ EXPORT_SYMBOL(nci_send_data);
->  
->  static void nci_add_rx_data_frag(struct nci_dev *ndev,
->  				 struct sk_buff *skb,
-> -				 __u8 pbf, __u8 conn_id, __u8 status)
-> +				 __u8 pbf, __u8 conn_id, int err)
-
-[Severity: Low]
-This isn't a bug, but with this change the err > 0 branch in
-nci_nfcc_loopback_cb() can no longer run:
-
-net/nfc/nci/core.c:nci_nfcc_loopback_cb() {
-    ...
-	if (err) {
-		kfree_skb(skb);
-		if (err < 0)
-			nci_req_cancel(ndev, -err);
-		else
-			nci_req_complete(ndev, NCI_STATUS_FAILED);
-		return;
-	}
-    ...
-}
-
-The else branch was added in the earlier commit "net/nfc: fix skb
-ownership on data exchange errors". At that point, the truncated status
-coming out of this __u8 parameter was the only source of positive err
-values.
-
-After this patch, nci_add_rx_data_frag() passes only 0, a negative
-nci_to_errno() value, or -ENOMEM. The other callers of
-nci_data_exchange_complete() pass -ENODEV, -ETIMEDOUT or -EIO.
-
-Could nci_nfcc_loopback_cb() be simplified to always call
-nci_req_cancel(ndev, -err) when err is nonzero? Leaving the positive
-branch in suggests that positive NCI status values can still arrive there.
-
->  {
->  	int reassembly_len;
-> -	int err = 0;
->  
-> -	if (status) {
-> -		err = status;
-> +	if (err) {
->  		kfree_skb(ndev->rx_data_reassembly);
->  		ndev->rx_data_reassembly = NULL;
->  		goto exit;
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127134029.1813-1-luob87709%40gmail.com
+Also do not play games with the In-Reply-To. Use a Closes: (or Link:) tag  
+to point back to bug reports.
