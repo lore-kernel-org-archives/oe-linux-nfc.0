@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043773;
-	b=QiKUK+cX4GvCX3mIq3ri/u5sVFKYdNiamg3uqMX28dCECCqcayUxcLpncvhbfPEvuEWh
-	 TG0A8pjIx2swH8vNaQ5iMktfMoXv7az6KEiD4oKReOtauIOC/J0b9nT8dAQd3WVEEtH4q
-	 ad5Ttey9qdicegmTKV2CXrEJjVJo4ep3YIzcOapojKwCXIxS1wdcTgkhtUO2Fwr2lDW0C
-	 stxIFONpLv+tNh9lzJPih8MIJT5ppGs67JqrIrOFQY2XljhN80OWJZTNEXrb+lpLkbfrf
-	 Rivso5N6jtNh5LRmv9ffcMi4yT+33n7+Le6BeOQdGlDEJbyf1a/4G6D9GkIUkPyUKGA==
+	t=1796043779;
+	b=jmHyhNnFs1rh2ce/yaFSHcJbgyw/bv3cYpJGJLR1I4k4SM9jM+HTLynkkYQwT8Snantr
+	 r6CyDKheJmB4HoFi24MpsaCklNM+3quCAUvk3lmt2gPUiMJjzQOdKaMtYJWkLp9+Lb956
+	 tdVy3OwJmTcOwvNFr2+vyVT1n9wgNttPSvU7lpdxJTtD8nD4enr+t2fEcU0g7aPiE/n+e
+	 CC3QVembTOUSVrCXIpAlAh4pDEqUY0f2ly2BOJypfBxq3XYgyoUzour6J9wD51HPqqvih
+	 UOppVSa0IrxdXNLFIxd14BfvyzMPoxdXfzen2HwUkISXSxSOrNBH186Ziot2PBkPmsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043779;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Qd3/MjPPhOSmwpnsRn8mpgT6fHJRZgAsiZqTVVWW7zU=;
-	b=wx2QouVoRUXmrXkD/KQ96GxCBU4N5yuvEtzZ3GQKHg/w+jJxDZGJfl3MmNN0wrsVojHc
-	 VfBdVF8bBizMDdgeY2iRz+nBrCXH7vkyCAHXKAHNIkpEzm3+fW1xEURtT3v/N2/lRem6A
-	 1c4hv1voHwWypT7QuZR56w5M7ut+F0xWHKRWIT72J1PZ0oRrMsREdrtz7qfAB65cQt70x
-	 qf0W5fpGHk5u/0bA5vdpPKBG/m0bo2EOa0HSfs9GkqlmQN72v443fFmbEBeB1+oLDKmNP
-	 Sh+0y6kyWEfrt5eju5knaxwjVc5VxKQr+MI+dVXRi/RXZz/76wbaA+F24RcmE9nvmHw==
+	bh=dt79kpdVqnb5kUore2k2+ijrO2MovP+9Ch4/tXDQvOM=;
+	b=H9G6K09jBAOBZuy6lSGQeAaK9vSNiwYMw73m6Vr7sanW4CKS9U6uqD9UicFBNobdTamY
+	 nm1KMa9JKgYVCC9RDm/yZqcI+FsBFnBWIzvCQhzxzTS6SDVub8s7LJCBaHGcNSGstznFA
+	 jY1HqNpL/VE3TTld55u3eLGAxeBiYUb8wcsMUNqmg/e5C02qEOPbgSF5vxxyK1Tsm76ai
+	 4H1TD5wr3HdWNfZxM93vmeEXIYyha9v0QOWOwlI55T7qBQLnhPnDMx/pV3BkN/6kZvtS0
+	 xU4bTsxgKXb0JX/7fpLl8kNu+my7rb7tgpIaLFX17wsND0NFLztkhAkOqHRdaHExV5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=octane.security;
 	spf=pass smtp.mailfrom=octane.security;
-	dkim=pass header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=exGZ5HBy;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=Je3SGhi0;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7088606A33F
-	for <oe-linux-nfc@lists.linux.dev>; Mon, 30 Nov 2026 13:02:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7088606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B03606A31C
+	for <oe-linux-nfc@lists.linux.dev>; Mon, 30 Nov 2026 13:02:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0B03606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=octane.security
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=octane.security
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=exGZ5HBy
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386ab9ab619so15454479eec.1
-        for <oe-linux-nfc@lists.linux.dev>; Mon, 30 Nov 2026 05:02:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=Je3SGhi0
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3866a784546so14715341eec.0
+        for <oe-linux-nfc@lists.linux.dev>; Mon, 30 Nov 2026 05:02:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=octane.security; s=google; t=1796043772; x=1796648572; darn=lists.linux.dev;
+        d=octane.security; s=google; t=1796043778; x=1796648578; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Qd3/MjPPhOSmwpnsRn8mpgT6fHJRZgAsiZqTVVWW7zU=;
-        b=exGZ5HBy1dMSZISjzCPoMkTqad1FIgJpK3mSGoYtxRzrdWtP9pw81tJ9tK6KWQt9oH
-         XC9ePm8dkmN5kktpkV7p6iZKTpBo79mhwVTHM13QUgnBYg11xYxyDEVM93eUg1BUlqIQ
-         4RzrSYTFyNtDu4LN641MyF50feODbfVUJoU6/lP7C0M89nKXDGjwibbSlOZ36/JzVtsN
-         gF+D/g778joiIza3rC+wiwQmIZhRvItirsigk5TPHvB0y1TyV+wbwUemgdDIbNAfmik8
-         xon8B/b2opc3Cz50VTgEDrCTDw8UH3+PdfVhlDZC7MCtuHR3eNoK+8F8ixzuTV23YiNi
-         gVIQ==
+        bh=dt79kpdVqnb5kUore2k2+ijrO2MovP+9Ch4/tXDQvOM=;
+        b=Je3SGhi064XtjKrR2u4kHlqQ8goU42uGCflBIaltF2aICdsiAEtluLoYs65LKaRXpj
+         DHTs2IyHRKmVxMUQaj++tO3gFRwvwtr9bnLWSJUuIxj84T4n4euJ23OayJ2l7sRmhfrm
+         fEhYBRaxhla611xj55mFyH65tIcWTsRQjm/mQwjQNDHUCfAlXqCVHWaY1lhXqMwjXQT2
+         rTkbtB4C1sqzr5y2H5eB1Fggx1ubYnTkEVVtR4lWeVHf0J+rVKnSS6hqVeRbwoQAsRy5
+         mipbdYkqeI7Jxhxy2udMPlh3UZtNxsGeA64DkWj4XEArlYCuDJdGEme+9EalggLVOvfQ
+         AeTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043772; x=1796648572;
+        d=1e100.net; s=20260707; t=1796043778; x=1796648578;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qd3/MjPPhOSmwpnsRn8mpgT6fHJRZgAsiZqTVVWW7zU=;
-        b=h7/T3NsDDorjAwFe9zz7qJryp0AKRq53uHCHQLZNqiULfTP9rpDIWJAz18P8Cbkh4c
-         szSx65Ga6rl3MsmCvXr62IaWd5DQrMxUd3j9DN+Z/CNH7plDhRlEwRHJPvXkrj3N7+nQ
-         92o6tNd8wkXUBojgssxG/k3N8ObB4YNMVwL2kNXHeiwExscelaBb6J571VkDt17BwICo
-         34ZjGSxAWFEyIp2PfGFCzYw7f3AgPCcRAKhqsvsf76+8Pp7q3RYlNGzNvEXV9EsbrxPR
-         m0IncXdSwYuk2Q27oz01OMdrH04EwNnLABNkfmz9t7DwPNFzZ1+YvR9fLs0yQDOcxUHI
-         ar8w==
-X-Forwarded-Encrypted: i=1; AL+hErHnULky3T5xcvT2jrZEPiq0fITljwqAF8Npalv7nhfiE3HnKkNrGJMzXzChKyBHhPsB4sx10oAKmwQpiB8=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/EiJbUq9eXiIBzYJAotgDHVE9uDdklphVZHXkHDXVgOEEogm8N
-	4h4suuw43YtQ5+G3IhzTVZ9kt2/Wh3MNrW9xo/ntvgb84rh89+kuWWXpH8NHs/fauzs=
-X-Gm-Gg: AZFdTZcvWMlQFRjHBUIxadxvx51M0Jdqw6gtwENDZrcMzxMzrQ4z03pKRkt+dVv5i0c
-	OFr+aZdub6m7y2u3O0rKfiqIxXbT30H2JQXyderX3w/Y15L59BvfZjWgS8RlUmygHhTT3xnPduT
-	+U6lDstLlF0rP+IuC0Jm0a29esIGcFQe2TZ+ikATEZc2/cSwtdwwPCBu3I1zgYdzVGtaA/DSje2
-	ny9MkXITM7f1J18ymUOXlvJAxamNdhGGSL382dLK3vXsbbexBYxe9yrv6BqeIbT5xBt1lxgakZu
-	/qZDiJNzrAbEbOpywov5W/bWxUiv4u/LG/Kdf176XCbPuOopiqPc3fvpnV0PGw+ozzb6vyaUl4z
-	RwWiihwzfx0kUfgV1KrEgZ+jby494uoZx8zCy/EhWh6r4kI30+y2d+uIEtigARwttcTCKOC5r/0
-	Mnt334f3vqV6bdrwPaTbkAGzGVkPeGVVVV+NepAZBjlvRap9MqVaEu0ZLJZgMIrziPnOPXDQPXP
-	oF9oH8cYkN5BC53iudhGtpd/kGdkdlssBCbMC9JKHj+AhPxrARV809R70xjG6Jv3rswcU+NfQbR
-	dk+u1SDCGJP25CnIBiKbws15vseCGwWrICC7Unla8rDYZUyYh/QxNPKsMrW11o8x0GWuxNvwdwO
-	Th87BtQ6T/WBmLyLV4dbFsT4vSG7FX3arUIreEsU2C3Hbv2G9sA==
-X-Received: by 2002:a05:7301:d809:20b0:386:b070:6f1c with SMTP id 5a478bee46e88-386b0707151mr24500087eec.21.1796043768760;
-        Mon, 30 Nov 2026 05:02:48 -0800 (PST)
+        bh=dt79kpdVqnb5kUore2k2+ijrO2MovP+9Ch4/tXDQvOM=;
+        b=AHEJ1DgSeYKARnd3OackDHTzBChJuGnXvRrd1bAGViz0Qzk1pscXvZoj5M2iJTxLRy
+         k94yrv4o8iHR5ucYhb2+cprPH/UL/f4eguCovk43PsiQnv3iMi7rH+rbqZYYHG1VZwnm
+         ZzNWwZX3+8EQpfk7x1q5yViV6kX5wCR/2dV0erNhqaALiR34mb+ZMjkm3v0a01u6VpD1
+         cOgq+7qXY4rJRORYxCh6fsftffeeXqneMtmNc6ORsPcFxHYTOwWZlIyl4pl58wGCt/+Z
+         al55PMPmYXDDtfsHDTQ3JJMHcb8MMYLqgHJGN7iY+pp1oQFbCAYMsYy2AXEu4H5+tO+j
+         +mGw==
+X-Forwarded-Encrypted: i=1; AL+hErFH4wQykNr+iurEPm+CPDoBzyVzn4fEunZBiXoqw0PJ0TSw/4vW83QLzuQNsC81QR7lZb5tHyGZ5vYkRo4=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9Lhiy7l0AVw/wEqe6xTViZV/xqO0dpaxR4NTGIyGqPorDK0jSc
+	B9cShsBjJRyAMPkreT2pEAKlxY0JbXriYjh8YOYar+HT53EBRPma0sjQrTnG//bO+Ig=
+X-Gm-Gg: AZFdTZfbjNjDSjplRrYHmPsjLR8KBitUtoKQFnuZNa/ZsMPRHPv8c/gYVwsxdG6Cv32
+	zqOxIOT5OvNVJQTH5kqbBd1XPQWY8dzkDZd4yY2iGg5xaR7VnOb3P7sdVFxNIpOUBjqxkiMXbWO
+	LVSCqSAGkvMUOQMQTHKjfHqF6qsXJtTjJKM4+qQSvBuPWXu57sD1Tk11iuUEEueTK4SMElnXYR/
+	QPQTTNTIy6i5SsK2qQvQ/U+irC0wuP4g7MBdGIJAQ5NY+yZjzrMsSy4BR8aUJ0eEulflPv/JCH6
+	LiZK/Hdfgr/ODlOrBr1Zh5rO/sb5NWwHdr0NEOiQKloX8Fgw0tcm5eODzoLagwCjMXxOq4EMflP
+	X3zMk/XrePSqQ1T1+Yogxae4fGKcWYBWLt9sC0OHV7SfYfN12h9vZdnKxdWnU6ZKUkMjl0Pot4t
+	QH0u8m2XHgyBwSvPAJ2J0voxHjlveVClnL/oHf13jMc5HxpFl/XZOEel5VDflU04jLGTsWTilD0
+	6ADFPCcGQf0NcNFUjCiddEQ9I0jUDbc0lt48b3x9mnGpHf1OPmOpIGLoOyoGlOxWSkl8lpghg0y
+	YI17CyEwB9+vrmoG8lmJvizqjovtHP2w7OYFEiwHGbX0rwDmIq+foADtpvRVfIlbqKs0by5bYIG
+	qz/ecfhzlvdLeWQfl5W22xySyOX6gW9NBbRbLw65vWXtMpglon6g=
+X-Received: by 2002:a05:7300:d08a:b0:386:240c:19dd with SMTP id 5a478bee46e88-386241b6dc4mr29797360eec.9.1796043776450;
+        Mon, 30 Nov 2026 05:02:56 -0800 (PST)
 Received: from localhost.localdomain ([157.119.125.90])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm111829929eec.21.2026.11.30.05.02.46
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm111829929eec.21.2026.11.30.05.02.51
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 05:02:48 -0800 (PST)
+        Mon, 30 Nov 2026 05:02:53 -0800 (PST)
 From: Shubham Antil <shubham@octane.security>
 To: netdev@vger.kernel.org
 Cc: Simon Horman <horms@kernel.org>,
 	gio@octane.security,
 	David Heidelberg <david@ixit.cz>,
 	oe-linux-nfc@lists.linux.dev
-Subject: [PATCH net v9 1/3] nfc: nci: add a pre-unregister shutdown stage
-Date: Mon, 30 Nov 2026 18:32:38 +0530
-Message-ID: <20261130130240.65411-2-shubham@octane.security>
+Subject: [PATCH net v9 2/3] nfc: nfcmrvl: serialize firmware completion and teardown
+Date: Mon, 30 Nov 2026 18:32:39 +0530
+Message-ID: <20261130130240.65411-3-shubham@octane.security>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261130130240.65411-1-shubham@octane.security>
 References: <20261130130240.65411-1-shubham@octane.security>
@@ -102,24 +102,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A transport may need to stop asynchronous producers while the NCI
-workqueues are still alive. nci_unregister_device() currently tears those
-queues down without giving the driver a point at which admission is
-closed but command dependencies can still be drained.
+Firmware receive work, timeout completion, and device teardown can
+release or reuse the same download state concurrently. The receive worker
+can also submit an NCI command after core teardown has started.
 
-Add a sleepable shutdown callback after core admission closes and before
-workqueue destruction. Provide nci_cancel_pending_cmds() to delete the
-command timer, cancel command work, and purge the command queue as one
-dependency chain, including a second timer deletion for a detached
-callback. Use the same helper in normal close paths.
+Protect active and stopping state with the firmware receive lock. Once
+completion starts, reject new receive entries, drain active entries, stop
+the timer and both work items, purge queued frames, and release firmware
+state exactly once. Run timeout completion on the firmware workqueue and
+make both workers recheck the protected state before consuming data.
 
-Mark the close-time response path as closing, stop it from scheduling the
-next command, and drain receive work before the final command cancel. A
-response which passed the closing check is therefore finished before the
-command work and timer are drained.
-
-The callback runs without req_lock and must leave no command producer
-behind.
+Cancel work non-synchronously from completion because completion may run
+from either work item itself. Drain the NCI command dependency chain
+before reporting completion and keep reset-time frames queued until the
+initial pulse has finished.
 
 Discovered during an AI-assisted source audit using OpenAI Codex,
 gpt-5.6-sol. The active-download detach condition was reproduced at runtime
@@ -132,132 +128,373 @@ Fixes: 3194c6870158 ("NFC: nfcmrvl: add firmware download support")
 Assisted-by: LLM (OpenAI Codex, gpt-5.6-sol)
 Signed-off-by: Shubham Antil <shubham@octane.security>
 ---
- include/net/nfc/nci_core.h |  9 +++++++++
- net/nfc/nci/core.c         | 31 +++++++++++++++++++++++++------
- net/nfc/nci/rsp.c          |  3 +++
- 3 files changed, 37 insertions(+), 6 deletions(-)
+ drivers/nfc/nfcmrvl/fw_dnld.c | 231 ++++++++++++++++++++++++----------
+ drivers/nfc/nfcmrvl/fw_dnld.h |  10 ++
+ 2 files changed, 177 insertions(+), 64 deletions(-)
 
-diff --git a/include/net/nfc/nci_core.h b/include/net/nfc/nci_core.h
-index 664d5058e..fd67dc1e9 100644
---- a/include/net/nfc/nci_core.h
-+++ b/include/net/nfc/nci_core.h
-@@ -28,6 +28,7 @@
- enum nci_flag {
- 	NCI_INIT,
- 	NCI_UP,
-+	NCI_CLOSING,
- 	NCI_DATA_EXCHANGE,
- 	NCI_DATA_EXCHANGE_TO,
- 	NCI_UNREG,
-@@ -67,6 +68,13 @@ struct nci_ops {
- 	int   (*open)(struct nci_dev *ndev);
- 	int   (*close)(struct nci_dev *ndev);
- 	int   (*send)(struct nci_dev *ndev, struct sk_buff *skb);
-+	/*
-+	 * Stop driver-private asynchronous activity after NFC admission has
-+	 * closed and before core queues are destroyed.  This callback may sleep,
-+	 * runs without req_lock held, and may use the still-live core workqueues
-+	 * while draining.  It must not leave work which can submit new commands.
-+	 */
-+	void  (*shutdown)(struct nci_dev *ndev);
- 	int   (*setup)(struct nci_dev *ndev);
- 	int   (*post_setup)(struct nci_dev *ndev);
- 	int   (*fw_download)(struct nci_dev *ndev, const char *firmware_name);
-@@ -292,6 +300,7 @@ int nci_core_init(struct nci_dev *ndev);
- 
- int nci_recv_frame(struct nci_dev *ndev, struct sk_buff *skb);
- int nci_send_frame(struct nci_dev *ndev, struct sk_buff *skb);
-+void nci_cancel_pending_cmds(struct nci_dev *ndev);
- int nci_set_config(struct nci_dev *ndev, __u8 id, size_t len, const __u8 *val);
- 
- int nci_nfcee_discover(struct nci_dev *ndev, u8 action);
-diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
-index 73e3a9647..2373d9bf4 100644
---- a/net/nfc/nci/core.c
-+++ b/net/nfc/nci/core.c
-@@ -159,6 +159,23 @@ inline int nci_request(struct nci_dev *ndev,
- 	return rc;
+diff --git a/drivers/nfc/nfcmrvl/fw_dnld.c b/drivers/nfc/nfcmrvl/fw_dnld.c
+index 8b9d52573..00c0e9e3e 100644
+--- a/drivers/nfc/nfcmrvl/fw_dnld.c
++++ b/drivers/nfc/nfcmrvl/fw_dnld.c
+@@ -90,22 +90,35 @@ static struct sk_buff *alloc_lc_skb(struct nfcmrvl_private *priv, uint8_t plen)
+ 	return skb;
  }
  
-+/**
-+ * nci_cancel_pending_cmds - stop and discard queued NCI commands
-+ * @ndev: NCI device
-+ *
-+ * The caller must first prevent command producers from submitting new work.
-+ * This helper may sleep and must not be called from cmd_work.
-+ */
-+void nci_cancel_pending_cmds(struct nci_dev *ndev)
-+{
-+	timer_delete_sync(&ndev->cmd_timer);
-+	atomic_set(&ndev->cmd_cnt, 0);
-+	cancel_work_sync(&ndev->cmd_work);
-+	timer_delete_sync(&ndev->cmd_timer);
-+	skb_queue_purge(&ndev->cmd_q);
-+}
-+EXPORT_SYMBOL(nci_cancel_pending_cmds);
-+
- static void nci_reset_req(struct nci_dev *ndev, const void *opt)
+-static void fw_dnld_over(struct nfcmrvl_private *priv, u32 error)
++static void fw_dnld_over(struct nfcmrvl_private *priv, int error)
  {
- 	struct nci_core_reset_cmd cmd;
-@@ -589,6 +606,7 @@ static int nci_close_device(struct nci_dev *ndev)
- 	set_bit(NCI_INIT, &ndev->flags);
- 	__nci_request(ndev, nci_reset_req, (void *)0,
- 		      msecs_to_jiffies(NCI_RESET_TIMEOUT));
-+	set_bit(NCI_CLOSING, &ndev->flags);
- 
- 	/* After this point our queues are empty
- 	 * rx work may be running but will see that NCI_UP was cleared
-@@ -597,10 +615,12 @@ static int nci_close_device(struct nci_dev *ndev)
- 
- 	clear_bit(NCI_INIT, &ndev->flags);
- 
--	/* Flush cmd and tx wq */
--	flush_workqueue(ndev->cmd_wq);
-+	/* Drain responses which completed a close-time request before cancel. */
-+	mutex_unlock(&ndev->req_lock);
-+	flush_workqueue(ndev->rx_wq);
-+	mutex_lock(&ndev->req_lock);
- 
--	timer_delete_sync(&ndev->cmd_timer);
-+	nci_cancel_pending_cmds(ndev);
- 	timer_delete_sync(&ndev->data_timer);
- 
- 	if (test_bit(NCI_DATA_EXCHANGE, &ndev->flags))
-@@ -612,9 +632,6 @@ static int nci_close_device(struct nci_dev *ndev)
- 
- 	mutex_unlock(&ndev->req_lock);
- 
--	/* rx_work may take req_lock via nci_deactivate_target */
--	flush_workqueue(ndev->rx_wq);
+-	if (priv->fw_dnld.fw) {
+-		release_firmware(priv->fw_dnld.fw);
+-		priv->fw_dnld.fw = NULL;
+-		priv->fw_dnld.header = NULL;
+-		priv->fw_dnld.binary_config = NULL;
+-	}
 -
- 	return 0;
+-	atomic_set(&priv->ndev->cmd_cnt, 0);
+-
+-	if (timer_pending(&priv->ndev->cmd_timer))
+-		timer_delete_sync(&priv->ndev->cmd_timer);
++	struct nfcmrvl_fw_dnld *fw_dnld = &priv->fw_dnld;
++	char name[NFC_FIRMWARE_NAME_MAXSIZE + 1];
++	unsigned long flags;
+ 
+-	if (timer_pending(&priv->fw_dnld.timer))
+-		timer_delete_sync(&priv->fw_dnld.timer);
++	spin_lock_irqsave(&fw_dnld->rx_lock, flags);
++	if (!fw_dnld->active) {
++		spin_unlock_irqrestore(&fw_dnld->rx_lock, flags);
++		return;
++	}
++	fw_dnld->active = false;
++	spin_unlock_irqrestore(&fw_dnld->rx_lock, flags);
++
++	strscpy(name, fw_dnld->name);
++	wait_event(fw_dnld->rx_wait, !READ_ONCE(fw_dnld->rx_active));
++	timer_delete_sync(&fw_dnld->timer);
++	/* Completion can run from either work item itself. */
++	cancel_work(&fw_dnld->rx_work);
++	cancel_work(&fw_dnld->timeout_work);
++	nci_cancel_pending_cmds(priv->ndev);
++	skb_queue_purge(&fw_dnld->rx_q);
++
++	if (fw_dnld->fw) {
++		release_firmware(fw_dnld->fw);
++		fw_dnld->fw = NULL;
++		fw_dnld->header = NULL;
++		fw_dnld->binary_config = NULL;
++	}
+ 
+ 	nfc_info(priv->dev, "FW loading over (%d)]\n", error);
+ 
+@@ -114,7 +127,7 @@ static void fw_dnld_over(struct nfcmrvl_private *priv, u32 error)
+ 		nfcmrvl_chip_halt(priv);
+ 	}
+ 
+-	nfc_fw_download_done(priv->ndev->nfc_dev, priv->fw_dnld.name, error);
++	nfc_fw_download_done(priv->ndev->nfc_dev, name, (u32)error);
  }
  
-@@ -1320,6 +1337,8 @@ void nci_unregister_device(struct nci_dev *ndev)
- 	struct nci_conn_info *conn_info, *n;
+ static void fw_dnld_timeout(struct timer_list *t)
+@@ -122,6 +135,18 @@ static void fw_dnld_timeout(struct timer_list *t)
+ 	struct nfcmrvl_private *priv = timer_container_of(priv, t,
+ 							  fw_dnld.timer);
  
- 	nfc_unregister_rfkill(ndev->nfc_dev);
-+	if (ndev->ops->shutdown)
-+		ndev->ops->shutdown(ndev);
- 
- 	/* This set_bit is not protected with specialized barrier,
- 	 * However, it is fine because the mutex_lock(&ndev->req_lock);
-diff --git a/net/nfc/nci/rsp.c b/net/nfc/nci/rsp.c
-index b0ab4f5ac..da71bf4ec 100644
---- a/net/nfc/nci/rsp.c
-+++ b/net/nfc/nci/rsp.c
-@@ -458,6 +458,9 @@ void nci_rsp_packet(struct nci_dev *ndev, struct sk_buff *skb)
- 	kfree_skb(skb);
- 
- 	/* trigger the next cmd */
-+	if (test_bit(NCI_CLOSING, &ndev->flags))
-+		return;
++	queue_work(priv->fw_dnld.rx_wq, &priv->fw_dnld.timeout_work);
++}
 +
- 	atomic_set(&ndev->cmd_cnt, 1);
- 	if (!skb_queue_empty(&ndev->cmd_q))
- 		queue_work(ndev->cmd_wq, &ndev->cmd_work);
-
-base-commit: 30c71476d842b094651bd7712f6c8ee8716147d0
++static void fw_dnld_timeout_work(struct work_struct *work)
++{
++	struct nfcmrvl_fw_dnld *fw_dnld = container_of(work,
++						       struct nfcmrvl_fw_dnld,
++						       timeout_work);
++	struct nfcmrvl_private *priv = container_of(fw_dnld,
++						    struct nfcmrvl_private,
++						    fw_dnld);
++
+ 	nfc_err(priv->dev, "FW loading timeout");
+ 	priv->fw_dnld.state = STATE_RESET;
+ 	fw_dnld_over(priv, -ETIMEDOUT);
+@@ -395,62 +420,80 @@ static int process_state_boot(struct nfcmrvl_private *priv,
+ 
+ static void fw_dnld_rx_work(struct work_struct *work)
+ {
+-	int ret;
+-	struct sk_buff *skb;
+ 	struct nfcmrvl_fw_dnld *fw_dnld = container_of(work,
+ 						       struct nfcmrvl_fw_dnld,
+ 						       rx_work);
+ 	struct nfcmrvl_private *priv = container_of(fw_dnld,
+ 						    struct nfcmrvl_private,
+ 						    fw_dnld);
++	struct sk_buff *skb;
++	unsigned long flags;
++	int ret;
+ 
+-	while ((skb = skb_dequeue(&fw_dnld->rx_q))) {
+-		nfc_send_to_raw_sock(priv->ndev->nfc_dev, skb,
+-				     RAW_PAYLOAD_NCI, NFC_DIRECTION_RX);
+-		switch (fw_dnld->state) {
+-		case STATE_RESET:
+-			ret = process_state_reset(priv, skb);
+-			break;
+-		case STATE_INIT:
+-			ret = process_state_init(priv, skb);
+-			break;
+-		case STATE_SET_REF_CLOCK:
+-			ret = process_state_set_ref_clock(priv, skb);
+-			break;
+-		case STATE_SET_HI_CONFIG:
+-			ret = process_state_set_hi_config(priv, skb);
+-			break;
+-		case STATE_OPEN_LC:
+-			ret = process_state_open_lc(priv, skb);
+-			break;
+-		case STATE_FW_DNLD:
+-			ret = process_state_fw_dnld(priv, skb);
+-			break;
+-		case STATE_CLOSE_LC:
+-			ret = process_state_close_lc(priv, skb);
+-			break;
+-		case STATE_BOOT:
+-			ret = process_state_boot(priv, skb);
+-			break;
+-		default:
+-			ret = -EFAULT;
+-		}
++	spin_lock_irqsave(&fw_dnld->rx_lock, flags);
++	if (fw_dnld->stopping || fw_dnld->starting || !fw_dnld->active) {
++		spin_unlock_irqrestore(&fw_dnld->rx_lock, flags);
++		return;
++	}
++	skb = skb_dequeue(&fw_dnld->rx_q);
++	spin_unlock_irqrestore(&fw_dnld->rx_lock, flags);
++	if (!skb)
++		return;
+ 
+-		kfree_skb(skb);
++	nfc_send_to_raw_sock(priv->ndev->nfc_dev, skb,
++			     RAW_PAYLOAD_NCI, NFC_DIRECTION_RX);
++	switch (fw_dnld->state) {
++	case STATE_RESET:
++		ret = process_state_reset(priv, skb);
++		break;
++	case STATE_INIT:
++		ret = process_state_init(priv, skb);
++		break;
++	case STATE_SET_REF_CLOCK:
++		ret = process_state_set_ref_clock(priv, skb);
++		break;
++	case STATE_SET_HI_CONFIG:
++		ret = process_state_set_hi_config(priv, skb);
++		break;
++	case STATE_OPEN_LC:
++		ret = process_state_open_lc(priv, skb);
++		break;
++	case STATE_FW_DNLD:
++		ret = process_state_fw_dnld(priv, skb);
++		break;
++	case STATE_CLOSE_LC:
++		ret = process_state_close_lc(priv, skb);
++		break;
++	case STATE_BOOT:
++		ret = process_state_boot(priv, skb);
++		break;
++	default:
++		ret = -EFAULT;
++	}
+ 
+-		if (ret != 0) {
+-			nfc_err(priv->dev, "FW loading error");
+-			fw_dnld_over(priv, ret);
+-			break;
+-		}
++	kfree_skb(skb);
++
++	if (ret) {
++		nfc_err(priv->dev, "FW loading error");
++		fw_dnld_over(priv, ret);
+ 	}
++
++	spin_lock_irqsave(&fw_dnld->rx_lock, flags);
++	if (!fw_dnld->stopping && !fw_dnld->starting && fw_dnld->active &&
++	    !skb_queue_empty(&fw_dnld->rx_q))
++		queue_work(fw_dnld->rx_wq, &fw_dnld->rx_work);
++	spin_unlock_irqrestore(&fw_dnld->rx_lock, flags);
+ }
+ 
+ int nfcmrvl_fw_dnld_init(struct nfcmrvl_private *priv)
+ {
+ 	char name[32];
+ 
++	spin_lock_init(&priv->fw_dnld.rx_lock);
++	init_waitqueue_head(&priv->fw_dnld.rx_wait);
+ 	INIT_WORK(&priv->fw_dnld.rx_work, fw_dnld_rx_work);
++	INIT_WORK(&priv->fw_dnld.timeout_work, fw_dnld_timeout_work);
++	timer_setup(&priv->fw_dnld.timer, fw_dnld_timeout, 0);
+ 	snprintf(name, sizeof(name), "%s_nfcmrvl_fw_dnld_rx_wq",
+ 		 dev_name(&priv->ndev->nfc_dev->dev));
+ 	priv->fw_dnld.rx_wq = create_singlethread_workqueue(name);
+@@ -462,26 +505,67 @@ int nfcmrvl_fw_dnld_init(struct nfcmrvl_private *priv)
+ 
+ void nfcmrvl_fw_dnld_deinit(struct nfcmrvl_private *priv)
+ {
++	timer_shutdown_sync(&priv->fw_dnld.timer);
++	cancel_work_sync(&priv->fw_dnld.rx_work);
++	cancel_work_sync(&priv->fw_dnld.timeout_work);
++	skb_queue_purge(&priv->fw_dnld.rx_q);
+ 	destroy_workqueue(priv->fw_dnld.rx_wq);
+ }
+ 
+ void nfcmrvl_fw_dnld_recv_frame(struct nfcmrvl_private *priv,
+ 				struct sk_buff *skb)
+ {
++	unsigned long flags;
++
++	spin_lock_irqsave(&priv->fw_dnld.rx_lock, flags);
++	if (priv->fw_dnld.stopping || !priv->fw_dnld.active) {
++		spin_unlock_irqrestore(&priv->fw_dnld.rx_lock, flags);
++		kfree_skb(skb);
++		return;
++	}
++	priv->fw_dnld.rx_active++;
++	spin_unlock_irqrestore(&priv->fw_dnld.rx_lock, flags);
++
+ 	/* Discard command timer */
+-	if (timer_pending(&priv->ndev->cmd_timer))
+-		timer_delete_sync(&priv->ndev->cmd_timer);
++	timer_delete_sync(&priv->ndev->cmd_timer);
+ 
+ 	/* Allow next command */
+ 	atomic_set(&priv->ndev->cmd_cnt, 1);
+ 
+-	/* Queue and trigger rx work */
+-	skb_queue_tail(&priv->fw_dnld.rx_q, skb);
+-	queue_work(priv->fw_dnld.rx_wq, &priv->fw_dnld.rx_work);
++	spin_lock_irqsave(&priv->fw_dnld.rx_lock, flags);
++	if (!priv->fw_dnld.stopping && priv->fw_dnld.active) {
++		/* Queue the frame, but do not process it during the reset pulse. */
++		skb_queue_tail(&priv->fw_dnld.rx_q, skb);
++		if (!priv->fw_dnld.starting)
++			queue_work(priv->fw_dnld.rx_wq,
++				   &priv->fw_dnld.rx_work);
++		skb = NULL;
++	}
++	priv->fw_dnld.rx_active--;
++	if (!priv->fw_dnld.rx_active &&
++	    (priv->fw_dnld.stopping || !priv->fw_dnld.active))
++		wake_up_all(&priv->fw_dnld.rx_wait);
++	spin_unlock_irqrestore(&priv->fw_dnld.rx_lock, flags);
++	kfree_skb(skb);
+ }
+ 
+ void nfcmrvl_fw_dnld_abort(struct nfcmrvl_private *priv)
+ {
++	struct nfcmrvl_fw_dnld *fw_dnld = &priv->fw_dnld;
++	unsigned long flags;
++
++	device_lock(&priv->ndev->nfc_dev->dev);
++	spin_lock_irqsave(&fw_dnld->rx_lock, flags);
++	fw_dnld->stopping = true;
++	spin_unlock_irqrestore(&fw_dnld->rx_lock, flags);
++	device_unlock(&priv->ndev->nfc_dev->dev);
++
++	wait_event(fw_dnld->rx_wait, !READ_ONCE(fw_dnld->rx_active));
++	timer_shutdown_sync(&fw_dnld->timer);
++	cancel_work_sync(&fw_dnld->rx_work);
++	cancel_work_sync(&fw_dnld->timeout_work);
++	skb_queue_purge(&fw_dnld->rx_q);
++
+ 	fw_dnld_over(priv, -EHOSTDOWN);
+ }
+ 
+@@ -489,6 +573,7 @@ int nfcmrvl_fw_dnld_start(struct nci_dev *ndev, const char *firmware_name)
+ {
+ 	struct nfcmrvl_private *priv = nci_get_drvdata(ndev);
+ 	struct nfcmrvl_fw_dnld *fw_dnld = &priv->fw_dnld;
++	unsigned long flags;
+ 	int res;
+ 
+ 	if (!priv->support_fw_dnld)
+@@ -497,6 +582,13 @@ int nfcmrvl_fw_dnld_start(struct nci_dev *ndev, const char *firmware_name)
+ 	if (!firmware_name || !firmware_name[0])
+ 		return -EINVAL;
+ 
++	spin_lock_irqsave(&fw_dnld->rx_lock, flags);
++	if (fw_dnld->stopping) {
++		spin_unlock_irqrestore(&fw_dnld->rx_lock, flags);
++		return -ENODEV;
++	}
++	spin_unlock_irqrestore(&fw_dnld->rx_lock, flags);
++
+ 	strscpy(fw_dnld->name, firmware_name);
+ 
+ 	/*
+@@ -532,11 +624,6 @@ int nfcmrvl_fw_dnld_start(struct nci_dev *ndev, const char *firmware_name)
+ 		fw_dnld->binary_config = &fw_dnld->header->firmware;
+ 	}
+ 
+-	/* Configure a timer for timeout */
+-	timer_setup(&priv->fw_dnld.timer, fw_dnld_timeout, 0);
+-	mod_timer(&priv->fw_dnld.timer,
+-		  jiffies + msecs_to_jiffies(FW_DNLD_TIMEOUT));
+-
+ 	/* Ronfigure HI to be sure that it is the bootrom values */
+ 	priv->if_ops->nci_update_config(priv,
+ 					&fw_dnld->header->bootrom.config);
+@@ -546,8 +633,24 @@ int nfcmrvl_fw_dnld_start(struct nci_dev *ndev, const char *firmware_name)
+ 
+ 	/* First, reset the chip */
+ 	priv->fw_dnld.state = STATE_RESET;
++
++	spin_lock_irqsave(&fw_dnld->rx_lock, flags);
++	fw_dnld->active = true;
++	fw_dnld->starting = true;
++	spin_unlock_irqrestore(&fw_dnld->rx_lock, flags);
++
+ 	nfcmrvl_chip_reset(priv);
+ 
++	spin_lock_irqsave(&fw_dnld->rx_lock, flags);
++	fw_dnld->starting = false;
++	if (fw_dnld->active) {
++		mod_timer(&fw_dnld->timer,
++			  jiffies + msecs_to_jiffies(FW_DNLD_TIMEOUT));
++		if (!skb_queue_empty(&fw_dnld->rx_q))
++			queue_work(fw_dnld->rx_wq, &fw_dnld->rx_work);
++	}
++	spin_unlock_irqrestore(&fw_dnld->rx_lock, flags);
++
+ 	/* Now wait for CORE_RESET_NTF or timeout */
+ 
+ 	return 0;
+diff --git a/drivers/nfc/nfcmrvl/fw_dnld.h b/drivers/nfc/nfcmrvl/fw_dnld.h
+index 7c4d91b01..daecf772e 100644
+--- a/drivers/nfc/nfcmrvl/fw_dnld.h
++++ b/drivers/nfc/nfcmrvl/fw_dnld.h
+@@ -8,6 +8,8 @@
+ #ifndef __NFCMRVL_FW_DNLD_H__
+ #define __NFCMRVL_FW_DNLD_H__
+ 
++#include <linux/spinlock.h>
++#include <linux/wait.h>
+ #include <linux/workqueue.h>
+ 
+ #define NFCMRVL_FW_MAGIC		0x88888888
+@@ -72,7 +74,15 @@ struct nfcmrvl_fw_dnld {
+ 
+ 	struct workqueue_struct	*rx_wq;
+ 	struct work_struct rx_work;
++	struct work_struct timeout_work;
+ 	struct sk_buff_head rx_q;
++	/* Protects stopping, starting, active, and rx_active. */
++	spinlock_t rx_lock;
++	wait_queue_head_t rx_wait;
++	unsigned int rx_active;
++	bool stopping;
++	bool starting;
++	bool active;
+ 
+ 	struct timer_list timer;
+ };
 -- 
 2.54.0
 
