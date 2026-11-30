@@ -1,96 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796030116;
-	b=1CkMHmQnIXC+w+rkPzXX6YWHzgZQTybKcuW3eGk1wXhw04BGym327ytz2jH0KytEU/H2
-	 w3cQHRFCy5ihMgX0YP/OwWrZ7j02Wvpm7mzYzjKVdr803CVLoy2AtK8OC0QEPMd2jcYuo
-	 ihl8IVLegvch4Vq8ohlXew2nz5ZDYKdi8ACQAU8R5lZ6xuLPfxkiS48TE+XtYZfulek0H
-	 OF0mOEyIRM3QtGxirLYLSnRtRadKleqGbH7GnhN8hWVUI3HVrJflT3yMvK5QQ1bAi6S5C
-	 RyaxJAvZ1033K/IS+4ovNMz/fl02WTkg5PfmA/ye3m+GslSCCBE1Q1kqUxe36Fb1T7g==
+	t=1796043768;
+	b=2zbvwRytcR5BepsW5IckA1oXuxLXYmwThWAKIe/5pfHciTfOr38Srke27+x7X8czu21V
+	 BZxtrQj7Oz3RHQhjNgjs9raO4XCOdmCSOqPq2mFHfM1v5LAmrEGeO9cgoLd0z9oC26K6G
+	 nnYXjJ9cxWc3DQzGx7f11DobdKlPYikdCn/jIUE+Q3GQoVzi8t+UvrHiSEKoyjG78h1ni
+	 PeD/1DXM10xN9utSAitR4eIwx3LlbcSwDDz/9B6R/62VimfaNQwZmUQuI98Hdz6IeuU9I
+	 To3yrhwDVoSRlq/2JPKxSVFW+NyY7DQsSuMQm1job6agkj+cSEp6cc95tQJe1daEfPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043768;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=inA/UjWi9kV7BG3yO7Gu17ATHe53BVbecBE5Nfqrv8w=;
-	b=BlHhY+zoGhP4RcbK/Vf/96TmjGM7JHR2OBDn2DknRKUG3NN2VEaK0By1fYlF3E6lze+u
-	 5qVROCbPHI+zBbKsl/4TDUCWNEEB13JAcAs6BeOxkjG5FaYsI5lAcVPlL/ELG5XfJ8xfV
-	 wvn+gMpQQXd+Ku+rYlKA+GMBJmCTCGoxwUOCaSrPmwWIFL8ooErSLTPh7Et2OFB17sL+c
-	 Jzpiw52dWAjKNeC975mdMKkEQiBW4N9AuJHtDCKhQLjjmWWSOKf5ylPWoIBLasit0Bt4V
-	 Nw83EmfiGDR2jtazATmn57ZqmpKh8Ns8JPutKEkJvxYCadnHZM3LKFRpmXNWOlRim0Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/CdbN+BIGW+IddhqiOfqdgJQ7fgcuHWgUeGOANWHQwM=;
+	b=3eh04+ZoUbNtRjgRqe5/Bo41uLSEtQx1PDHAUVr1uJFoB3nVSBEqwJA+GutWrJJ/5hua
+	 6EX/352kc6D9SkpaJaN8pKOvNIM13mDrSKRuJdao35OLkLv5Ptqal8QYhDYYoNabdjecd
+	 7J+Xpst/t8vbtaQxkBmK8k/ffarcsyTcA4X9kAGPP+2h0k2tvkyLXWQuBepRCdpGKEwQH
+	 E3BWYAcvHCi7HNLTjQDGcOGJ2KVVz6+zLolj4fg5IXeXsFipuhu1VqqJc4Rxt9NI103PM
+	 7w25D6ucfVmANPfrmBMgswqM/2u8y79H/06IGT4hHluBTP1WaFIRC3x6835R8FMp1gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=octane.security;
 	spf=pass smtp.mailfrom=octane.security;
-	dkim=pass header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=hKdGMtfw;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=JAEdEsiQ;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A603606A333
-	for <oe-linux-nfc@lists.linux.dev>; Mon, 30 Nov 2026 09:15:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A603606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D38606A31C
+	for <oe-linux-nfc@lists.linux.dev>; Mon, 30 Nov 2026 13:02:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93D38606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=octane.security
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=octane.security
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=hKdGMtfw
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-170135e43c7so2040375c88.0
-        for <oe-linux-nfc@lists.linux.dev>; Mon, 30 Nov 2026 01:15:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=octane.security header.i=@octane.security header.a=rsa-sha256 header.s=google header.b=JAEdEsiQ
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1a3c08d6928so15713531c88.0
+        for <oe-linux-nfc@lists.linux.dev>; Mon, 30 Nov 2026 05:02:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=octane.security; s=google; t=1796030115; x=1796634915; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=inA/UjWi9kV7BG3yO7Gu17ATHe53BVbecBE5Nfqrv8w=;
-        b=hKdGMtfwbPnSWL+1CWTc1yKmukkPb6pNo+X67ZiRwT7h5aqLnlrn81ww2gG2cQzP/e
-         IHu9F2vVUqSQuBx6Ca6mRSfvARbWU2AlpqAjKj+XiNxfhUuzmoGfMs82Tv695ty8vSMT
-         g3KCiEeoDTc4fWa/0Igp8qVT8vZe1wGMVAoVbtbNXBCKNVMMWGHldDReePFqvApBkoJG
-         0g/WFECTgg5fJd6alfyXDxt0hhw3UbCxulEhFdZ9IBYTmQfxBjpoFMtHv6v6MInl64rt
-         XejuZKWit4GfLlZKY1BuzSYLUXwElwz5UQX6Eb/meH2ZpZkJm4gN8IUx4HXx8v1DFags
-         9EzQ==
+        d=octane.security; s=google; t=1796043767; x=1796648567; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/CdbN+BIGW+IddhqiOfqdgJQ7fgcuHWgUeGOANWHQwM=;
+        b=JAEdEsiQbBaOxOy+o6iXIWBngAEM5BdQmOD0+HZmTGMZUOHRREb9UuUGu9+9+xW03d
+         T7X8qYvWfTRzBUGZaKZz3jrQges4DKK9EyuPiI1df9S/uaVoMl7dw24IJaWxFaAN/3aG
+         YYEEA4LJk0aTTA7hcp7PWgXpRySBHqIVlRONKqOSjyb5kzm+Fgb2fEUGn4m1gIP52B8m
+         96bIFC56V9qO3ypWR31quE7alm60XNrF3OrXnr+0IMPsv+JzJUVdGrvXBR5xepfxd63Y
+         mvfiq0VGdbOVAS02YQgGeJ9YOzt5hTPjKEnmB6R4aPNK77cy7Bj03M7deKemVIO9QGNg
+         XH/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796030115; x=1796634915;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=inA/UjWi9kV7BG3yO7Gu17ATHe53BVbecBE5Nfqrv8w=;
-        b=SN3vsuLknqdjPVUiWPnIwEeqPxnHd+fDXGxEddtKW1uk+9ff53jag/tnZOqMDmBsP3
-         RXXkMhv4tjLq6GhrMw0YjiiMVtMgO/5JpX48egfqiXF1NkSQyJTwPhtWXn3FO7AMVEGr
-         6LPzvNroocHD2M5DvMcRGzhPzf4c1OYqcc8hNx4g0FyqxONGT/SH410aKF/P/UBY8hC6
-         k+v3NPTAun/oE4P/oYHxS74z9+9cYwXAabPD2Fk90Mg28xKiE1GFjwo579jPpBf/GNDO
-         j5Nf/TRo3M95RoTpvpZPrLtwiDyeKKqVepY8XPtK2RuzQK+UM9pB3uri5i+WRqye1QLz
-         t1bQ==
-X-Forwarded-Encrypted: i=1; AL+hErEMCHe224yAGfK8zzrJJPWkvXTKlTt3I/8UGBA5h2UGENIUnMOD5K48910WNhYbpfvdgWIcZojq+hccwOY=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9r34A5GHVLO0BcBGOta3K+ZSSomEjrYTeaVXxjsZ3d8VeRVzqq
-	RGS8eMngrLxjDYi0y/PwDjbJZLh9LBInvY5z5zi8FDJN7a12tgDDBEVHVmy+1RisL+w=
-X-Gm-Gg: AZFdTZcfEhSxt+Cnr7EC/DDmyBH46vANwXWvNY8Y8PmW86CfHxq/7AXluakr4nSXyrU
-	jyTEJxY+yxgnd06+zWTJs6ufk5UvwMXKnTnHQrG7UqwFLEyA1nYyYXAVIeprr+Wlr4xsC3doZkE
-	TQezTrxoZQ/iAZYfuPyxeehHQOAjTzUHScVLnmxAnkRZ01kdgWw4o0Y5uSVPH6A/3NZ1inRAOX3
-	XNub420u6VcYMiogZQog3lV5gqLOoWEqcsDfIclbDGfTMi2USa/8urcJv15PA5Vtg2sCHb3utAt
-	ECPcjgIA3z3eYNRhHS/TluHWCu9IB2NVb1mzLX3ayre/vftk/9loFU3M/Z3Ci7NzrYAZQbpeRa8
-	0Scg6cYcX7TBVa4VxkPWPc4ojBxUreo+zAQ0R6g5oz5SgYLV7qpX/fvKGQ7uRcipGFup78dNocr
-	WociH2bDDvXHaZU47aLItf6XW2ocaKd5Ozbf69PRdhR2JluzvEhJUnX4s274G6tVfE0QcLXRCRH
-	vb4LJnqgDqG+16oYfRqRL4R8KQWnVhmYors7NNLtip7cUblyIRS+Zbrj/NVW3Wqcx2ypQM4LslR
-	EvQH9eBNv+HTfgrelCD5sQpGKsPN1bTgbMQy8679ffUvqLCHIg2HOARqyQVGOXoMVh9DKBYGaFL
-	7gDxAFuZ9dhr86eZduVLbApFpQXfFp/H2YguX16C662Hqtfqv4zEqTXzifhYkrjVIwND19Q==
-X-Received: by 2002:a05:7300:fe83:b0:386:2184:42a7 with SMTP id 5a478bee46e88-386218445bfmr32111353eec.10.1796030114560;
-        Mon, 30 Nov 2026 01:15:14 -0800 (PST)
-Received: from localhost.localdomain ([103.47.169.47])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386ffc4ab65sm13869349eec.22.2026.11.30.01.15.12
+        d=1e100.net; s=20260707; t=1796043767; x=1796648567;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/CdbN+BIGW+IddhqiOfqdgJQ7fgcuHWgUeGOANWHQwM=;
+        b=vbGb9wqNdw+hwm8lWrCxpt24DUWd/f4hcfViKbPhKSRgqjlyiEfp11gQPm0GO9THeB
+         t1wjggZPxUJylUj1tvCpnWS8J5gSdLNin4TxKNl0nDTtDNJ+AeMogD9BF3zT2J3JG/Lu
+         Mw0gELASoOlpietLbhT2axjwepF0doXZPosMPJBUVQfvJxKQ2egf/CZn/QNK4ZnHu+vj
+         Tboiy0JdufLew42GBAFd+4m2VCoX00f3NriiKcESvbuhJbsr0yuXHLiX0jop0Leq+0tl
+         Xepn27qeS4C3lb71dRPWVA0NFSCftS0adaoIekcYJ6uBRsR7do0bsizWi4nTOBG78fWl
+         XMkg==
+X-Forwarded-Encrypted: i=1; AL+hErH9FHJinLPPB2bKpHgj0B83GV/BcnjwiaKBIUIboJ0QtQd/+Gpe96qBZFAcDzcEK09SiSVPBsbmx5imbYw=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/UomLeGs2MiIrsvLlqFKubX19xJueCHanKGlMqForHqYeox3I4
+	ebCRWoH7QR0dXtEAnit6nP1c5TtQnWcgBUEVF2PJjLh5ZkxnaNBSEDPELHb+bwxTNc4=
+X-Gm-Gg: AZFdTZe4q/+TUKo/aBL7c5uFeLgjlEIKtS1ip4UuBcPxgPrNJl/7/RuVitGM4TD1PWP
+	hEUsUTtV283t3WzwDHiB97YSmFtGoiQLV+OxlbuonZf5+G4mr6SjGko71HWi7R3qKLwbYSrNMLJ
+	Qf5TqxXqaiIC7lM5y1CLJlaADW9TsjiwhM4FSEvKtJF72G4XfcnRhBBxuh5nx9wEAyQYCtbx763
+	Dlg+Uly8TglkdbFuVseIBcqPkX/jA1Ai0MTEddK+/cf7Gkfl9DGRPU3EPsltDkVRJjoAAltYk66
+	A8XfHZy7mlDt/TwGt52srl0Om+maHeJP0I2o1nrt4ubbm5vy4wor3QJvZ+8VASsOhls0N4N13JR
+	Z41pEx6nuS0ht9ntNAzttvBdVFYyKBC8Vjv2TTCu9PbW4lZ+2orREaec/keH+00DgAGdLLqZrrz
+	zgv61vWGwLjtUGLyecjGUpavXZdKYlLiSFX+BhgCIWLbi3FAxgOgRfPyD6Z0TDq+3/lFEYqWTnZ
+	4Uy4UkX2ffq8Glzo85AraYB5tgbUUTJi66P4JFPSar85kJt5FzJZyLWzylSUrvyjwRSGwQVxDZi
+	DoeqywmZP9P1QzjuR+2mO4NDYtl4+Qhy+YVjtLzDCAEdBn0dlbILkLi7MZV+UO0nX4o5ALkGGi4
+	xOFuCrR0BfVRELTNjsiL2gTBf+ljYv2PABDgsxFnDYgJr3C1uTQ==
+X-Received: by 2002:a05:7300:8816:b0:385:5b47:8aad with SMTP id 5a478bee46e88-38570451daemr34783851eec.19.1796043765709;
+        Mon, 30 Nov 2026 05:02:45 -0800 (PST)
+Received: from localhost.localdomain ([157.119.125.90])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm111829929eec.21.2026.11.30.05.02.43
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 01:15:14 -0800 (PST)
+        Mon, 30 Nov 2026 05:02:45 -0800 (PST)
 From: Shubham Antil <shubham@octane.security>
 To: netdev@vger.kernel.org
 Cc: Simon Horman <horms@kernel.org>,
 	gio@octane.security,
 	David Heidelberg <david@ixit.cz>,
 	oe-linux-nfc@lists.linux.dev
-Subject: [PATCH net v9 4/4] nfc: nfcmrvl: adopt the NCI UART lifecycle helpers
-Date: Mon, 30 Nov 2026 14:44:56 +0530
-Message-ID: <20261130091456.62379-5-shubham@octane.security>
+Subject: [PATCH net v9 0/3] nfc: nfcmrvl: split firmware teardown fixes
+Date: Mon, 30 Nov 2026 18:32:37 +0530
+Message-ID: <20261130130240.65411-1-shubham@octane.security>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261130091456.62379-1-shubham@octane.security>
-References: <20261130091456.62379-1-shubham@octane.security>
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -102,275 +99,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Marvell UART open path registers its NCI device before publishing the
-transport back-pointers, and its close path can release private state
-while generic UART callbacks are still admitted.
+The v8 series combined the firmware teardown fix with unrelated UART work.
+This standalone submission applies directly to the base below and divides
+the change into core infrastructure, firmware worker synchronization, and
+the nfcmrvl unregister hook.
 
-Publish the back-pointers before NCI registration, make the NCI ready
-hook open callback admission immediately before public registration, and
-withdraw admission before releasing private state. Flush complete frames
-before the close-time reset and treat a partial receive frame as lost
-framing, so the reset is skipped rather than parsed after a delayed
-suffix. Abort a transport whose framing cannot be preserved, halt the
-controller while its reset GPIO is still valid, reject firmware download
-on that poisoned UART, and clear the published pointers during unwind.
+The first patch adds the NCI pre-unregister shutdown stage and a terminal
+command-drain helper.  It prevents a close-time response from scheduling
+command work after that drain.  The second patch serializes Marvell
+firmware completion, timeout, and receive work.  The final patch invokes
+the abort while the NCI workqueues are still alive.
 
-The generic ready call remains an idempotent fallback after a transport
-ready hook. This keeps transports without an early-ready requirement
-working without reopening admission after it has been withdrawn.
+The issue was found during an AI-assisted source audit using OpenAI Codex,
+gpt-5.6-sol.  The active-download detach condition was reproduced at runtime
+by starting a firmware download and removing the N_NCI line discipline.
+One hundred immediate detach iterations and timed completion-boundary modes
+were exercised.  No production incident or pre-fix sanitizer report was
+captured.  Patch development and test planning used the same assistant.
 
-Discovered during an AI-assisted source audit using OpenAI Codex,
-gpt-5.6-sol. A high-concurrency pre-fix run reproduced a
-general-protection fault in nfcmrvl_nci_uart_tx_start() while
-nu->drv_data was still NULL. Patch development and test planning used the
-same assistant.
-Confirmed with repeated NCI UART registration, device-open, reset, and
-hangup cycles using a pty-backed user-space controller. No physical NFC
+Each mail patch was applied independently to the base below on the Linux
+test host.  The affected NFC objects built after every patch with W=1 and
+sparse.  A KASAN, UBSAN, and lockdep kernel completed 100 immediate
+firmware-download detach iterations and the timed completion modes without
+a diagnostic, failure, or remaining device.  No physical Marvell
 controller was available.
 
-Fixes: e097dc624f78 ("NFC: nfcmrvl: add UART driver")
-Assisted-by: LLM (OpenAI Codex, gpt-5.6-sol)
-Signed-off-by: Shubham Antil <shubham@octane.security>
----
- drivers/nfc/nfcmrvl/main.c    | 46 +++++++++++++++++++++----
- drivers/nfc/nfcmrvl/nfcmrvl.h |  4 +++
- drivers/nfc/nfcmrvl/uart.c    | 63 +++++++++++++++++++++++++++++++----
- 3 files changed, 101 insertions(+), 12 deletions(-)
+Changes since v8:
 
-diff --git a/drivers/nfc/nfcmrvl/main.c b/drivers/nfc/nfcmrvl/main.c
-index 6efa83219..bc0d80ab1 100644
---- a/drivers/nfc/nfcmrvl/main.c
-+++ b/drivers/nfc/nfcmrvl/main.c
-@@ -22,13 +22,12 @@ static int nfcmrvl_nci_open(struct nci_dev *ndev)
- 	if (test_and_set_bit(NFCMRVL_NCI_RUNNING, &priv->flags))
- 		return 0;
- 
--	/* Reset possible fault of previous session */
--	clear_bit(NFCMRVL_PHY_ERROR, &priv->flags);
--
- 	err = priv->if_ops->nci_open(priv);
- 
- 	if (err)
- 		clear_bit(NFCMRVL_NCI_RUNNING, &priv->flags);
-+	else
-+		clear_bit(NFCMRVL_PHY_ERROR, &priv->flags);
- 
- 	return err;
- }
-@@ -67,6 +66,24 @@ static int nfcmrvl_nci_send(struct nci_dev *ndev, struct sk_buff *skb)
- 	return priv->if_ops->nci_send(priv, skb);
- }
- 
-+static void nfcmrvl_nci_ready(struct nci_dev *ndev)
-+{
-+	struct nfcmrvl_private *priv = nci_get_drvdata(ndev);
-+
-+	if (priv->if_ops->nci_ready)
-+		priv->if_ops->nci_ready(priv);
-+}
-+
-+static int nfcmrvl_nci_flush(struct nci_dev *ndev)
-+{
-+	struct nfcmrvl_private *priv = nci_get_drvdata(ndev);
-+
-+	if (priv->if_ops->nci_flush)
-+		return priv->if_ops->nci_flush(priv);
-+
-+	return 0;
-+}
-+
- static int nfcmrvl_nci_setup(struct nci_dev *ndev)
- {
- 	__u8 val = 1;
-@@ -78,6 +95,12 @@ static int nfcmrvl_nci_setup(struct nci_dev *ndev)
- static int nfcmrvl_nci_fw_download(struct nci_dev *ndev,
- 				   const char *firmware_name)
- {
-+	struct nfcmrvl_private *priv = nci_get_drvdata(ndev);
-+
-+	if (priv->phy == NFCMRVL_PHY_UART &&
-+	    test_bit(NFCMRVL_PHY_ERROR, &priv->flags))
-+		return -EIO;
-+
- 	return nfcmrvl_fw_dnld_start(ndev, firmware_name);
- }
- 
-@@ -85,6 +108,8 @@ static const struct nci_ops nfcmrvl_nci_ops = {
- 	.open = nfcmrvl_nci_open,
- 	.close = nfcmrvl_nci_close,
- 	.send = nfcmrvl_nci_send,
-+	.ready = nfcmrvl_nci_ready,
-+	.flush = nfcmrvl_nci_flush,
- 	.setup = nfcmrvl_nci_setup,
- 	.fw_download = nfcmrvl_nci_fw_download,
- };
-@@ -154,19 +179,24 @@ struct nfcmrvl_private *nfcmrvl_nci_register_dev(enum nfcmrvl_phy phy,
- 
- 	nci_set_drvdata(priv->ndev, priv);
- 
-+	/* Ensure that the controller is powered off before exposing it. */
-+	nfcmrvl_chip_halt(priv);
-+
-+	if (priv->if_ops->nci_prepare)
-+		priv->if_ops->nci_prepare(priv);
-+
- 	rc = nci_register_device(priv->ndev);
- 	if (rc) {
- 		nfc_err(dev, "nci_register_device failed %d\n", rc);
- 		goto error_fw_dnld_deinit;
- 	}
- 
--	/* Ensure that controller is powered off */
--	nfcmrvl_chip_halt(priv);
--
- 	nfc_info(dev, "registered with nci successfully\n");
- 	return priv;
- 
- error_fw_dnld_deinit:
-+	if (priv->if_ops->nci_quiesce)
-+		priv->if_ops->nci_quiesce(priv);
- 	nfcmrvl_fw_dnld_deinit(priv);
- error_free_dev:
- 	nci_free_device(priv->ndev);
-@@ -181,6 +211,9 @@ void nfcmrvl_nci_unregister_dev(struct nfcmrvl_private *priv)
- 	struct nci_dev *ndev = priv->ndev;
- 
- 	nci_unregister_device(ndev);
-+	if (priv->if_ops->nci_quiesce)
-+		priv->if_ops->nci_quiesce(priv);
-+
- 	if (priv->ndev->nfc_dev->fw_download_in_progress)
- 		nfcmrvl_fw_dnld_abort(priv);
- 
-@@ -241,6 +274,7 @@ void nfcmrvl_chip_halt(struct nfcmrvl_private *priv)
- 	if (priv->config.reset_gpio)
- 		gpiod_set_value(priv->config.reset_gpio, 1);
- }
-+EXPORT_SYMBOL_GPL(nfcmrvl_chip_halt);
- 
- int nfcmrvl_parse_dt(struct device_node *node,
- 		     struct nfcmrvl_platform_data *pdata)
-diff --git a/drivers/nfc/nfcmrvl/nfcmrvl.h b/drivers/nfc/nfcmrvl/nfcmrvl.h
-index 62fa77d58..085ea4953 100644
---- a/drivers/nfc/nfcmrvl/nfcmrvl.h
-+++ b/drivers/nfc/nfcmrvl/nfcmrvl.h
-@@ -112,6 +112,10 @@ struct nfcmrvl_if_ops {
- 	int (*nci_open) (struct nfcmrvl_private *priv);
- 	int (*nci_close) (struct nfcmrvl_private *priv);
- 	int (*nci_send) (struct nfcmrvl_private *priv, struct sk_buff *skb);
-+	void (*nci_ready)(struct nfcmrvl_private *priv);
-+	int (*nci_flush)(struct nfcmrvl_private *priv);
-+	void (*nci_prepare)(struct nfcmrvl_private *priv);
-+	void (*nci_quiesce)(struct nfcmrvl_private *priv);
- 	void (*nci_update_config)(struct nfcmrvl_private *priv,
- 				  const void *param);
- };
-diff --git a/drivers/nfc/nfcmrvl/uart.c b/drivers/nfc/nfcmrvl/uart.c
-index 9aedd1687..8cecb48e7 100644
---- a/drivers/nfc/nfcmrvl/uart.c
-+++ b/drivers/nfc/nfcmrvl/uart.c
-@@ -28,11 +28,17 @@ static unsigned int break_control;
- 
- static int nfcmrvl_uart_nci_open(struct nfcmrvl_private *priv)
- {
--	return 0;
-+	struct nci_uart *nu = priv->drv_data;
-+
-+	/* A failed close-time flush poisons this line-discipline instance. */
-+	return nci_uart_tx_flush(nu);
- }
- 
- static int nfcmrvl_uart_nci_close(struct nfcmrvl_private *priv)
- {
-+	if (test_bit(NFCMRVL_PHY_ERROR, &priv->flags))
-+		nfcmrvl_chip_halt(priv);
-+
- 	return 0;
- }
- 
-@@ -44,6 +50,51 @@ static int nfcmrvl_uart_nci_send(struct nfcmrvl_private *priv,
- 	return nu->ops.send(nu, skb);
- }
- 
-+static void nfcmrvl_uart_nci_ready(struct nfcmrvl_private *priv)
-+{
-+	struct nci_uart *nu = priv->drv_data;
-+
-+	nci_uart_set_ready(nu);
-+}
-+
-+static int nfcmrvl_uart_nci_flush(struct nfcmrvl_private *priv)
-+{
-+	struct nci_uart *nu = priv->drv_data;
-+	int rx_ret;
-+	int ret;
-+
-+	ret = nci_uart_tx_flush(nu);
-+	rx_ret = nci_uart_rx_flush(nu);
-+	if (!ret)
-+		ret = rx_ret;
-+	if (ret) {
-+		set_bit(NFCMRVL_PHY_ERROR, &priv->flags);
-+		nci_uart_tx_abort(nu);
-+	}
-+
-+	return ret;
-+}
-+
-+static void nfcmrvl_uart_nci_prepare(struct nfcmrvl_private *priv)
-+{
-+	struct nci_uart *nu = priv->drv_data;
-+
-+	priv->support_fw_dnld = true;
-+	nu->drv_data = priv;
-+	nu->ndev = priv->ndev;
-+}
-+
-+static void nfcmrvl_uart_nci_quiesce(struct nfcmrvl_private *priv)
-+{
-+	struct nci_uart *nu = priv->drv_data;
-+
-+	nci_uart_rx_stop(nu);
-+	nci_uart_tx_stop(nu);
-+	nfcmrvl_chip_halt(priv);
-+	nu->drv_data = NULL;
-+	nu->ndev = NULL;
-+}
-+
- static void nfcmrvl_uart_nci_update_config(struct nfcmrvl_private *priv,
- 					   const void *param)
- {
-@@ -58,6 +109,10 @@ static const struct nfcmrvl_if_ops uart_ops = {
- 	.nci_open = nfcmrvl_uart_nci_open,
- 	.nci_close = nfcmrvl_uart_nci_close,
- 	.nci_send = nfcmrvl_uart_nci_send,
-+	.nci_ready = nfcmrvl_uart_nci_ready,
-+	.nci_flush = nfcmrvl_uart_nci_flush,
-+	.nci_prepare = nfcmrvl_uart_nci_prepare,
-+	.nci_quiesce = nfcmrvl_uart_nci_quiesce,
- 	.nci_update_config = nfcmrvl_uart_nci_update_config
- };
- 
-@@ -136,11 +191,6 @@ static int nfcmrvl_nci_uart_open(struct nci_uart *nu)
- 	if (IS_ERR(priv))
- 		return PTR_ERR(priv);
- 
--	priv->support_fw_dnld = true;
--
--	nu->drv_data = priv;
--	nu->ndev = priv->ndev;
--
- 	return 0;
- }
- 
-@@ -199,6 +249,7 @@ static struct nci_uart nfcmrvl_nci_uart = {
- 		.tx_done	= nfcmrvl_nci_uart_tx_done,
- 	}
- };
-+
- module_driver(nfcmrvl_nci_uart, nci_uart_register, nci_uart_unregister);
- 
- MODULE_AUTHOR("Marvell International Ltd.");
+  - make firmware teardown a standalone submission on the original base
+  - split NCI infrastructure, firmware synchronization, and driver hookup
+  - drain late responses before the command work and timer are cancelled
+  - leave overlapping-download admission to its independent patch set
+  - correct the command-drain helper name in the changelog
+  - remove an obsolete write-only completion marker
+  - add the requested AI-assistance trailer
+
+Shubham Antil (3):
+  nfc: nci: add a pre-unregister shutdown stage
+  nfc: nfcmrvl: serialize firmware completion and teardown
+  nfc: nfcmrvl: abort firmware work before unregistering
+
+ drivers/nfc/nfcmrvl/fw_dnld.c | 231 ++++++++++++++++++++++++++++++------------
+ drivers/nfc/nfcmrvl/fw_dnld.h |  10 ++
+ drivers/nfc/nfcmrvl/main.c    |  10 +-
+ include/net/nfc/nci_core.h    |   9 ++
+ net/nfc/nci/core.c            |  31 ++++--
+ net/nfc/nci/rsp.c             |   3 +
+ 6 files changed, 222 insertions(+), 72 deletions(-)
+
+
+base-commit: 30c71476d842b094651bd7712f6c8ee8716147d0
 -- 
 2.54.0
 
