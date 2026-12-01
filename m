@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796152434;
-	b=KLXDksRD78HUbj+dv1fxkphjBktCaqXczF9g9AFWjhzM1Frv3+GIoMIo9Av2Nkww+hWT
-	 ijq380KmyNIUBqYlFPcgsnSxtSsBCfM1hu81FIFDSg3jVQLM4r738eY29EZTKAN+4leiE
-	 JR6hrktLZKEa942nZzBr8W5Djv3yAYD2PtL28fzpFX4gBOV2BDUUJi+DC+p5DAqjNrFHZ
-	 UQn5VT3n04uDXku3ziUnaisJ8bpQQG91hOqis+AU1Cqniw10gnJtmdm2N1GMxSEcoAodM
-	 pCwjY3JDa7r3010WazqhuF7xzkuOLnWtlUE/gcSbavAbd6kMB9HygqRx3bYGpEH74/A==
+	b=NZ4NEvrYrQNf/1kEkJtFzC/fpkJzAilez8S6sxtoq8PxyRlQGOsGdn/6IhjYMHceAUby
+	 Irx8MJRBMI2OTr+N538GYOWBsT5mAz0OZ/UmFTGgEaIVOHvZPOlzZfq393BCeEq56XN88
+	 gmBCRN33m0hNeiFxWWN8Vrm8t6D7eM6XFHb7jOw2dToLscl/rOUFlMN9IezxwhgVHf8/U
+	 xc7snFv0LJ6dEKP8POgRGvPjdDmKClm75WARh1wTBOxl7aSzZ/so03Hy6xaj+bGSbwtQ4
+	 8VXQon8w+Vuk2pXzztAkpEHucQCbbczFBJ9TVtYNgWoEMBvb6D7r9rkLWBdq1B57+EA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796152434;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IPfgT/fx7/D3gv22/EYSmMhT5gdnm9YHuUYRYAT7wwA=;
-	b=xd7kbVVCA4wMOTU/mXABbwt+AWYCDr/KW6qLbV7lOrV2AsTG9bYnU7rM6KPhLgfS674t
-	 wxy1/xOqhX96YPRT4+HFI3RbIAhAYJu8wGyOkgVnj9N1VMuFtbiUPpSYT00+ninWqXAkU
-	 rNNbNhMe5w0j+1vkNNvlTe0JlO4lQ1h7IItCFBwcsQRke3St0jjjwMmvzrGwsEB4K5Zz7
-	 B2IDKGSjL/nWXHErgiiiZxilTEqww4IT+A5LOFwVfMKaydiGALOdgX0ilsobIS52UdzpA
-	 SMUTOfsZ92JVWcPC5tItlDZVb4SZniPWzj8gxiSKpNDaNSQXr32r5EpGy+NIFdxu4pQ==
+	bh=4bcZKsm7tfNlaWrHcpiNFXkaEClkA4XrBNL8LBnNdYs=;
+	b=CqzFej2mZ9vqbzBF2cwdDS1o7LC3ODg0y+jWDG7fvJdIB9cXN4pzh/8vDQe/ZcOZqHje
+	 6RvVind7vH4/PCbAlpiVNqRFfTn7+YMmRNr3HRfHjVyGAd3FMaMk8vuB3kgW61B/qxIvn
+	 iAoGZa4co/FU6NU9Nx/kE5RC23sUKrhdkzrYK0B7EC0eoroncDrdMx2L/Pg6ue9xMEpLV
+	 OoEfZimf+nPbHiIQpX+3dhlGgDVz7O4PrcY16tN92VUXwHh0/ernwAolfC0gmLpkHcBZ1
+	 V/DnJm3zjSXYhYxcmsLhkGiL89ryu6qjWTdqZC26IqLy4ULhAmzNMkYiC4vrowpKRhQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSl+9ZUv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PA/bJour";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BBCE606A320;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF86606A336;
 	Tue,  1 Dec 2026 19:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSl+9ZUv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PA/bJour
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796152433;
-	b=yHhLOUWWW0Qn40nKj2SeDXfMxqpdsJyU/OMAVipQKVnRnuMB3tU/CXt6AfPsqbinMJz9
-	 YVZBzBfVWUJVCUial7S02rE+mE5540ifP9UzoN8NiKLLcSkmmRYOMmKHFdzl5zjCo6r/B
-	 PZnZGd1yk9A8T6a456SlWTJabiOCdyJx/0IIRjZyH+HQWFHRCIOci1/Mxu3MLR+BfMEqK
-	 g+cDF4ompEshm9zIPm+BqE56UqvmQL1yoF6J9hTVpxQR7/OMa4SUWVWMeqbkRCycEedHO
-	 TXQBivRqN4sDaaawQ1Y8BdgvfZJubeEFeh/xIhk2VgYot9EEuDw/XORNP9DsLHr5Sfw==
+	t=1796152434;
+	b=WJsZLzKcZAcVBWUFLDYonPZUY42tdMKlW0mjObyEONeG7Uzr3P2DZEGAQUosl6pDp7T0
+	 NLfeBeSgaNx/CfqNd19VOqvGIhaJrzhzClpxnxry8nMaphamzf1TDyDkA0dfRRuD8y5T6
+	 ZBHonlQRtxmdVE8HqGAIhkamdNKllvgE1TiwZGeCY9vfmg75vvTU71w9UcCC9MZFTiBFF
+	 WBDpHwdTzzriNPjBE+1+Hx1/bWsTunk335wgR422+mqVGOSXqkH/06+Oj+FwnDZt+hP6R
+	 VxVP6pO0pzY4emedHtl1O54qKcCVUkZ8VshnKESs1DQQcq3JddskyEoEK6hGKuDAYaA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796152433;
+	c=relaxed/relaxed; t=1796152434;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IPfgT/fx7/D3gv22/EYSmMhT5gdnm9YHuUYRYAT7wwA=;
-	b=FgyF+Z3n+fw64LQhB/NGG1inrfuK4uOK316P7Vkr+/S0IGmCh31NJSOhA2KuWZv5WnSR
-	 s4yctn3xq7n1DFus/emukBx2WtDJHISuLjnCbk+wwcxoBW19fFLygmRfAYUatUiqPlMzR
-	 GOI0zwMLD1MQEewZlC6syehjHyHgSo0jeMM4rzuy26qI0LVgcokHL+EX+FxdVEXigiieB
-	 xKJOIulMGfMdE30QW8sR/W1/nInhZj0KtnJqkIdnxG8Iv0ZxqLzPk1sDB6mFB9Qa35o+9
-	 O3dh6jT7k7K4CRn7Q/AMDhwASb8Unc5vt6fwF2HmT7SH6A3j03stu4ICwb9YZ2Tezdw==
+	bh=4bcZKsm7tfNlaWrHcpiNFXkaEClkA4XrBNL8LBnNdYs=;
+	b=vvSrkpGATH9PF/ZnCf1R0lymqnpAXBBlkL4hkZgaWnxoTWO91Q6pOpEBwPwK/QtJQPYw
+	 Q3wtm/OmEw41qm6G+tr3akYrE1WlrrWpZCIEWG7UNRIqmbUjNRe7mQ60jcDocFBut3IrW
+	 BmVp2FOeydr6aD2H2LkyyEhCp1RsOeiV8+mC4hUZNdhbF5JJXlR3p1mVAqL9e5TCc/1d7
+	 QteNuQxxM1GBVqR0zNIGU6QFSycoYOjUL3t9xzUs/ZmYHaQb/We10NMqCma9lRRsQr6yr
+	 1DM3+Sht+8FRIEN27ksivaTIo990L9w1J161tfWUb1y/mPl6QbqnvpZJ8W121YYi0Fg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 783481F00899;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4DE791F00897;
 	Tue,  1 Dec 2026 19:13:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152433;
-	bh=IPfgT/fx7/D3gv22/EYSmMhT5gdnm9YHuUYRYAT7wwA=;
+	s=k20260515; t=1796152434;
+	bh=4bcZKsm7tfNlaWrHcpiNFXkaEClkA4XrBNL8LBnNdYs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CSl+9ZUvP79HWDjASL4ch6WHSvYYHD+TRMbprf4SbiXatrPD1gjTP1gZdcqZBDv+O
-	 3pBediStor3+6N/4Dan/7tIxkzmcsqdCuYtHd7UpUeLEM3k8nH4qtAeeF2lI9yZwQS
-	 rwnA2K1ts0caDn9IubA11Fd7VN8YwTMgPDJqTJmDRiPBW39WjNQ4o/B3MoIe5KDQpU
-	 b5l+AdNFaj99qBy0b3U7UtFArgwaSAZI+DBleHCnZaNQfxMMfRcWYD889C1Rfnj/c2
-	 /3H1hrvE7yrHbZM3WS2R6a4TzBJWxJZy69rAa75R9IzJf0wRLHcOpgBJe4+E+4+uai
-	 WDm5HTs2uTwsQ==
+	b=PA/bJourkLL4tm8wcwK5fT4oQFwEjtl2xvRwu5Fhi46Ll/FGlYAHne7sTDgjxIT8n
+	 XwCpR1juFEMni0srWONloxnLjM7sol1r59PuPd7V523K3u5zmr0MihOgazPvFPlSqN
+	 4Q93xkgeCx1/z/B66qfaBjDIN5saEKhgzI5Wo1nABUCnO4RIFFw2SHySlzhwOSAdV7
+	 ISo7hSL+FAkM+KM2XTC9XNn2cm9AxN08nFt9LXisH4zy+gpC9YNY35YPdamP4enLoy
+	 G8KKzsjiVC+i0TAF+Z7b92cJ8saJntpNiEtBw9/exEIxtt7WSCoyp304LwjeTqmwF1
+	 brkjPicoVbS4Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 072794EFA0;
-	Tue,  1 Dec 2026 19:13:41 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D1D854EF98;
+	Tue,  1 Dec 2026 19:13:40 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:13:39 +0400
-Subject: [PATCH net 3/5] net: sxgbe: free the TX ring arrays in
- free_tx_ring()
+Date: Tue, 01 Dec 2026 23:13:38 +0400
+Subject: [PATCH net 2/5] net: sxgbe: free the interrupts in sxgbe_release()
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -84,7 +83,7 @@ List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-lpr-net-v1-3-6d9279b0f3f1@mbzuai.ac.ae>
+Message-Id: <20261201-s2p-lpr-net-v1-2-6d9279b0f3f1@mbzuai.ac.ae>
 References: <20261201-s2p-lpr-net-v1-0-6d9279b0f3f1@mbzuai.ac.ae>
 In-Reply-To: <20261201-s2p-lpr-net-v1-0-6d9279b0f3f1@mbzuai.ac.ae>
 To: Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -102,11 +101,11 @@ Cc: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
  oe-linux-nfc@lists.linux.dev, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152419; l=2157;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152419; l=4573;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=ztph/vMRVXsRZnQoWRrHAJKsXp+MpsH2xmvpbOlVqPg=;
- b=4ArQXRWGsPaJs+U+f+aW0oXBxGI/GPli0CmvlqgtjNW0ieHNzXkk2JMSf+PHB+3vycSuK7KCp
- ggyqi8UWzJYDEX6om6KmQWDrQXN/POw4xSkK2w6zFqOaQm/o8YVd28o
+ bh=JBZx0vWuA9aMk5sG1Dk4huK4GapTErIkgEGIXZOojUk=;
+ b=JmwbDpDijZpRvKLduOEi3tgLxEfzOKbQpOiOvHVGwvu9sQS8zPGKrnLU83hNEnPfTJnzP55CA
+ 1uayfhWpIS1AIS2kRqvkM/bL/v3uIpuAoEJFwFTT+ddFdzhh8sYoc38
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -117,61 +116,130 @@ Content-Transfer-Encoding: 7bit
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-init_tx_ring() runs on every sxgbe_open() and allocates the tx_skbuff
-and tx_skbuff_dma arrays of each TX queue with devm. free_tx_ring()
-frees only the descriptor ring, so the arrays of every open stay
-allocated until the driver is unbound.
+sxgbe_open() requests its interrupts with devm_request_irq(), and
+neither sxgbe_release() nor the error path of sxgbe_open() frees them.
+The handlers stay installed after the interface is stopped, and the
+next sxgbe_open() fails with -EBUSY on the first TX queue interrupt,
+which is not shared. The interface cannot be brought up again until
+the driver is rebound.
 
-Allocate the arrays with kzalloc_objs() and free them in
-free_tx_ring() and on the error path of init_tx_ring(), as the RX
-side already does.
+Use request_irq() and free the interrupts in sxgbe_release() and on
+the error path of sxgbe_open().
 
 Fixes: 1edb9ca69e8a ("net: sxgbe: add basic framework for Samsung 10Gb ethernet driver")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c | 50 +++++++++++++++++--------
+ 1 file changed, 34 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c b/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c
-index 4a7d149149ad..da8215307502 100644
+index f2fecc3bcea1..4a7d149149ad 100644
 --- a/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c
 +++ b/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c
-@@ -408,14 +408,14 @@ static int init_tx_ring(struct device *dev, u8 queue_no,
- 		return -ENOMEM;
+@@ -1100,8 +1100,8 @@ static int sxgbe_open(struct net_device *dev)
+ 	}
  
- 	/* allocate memory for TX skbuff array */
--	tx_ring->tx_skbuff_dma = devm_kzalloc_objs(dev, dma_addr_t, tx_rsize);
-+	tx_ring->tx_skbuff_dma = kzalloc_objs(dma_addr_t, tx_rsize);
- 	if (!tx_ring->tx_skbuff_dma)
- 		goto dmamem_err;
+ 	/* Request the IRQ lines */
+-	ret = devm_request_irq(priv->device, priv->irq, sxgbe_common_interrupt,
+-			       IRQF_SHARED, dev->name, dev);
++	ret = request_irq(priv->irq, sxgbe_common_interrupt,
++			  IRQF_SHARED, dev->name, dev);
+ 	if (unlikely(ret < 0)) {
+ 		netdev_err(dev, "%s: ERROR: allocating the IRQ %d (error: %d)\n",
+ 			   __func__, priv->irq, ret);
+@@ -1112,39 +1112,36 @@ static int sxgbe_open(struct net_device *dev)
+ 	 * register a dedicated handler
+ 	 */
+ 	if (priv->lpi_irq != dev->irq) {
+-		ret = devm_request_irq(priv->device, priv->lpi_irq,
+-				       sxgbe_common_interrupt,
+-				       IRQF_SHARED, dev->name, dev);
++		ret = request_irq(priv->lpi_irq, sxgbe_common_interrupt,
++				  IRQF_SHARED, dev->name, dev);
+ 		if (unlikely(ret < 0)) {
+ 			netdev_err(dev, "%s: ERROR: allocating the LPI IRQ %d (%d)\n",
+ 				   __func__, priv->lpi_irq, ret);
+-			goto init_error;
++			goto lpi_irq_error;
+ 		}
+ 	}
  
--	tx_ring->tx_skbuff = devm_kzalloc_objs(dev, struct sk_buff *, tx_rsize);
-+	tx_ring->tx_skbuff = kzalloc_objs(struct sk_buff *, tx_rsize);
+ 	/* Request TX DMA irq lines */
+ 	SXGBE_FOR_EACH_QUEUE(SXGBE_TX_QUEUES, queue_num) {
+-		ret = devm_request_irq(priv->device,
+-				       (priv->txq[queue_num])->irq_no,
+-				       sxgbe_tx_interrupt, 0,
+-				       dev->name, priv->txq[queue_num]);
++		ret = request_irq((priv->txq[queue_num])->irq_no,
++				  sxgbe_tx_interrupt, 0,
++				  dev->name, priv->txq[queue_num]);
+ 		if (unlikely(ret < 0)) {
+ 			netdev_err(dev, "%s: ERROR: allocating TX IRQ %d (error: %d)\n",
+ 				   __func__, priv->irq, ret);
+-			goto init_error;
++			goto tx_irq_error;
+ 		}
+ 	}
  
- 	if (!tx_ring->tx_skbuff)
--		goto dmamem_err;
-+		goto skbuff_dma_err;
+ 	/* Request RX DMA irq lines */
+ 	SXGBE_FOR_EACH_QUEUE(SXGBE_RX_QUEUES, queue_num) {
+-		ret = devm_request_irq(priv->device,
+-				       (priv->rxq[queue_num])->irq_no,
+-				       sxgbe_rx_interrupt, 0,
+-				       dev->name, priv->rxq[queue_num]);
++		ret = request_irq((priv->rxq[queue_num])->irq_no,
++				  sxgbe_rx_interrupt, 0,
++				  dev->name, priv->rxq[queue_num]);
+ 		if (unlikely(ret < 0)) {
+ 			netdev_err(dev, "%s: ERROR: allocating TX IRQ %d (error: %d)\n",
+ 				   __func__, priv->irq, ret);
+-			goto init_error;
++			goto rx_irq_error;
+ 		}
+ 	}
  
- 	/* assign queue number */
- 	tx_ring->queue_no = queue_no;
-@@ -426,6 +426,8 @@ static int init_tx_ring(struct device *dev, u8 queue_no,
+@@ -1185,6 +1182,17 @@ static int sxgbe_open(struct net_device *dev)
  
  	return 0;
  
-+skbuff_dma_err:
-+	kfree(tx_ring->tx_skbuff_dma);
- dmamem_err:
- 	dma_free_coherent(dev, tx_rsize * sizeof(struct sxgbe_tx_norm_desc),
- 			  tx_ring->dma_tx, tx_ring->dma_tx_phy);
-@@ -545,6 +547,8 @@ static void free_tx_ring(struct device *dev, struct sxgbe_tx_queue *tx_ring,
++rx_irq_error:
++	while (queue_num--)
++		free_irq(priv->rxq[queue_num]->irq_no, priv->rxq[queue_num]);
++	queue_num = SXGBE_TX_QUEUES;
++tx_irq_error:
++	while (queue_num--)
++		free_irq(priv->txq[queue_num]->irq_no, priv->txq[queue_num]);
++	if (priv->lpi_irq != dev->irq)
++		free_irq(priv->lpi_irq, dev);
++lpi_irq_error:
++	free_irq(priv->irq, dev);
+ init_error:
+ 	free_dma_desc_resources(priv);
+ init_phy_error:
+@@ -1205,6 +1213,7 @@ phy_error:
+ static int sxgbe_release(struct net_device *dev)
  {
- 	dma_free_coherent(dev, tx_rsize * sizeof(struct sxgbe_tx_norm_desc),
- 			  tx_ring->dma_tx, tx_ring->dma_tx_phy);
-+	kfree(tx_ring->tx_skbuff_dma);
-+	kfree(tx_ring->tx_skbuff);
- }
+ 	struct sxgbe_priv_data *priv = netdev_priv(dev);
++	int queue_num;
  
- /**
+ 	if (priv->eee_enabled)
+ 		timer_delete_sync(&priv->eee_ctrl_timer);
+@@ -1229,6 +1238,15 @@ static int sxgbe_release(struct net_device *dev)
+ 	/* disable MTL queue */
+ 	sxgbe_disable_mtl_engine(priv);
+ 
++	/* Free the IRQ lines */
++	SXGBE_FOR_EACH_QUEUE(SXGBE_RX_QUEUES, queue_num)
++		free_irq(priv->rxq[queue_num]->irq_no, priv->rxq[queue_num]);
++	SXGBE_FOR_EACH_QUEUE(SXGBE_TX_QUEUES, queue_num)
++		free_irq(priv->txq[queue_num]->irq_no, priv->txq[queue_num]);
++	if (priv->lpi_irq != dev->irq)
++		free_irq(priv->lpi_irq, dev);
++	free_irq(priv->irq, dev);
++
+ 	/* Release and free the Rx/Tx resources */
+ 	free_dma_desc_resources(priv);
+ 
 
 -- 
 Git-157)
