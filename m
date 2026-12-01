@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133886;
-	b=omYwQ3zEFFF6M2I5UCHzi5pvuiHy5+O/Kc5QqSkMLeAAz12OaUckzyRO3DMAgfr74jHS
-	 17tbGu53KI5gzmQZKBUqHqL9EPE0YBlHh/1GUWdCxXIMXSqW5UmmTYizFpRQcYuafIfyG
-	 HoGQW5GxXSdZEP4oB5/jGglCfgDITHqXYWzffAailbgGq96DCmmB3WWMw8DqugmmZBwo5
-	 aWaVrEG+pbl5FcrGME+Wj2/pR13pBPuVdO7HpF6HWv+2yzmL2J3mrl0YadxotiY64GvFM
-	 7u6+77VY3rsG3n5pwP0Zo5V2/xy5mvLhlqCyIA95Bx5jeXEbBdDi+iYgdjh3CgIGBgg==
+	t=1796133887;
+	b=xwYzmuIbxUw2s1rXxRZrG+RMS4UCk6Y4N53HtrQ2a5smOn82Bf4sQUqF2ds4I4LwkX8x
+	 4tuWuz6qMnN30I4Xx4hWyUJmFsnAQ4S4eVZ1XEMxU+yJgA1K9zdbThY12Pm/w0MZ+SJYi
+	 YOYUUeHhKr/rA9OC1VuA2ThY1j48KC0KbvHd4fQSfcLFBd52elIaCXdlJi/ybq8tjGeeq
+	 1qo5fNn8snAlf/QutlWfC3MlGl9nrf0lzbBYD9UuBmDK8oKSlrnZCWzhUZMs3zKkW+KyL
+	 wxmjF4/6nUeVpXVTTR7M3MgDxPxk9sV1HS1Ik+lVfpdlRyqIv7/s6ing27XktNP96Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133887;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=PBqAnWAnjRoTJUE5oUjftdJOiDtlyyoMUPoAvbqnZEI=;
-	b=Q2KX+Zxo6HuS26s2Zh3/bC35AnbmfsyH/rUkTPWpw28q5d+tI2ro6Swpyhu/YtS/zO8O
-	 xeGiqXo7zZmiJVs4VtnYv+VJhtPXlGhOXhhN4M2Si3QB3o5SUlPDTv2zZYJwDAuT9BMVl
-	 iWRd24Gt2MfcBeiWdIIKOqnUdyip68tMFOurbISwHVKLhpE0pICEp+54snzhWYpE5RFsM
-	 gvAc3fHBnpZGiUrS2XSaPFeJIDqHcpXcarxjdVO0kwfGcbXH8/B6WET8kp4RKsTBgTJ/X
-	 ayunWJ1OKTDVhQYPuDuS7EaKLV0AhP7z+5jWAKwH5ZSCd/Txxy/YV3PsgBzOwL7QSgQ==
+	bh=nvJHWIU0miUvOXcvPaR+HDRgSHcDq2OZGnh+ZMsOGfQ=;
+	b=nk84Lxex0xNyhlVbvxcJLWyt/AXC5WjT1aCmyc2pYL3ORwKEcFPxG7attwhGkxKJE2Qm
+	 JfQKu4TrNa5UFiBZU6y75+1/Pt7iv/DzimMwgYjQi2I76XGU2k34E8Hm7zEkSdKGweW/W
+	 w8jR7rAwaf5qe0X9M6LCtrtVj5T+mXaRcPqliIIXBmiX9/kmSzPdmnY8KS5LsHXSv62Pn
+	 4sD27e2AZvIn9WA+Xh6X2EgB4dS3q5Toyv6Dve2Pexix3ot5ttDCV6iYz12ug9ww2vUoE
+	 jneORDj++USlxmxjy5CScCKnFa+xktTGRAfgOsqiUTccIS/iWCgKJrhSyCcFrRuM7BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdpRLdHH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7jghNBU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288AE606A327;
-	Tue,  1 Dec 2026 14:04:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8B3606A32F;
+	Tue,  1 Dec 2026 14:04:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdpRLdHH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E24B51F008A0;
-	Tue,  1 Dec 2026 14:04:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i7jghNBU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FAF21F0092C;
+	Tue,  1 Dec 2026 14:04:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796133885;
-	bh=PBqAnWAnjRoTJUE5oUjftdJOiDtlyyoMUPoAvbqnZEI=;
+	s=k20260515; t=1796133886;
+	bh=nvJHWIU0miUvOXcvPaR+HDRgSHcDq2OZGnh+ZMsOGfQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TdpRLdHHrP4EsCPOPgIVwuk0D/KTPtw/X3AKo2kZHdrBF5a1a0FqhncIFT18VFKrq
-	 bjx+2qiu1Gc7BHQGfTizPo576W7WKD7MQMRLbrxdX4WAVNfCfctWs00KbZBHWWawUe
-	 oXqnI8EKsko6YR46tlvdXeF0CBoKOiQPp44nbnANayRJQdqrOM/nQ2Rb0U6kvfL0Nr
-	 mRwTwdPEhTSW9F5VpsWmrQPMXZjplggXkY77HTI/ySGiQsmTohOvTUh6QeESy4xgk8
-	 njDqGDBW0Jy7shg89/E3RmAd+PadKOoGQdtfKlzRd7u5+u+Gg9WeO8oQeMGjtD1bvk
-	 UbUN8e+wK/IwA==
-Subject: Re: [PATCH net v9 1/3] nfc: nci: add a pre-unregister shutdown stage
+	b=i7jghNBU6Njbo5uQPpxX4QrN/ikD5b6FwSbGhQd9Ta7A4nbJzEOq2dZTOE86oyiLi
+	 hs/GSsKamgqpHJ0ywT1b4+VySvCxD/EOjw8biVhIETKeJ2xngLKmR5PwvKomEnV6Rm
+	 DfEgtmOKfmPuW7QBhSjdR3BWRx/Xdy0Rm6oBXDmu5Mla67ZN80v2yCUmfmvdIi/8Wu
+	 1SDWGdA2NIKerK9uFSTGacqG7hg7Rtf+l0iyvPJOnbKTmVBwa+E+6ckwX3HEAfOHRC
+	 KuI2zigXbQbgIzxGS9/9Txf4syu19ZnHvXo97HEoncP0UD+ixkLqqN26uzQH0ggfhb
+	 ZtnZgWqFFy5qw==
+Subject: Re: [PATCH net v9 2/3] nfc: nfcmrvl: serialize firmware completion
+ and teardown
 From: netdev-bot+sashiko@kernel.org
 To: shubham@octane.security
 Cc: netdev@vger.kernel.org, horms@kernel.org, gio@octane.security,
  david@ixit.cz, oe-linux-nfc@lists.linux.dev, kuba@kernel.org
-Date: Tue, 01 Dec 2026 14:04:44 +0000
-Message-ID: <179613388446.3146.16478558901406623474@kernel.org>
-In-Reply-To: <20261130130240.65411-2-shubham@octane.security>
-References: <20261130130240.65411-2-shubham@octane.security>
+Date: Tue, 01 Dec 2026 14:04:45 +0000
+Message-ID: <179613388583.3146.2330494470837938376@kernel.org>
+In-Reply-To: <20261130130240.65411-3-shubham@octane.security>
+References: <20261130130240.65411-3-shubham@octane.security>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -62,10 +63,10 @@ List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 3
+Critical: 0 · High: 1 (2) · Medium: 0 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -73,283 +74,225 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] nfc: nci: premature NCI_CLOSING before ops->close() stalls close
-  commands
-- [Low] The new `struct nci_ops::shutdown` kernel-doc
-  (include/net/nfc/nci_core.h:71-76) says the callback runs "after NFC…
-- [Low] In the NCI_UP branch of nci_close_device(), the patch moves
-  `flush_workqueue(ndev->rx_wq)` (net/nfc/nci/core.c:620) ahead of…
-- [Low] nci_cancel_pending_cmds() (net/nfc/nci/core.c:169-176) is meant
-  to break the cmd_timer -> cmd_work -> cmd_timer chain "as one…
+- [High] nfcmrvl_fw_dnld_start() (drivers/nfc/nfcmrvl/fw_dnld.c) checks
+  only fw_dnld->stopping.
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  reworks the exact flush involved.
+- [High] process_state_fw_dnld() (drivers/nfc/nfcmrvl/fw_dnld.c) trusts
+  the 16-bit chunk length that the NFC controller sends.
+- [High] On the I2C and SPI PHYs, the NFCC interrupt is requested with
+  devm_request_threaded_irq() in probe.
 
 --
 
-nfc: nci: add a pre-unregister shutdown stage
+nfc: nfcmrvl: serialize firmware completion and teardown
 
-This adds an optional sleepable nci_ops->shutdown callback. It is invoked
-from nci_unregister_device() before the NCI workqueues are destroyed. It also
-adds an exported nci_cancel_pending_cmds() helper for the command timer, work
-and queue, plus an NCI_CLOSING flag that stops close-time responses from
-scheduling the next command, and it moves the rx_wq flush in
-nci_close_device() ahead of the final command cancel.
+This adds spinlock-protected active, stopping and starting state, plus an
+rx_active counter, to the nfcmrvl firmware download code. The goal is to
+serialize receive work, timeout completion and teardown. Timeout handling
+moves to a work item, and fw_dnld_over() drains receivers, stops the timer
+and work items, and cancels pending NCI commands before releasing the
+firmware.
 
-> diff --git a/include/net/nfc/nci_core.h b/include/net/nfc/nci_core.h
-> index 664d5058e66e0..fd67dc1e91e7a 100644
-> --- a/include/net/nfc/nci_core.h
-> +++ b/include/net/nfc/nci_core.h
-
-[ ... ]
-
-> @@ -67,6 +68,13 @@ struct nci_ops {
->  	int   (*open)(struct nci_dev *ndev);
->  	int   (*close)(struct nci_dev *ndev);
->  	int   (*send)(struct nci_dev *ndev, struct sk_buff *skb);
-> +	/*
-> +	 * Stop driver-private asynchronous activity after NFC admission has
-> +	 * closed and before core queues are destroyed.  This callback may sleep,
-> +	 * runs without req_lock held, and may use the still-live core workqueues
-> +	 * while draining.  It must not leave work which can submit new commands.
-> +	 */
-> +	void  (*shutdown)(struct nci_dev *ndev);
-
-[Severity: Low]
-Is "after NFC admission has closed" accurate for the point where this
-callback runs? The commit message makes the same claim ("after core
-admission closes").
-
-In nci_unregister_device() the callback runs right after
-nfc_unregister_rfkill(). That call only sets nfc_dev->shutting_down:
-
-nci_unregister_device()
-    nfc_unregister_rfkill(ndev->nfc_dev);
-    if (ndev->ops->shutdown)
-        ndev->ops->shutdown(ndev);
-    set_bit(NCI_UNREG, &ndev->flags);
-    nci_close_device(ndev);
-
-Not every NFC entry point checks shutting_down. For example,
-nfc_genl_vendor_cmd() in net/nfc/netlink.c calls cmd->doit(dev, data,
-data_len) without checking it. nfc_se_io() only checks
-device_is_registered() and dev_up.
-
-At the NCI level, NCI_UNREG is not set yet, and NCI_UP is still set for an
-up device, so nci_request() still admits requests. rx_work can still reach
-nci_rsp_packet() and re-queue cmd_work, because NCI_CLOSING is clear.
-cmd_timer and data_timer are also still live.
-
-Suppose a driver follows this comment and calls nci_cancel_pending_cmds()
-from ->shutdown on an up device. Would it race with producers it has no
-way to stop?
-
-The nfcmrvl user later in the series only drains while a firmware download
-is active. NCI_UP is clear then, so it isn't affected. Could the comment and
-commit message be narrowed to what this ordering actually guarantees?
+> diff --git a/drivers/nfc/nfcmrvl/fw_dnld.c b/drivers/nfc/nfcmrvl/fw_dnld.c
+> index 8b9d5257320dc..00c0e9e3e548b 100644
+> --- a/drivers/nfc/nfcmrvl/fw_dnld.c
+> +++ b/drivers/nfc/nfcmrvl/fw_dnld.c
 
 [ ... ]
 
-> diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
-> index 73e3a96470ace..2373d9bf4ae7b 100644
-> --- a/net/nfc/nci/core.c
-> +++ b/net/nfc/nci/core.c
-> @@ -159,6 +159,23 @@ inline int nci_request(struct nci_dev *ndev,
->  	return rc;
->  }
+> @@ -395,62 +420,80 @@ static int process_state_boot(struct nfcmrvl_private *priv,
 >  
-> +/**
-> + * nci_cancel_pending_cmds - stop and discard queued NCI commands
-> + * @ndev: NCI device
-> + *
-> + * The caller must first prevent command producers from submitting new work.
-> + * This helper may sleep and must not be called from cmd_work.
-> + */
-> +void nci_cancel_pending_cmds(struct nci_dev *ndev)
-> +{
-> +	timer_delete_sync(&ndev->cmd_timer);
-> +	atomic_set(&ndev->cmd_cnt, 0);
-> +	cancel_work_sync(&ndev->cmd_work);
-> +	timer_delete_sync(&ndev->cmd_timer);
-> +	skb_queue_purge(&ndev->cmd_q);
-> +}
-
-[Severity: Low]
-Does this fully break the cmd_timer -> cmd_work -> cmd_timer chain?
-
-Suppose nci_cmd_work() has already passed the cmd_cnt check when
-atomic_set(&ndev->cmd_cnt, 0) runs. It still decrements:
-
-nci_cmd_work()
-    if (atomic_read(&ndev->cmd_cnt)) {
-        skb = skb_dequeue(&ndev->cmd_q);
-        ...
-        atomic_dec(&ndev->cmd_cnt);
-        ...
-        nci_send_frame(ndev, skb);
-        mod_timer(&ndev->cmd_timer,
-                  jiffies + msecs_to_jiffies(NCI_CMD_TIMEOUT));
-
-That leaves cmd_cnt at -1, and nci_cmd_work() treats any non-zero value as
-a credit.
-
-The same cmd_work also re-arms cmd_timer. If that timer fires between
-cancel_work_sync() and the second timer_delete_sync(), nci_cmd_timer()
-queues the work again after the only cancel has returned:
-
-nci_cmd_timer()
-    atomic_set(&ndev->cmd_cnt, 1);
-    queue_work(ndev->cmd_wq, &ndev->cmd_work);
-
-Nothing cancels that cmd_work. It races with skb_queue_purge(&ndev->cmd_q).
-If an skb is still queued, it gets sent and cmd_timer is re-armed after the
-helper has returned.
-
-The window is narrow, since cmd_timer is armed for NCI_CMD_TIMEOUT just
-before. Later users also set cmd_cnt back to 1 before use, so the -1 has no
-visible effect today. A concurrent cmd_work can happen, though, for example
-during an nfcmrvl firmware download when fw_dnld_over() runs from
-timeout_work while cmd_work is sending.
-
-Would disable_work_sync(), or a closing check in nci_cmd_timer(), close
-this loop?
+>  static void fw_dnld_rx_work(struct work_struct *work)
+>  {
 
 [ ... ]
 
-> @@ -597,10 +615,12 @@ static int nci_close_device(struct nci_dev *ndev)
->  
->  	clear_bit(NCI_INIT, &ndev->flags);
->  
-> -	/* Flush cmd and tx wq */
-> -	flush_workqueue(ndev->cmd_wq);
-> +	/* Drain responses which completed a close-time request before cancel. */
-> +	mutex_unlock(&ndev->req_lock);
-> +	flush_workqueue(ndev->rx_wq);
-> +	mutex_lock(&ndev->req_lock);
+> +	spin_lock_irqsave(&fw_dnld->rx_lock, flags);
+> +	if (fw_dnld->stopping || fw_dnld->starting || !fw_dnld->active) {
+> +		spin_unlock_irqrestore(&fw_dnld->rx_lock, flags);
+> +		return;
+> +	}
+> +	skb = skb_dequeue(&fw_dnld->rx_q);
+> +	spin_unlock_irqrestore(&fw_dnld->rx_lock, flags);
+> +	if (!skb)
+> +		return;
+
+[ ... ]
+
+> +	case STATE_FW_DNLD:
+> +		ret = process_state_fw_dnld(priv, skb);
+> +		break;
 
 [Severity: High]
-This is a pre-existing issue and was not introduced by this patch. Since the
-patch reworks this flush, though: can it deadlock against device_lock?
+This isn't a bug introduced by this patch, but this path is being reworked,
+so it seemed worth asking. Does process_state_fw_dnld() trust the chunk
+length from the controller too much?
 
-nfc_dev_down() holds device_lock(&dev->dev) across dev->ops->dev_down().
-That reaches the flush through nci_dev_down() -> nci_close_device() ->
-flush_workqueue(ndev->rx_wq).
+In SUBSTATE_WAIT_COMMAND the length comes straight from the device. The only
+check is against a complement that the device also supplies:
 
-Meanwhile rx_work can be in nci_ntf_packet() ->
-nci_rf_discover_ntf_packet() or nci_target_auto_activated(). Both call
-nfc_targets_found(), which takes device_lock before it checks polling:
+	len = get_unaligned_le16(skb->data);
+	...
+	if (((~len) & 0xFFFF) != comp_len) {
+	...
+	priv->fw_dnld.chunk_len = len;
 
-nfc_targets_found()
-    device_lock(&dev->dev);
+Then in SUBSTATE_WAIT_ACK_CREDIT:
 
-    if (dev->polling == false) {
-        device_unlock(&dev->dev);
-        return 0;
-    }
+	out_skb = alloc_lc_skb(priv, priv->fw_dnld.chunk_len);
+	...
+	skb_put_data(out_skb,
+		     ((uint8_t *)priv->fw_dnld.fw->data) + priv->fw_dnld.offset,
+		     priv->fw_dnld.chunk_len);
 
-If rx_work blocks on device_lock while nfc_dev_down() holds it, the
-single-threaded rx_wq can't serve the close-time
-__nci_request(nci_reset_req), so that request waits out NCI_RESET_TIMEOUT.
-After that, flush_workqueue(ndev->rx_wq) waits on rx_work, and rx_work
-waits on device_lock.
+alloc_lc_skb() takes a uint8_t plen. A chunk_len such as 0xFF00 therefore
+sizes the skb for only len & 0xff payload bytes, and hdr->plen is also
+wrong.
 
-nci_rf_discover_ntf_packet() has no NCI state gate. A late or misbehaving
-RF_DISCOVER_NTF or RF_INTF_ACTIVATED_NTF can therefore arrive during
-NFC_CMD_DEV_DOWN or an rfkill block, for example after stop_poll. Because
-device->mutex is in lockdep's novalidate class, lockdep won't report it.
-Once stuck, a later nci_unregister_device() would also block in
-nfc_unregister_rfkill().
+Can skb_put_data() then hit skb_over_panic() once chunk_len exceeds the
+tailroom?
 
-The old code did the same flush at the end of nci_close_device() under the
-same device_lock. This patch moves it earlier and drops req_lock around it,
-but it still runs inside nfc_dev_down()'s device_lock.
+Separately, fw_dnld.offset starts from binary_config->offset in
+process_state_open_lc() and grows by chunk_len on every data credit. It is
+never compared against fw->size.
 
->  
-> -	timer_delete_sync(&ndev->cmd_timer);
-> +	nci_cancel_pending_cmds(ndev);
->  	timer_delete_sync(&ndev->data_timer);
+Can a controller make the driver read past the end of fw->data and send that
+memory to the device?
 
-[Severity: Low]
-The rx_wq flush now comes before data_timer is deleted. Before this patch,
-data_timer was deleted first and rx_wq was flushed last, so rx_work was
-idle when nci_close_device() returned.
-
-Can nci_data_timer() fire between flush_workqueue(ndev->rx_wq) and
-timer_delete_sync(&ndev->data_timer)?
-
-nci_data_timer()
-    set_bit(NCI_DATA_EXCHANGE_TO, &ndev->flags);
-    queue_work(ndev->rx_wq, &ndev->rx_work);
-
-Nothing drains that rx_work before nci_close_device() returns. On the
-nfc_dev_down() path, nci_rx_work() can then call
-nci_data_exchange_complete(..., -ETIMEDOUT). That can happen at the same
-time as close's own -ENODEV completion, or after close has returned.
-
-test_and_clear_bit(NCI_DATA_EXCHANGE) still prevents a double callback.
-If rx_work wins that race, though, data_exchange_cb gets -ETIMEDOUT instead
-of -ENODEV, and it may still be running after nfc_dev_down() returns. On the
-unregister path, destroy_workqueue(rx_wq) still drains it.
-
-Would deleting data_timer before the rx_wq flush avoid this?
+nfcmrvl_fw_dnld_start() also casts fw->data to struct nfcmrvl_fw and reads
+magic, phy, helper and firmware without checking that fw->size is at least
+sizeof(struct nfcmrvl_fw). Would a truncated firmware file cause an
+out-of-bounds read there?
 
 [ ... ]
 
-> @@ -589,6 +606,7 @@ static int nci_close_device(struct nci_dev *ndev)
->  	set_bit(NCI_INIT, &ndev->flags);
->  	__nci_request(ndev, nci_reset_req, (void *)0,
->  		      msecs_to_jiffies(NCI_RESET_TIMEOUT));
-> +	set_bit(NCI_CLOSING, &ndev->flags);
->  
->  	/* After this point our queues are empty
->  	 * rx work may be running but will see that NCI_UP was cleared
+>  void nfcmrvl_fw_dnld_recv_frame(struct nfcmrvl_private *priv,
+>  				struct sk_buff *skb)
+>  {
+> +	unsigned long flags;
+> +
+> +	spin_lock_irqsave(&priv->fw_dnld.rx_lock, flags);
+> +	if (priv->fw_dnld.stopping || !priv->fw_dnld.active) {
+> +		spin_unlock_irqrestore(&priv->fw_dnld.rx_lock, flags);
+> +		kfree_skb(skb);
+> +		return;
+> +	}
+> +	priv->fw_dnld.rx_active++;
+> +	spin_unlock_irqrestore(&priv->fw_dnld.rx_lock, flags);
 
 [Severity: High]
-Does setting NCI_CLOSING here, before ndev->ops->close() runs, break
-drivers which send commands from their close callback?
+This is a pre-existing issue, but does this gate cover receive entries that
+come from the I2C and SPI interrupt threads after teardown?
 
-ndev->ops->close() is deliberately called while NCI_INIT is still set,
-see "NFC: nci: Move close ops call in nci_close_device", so that
-drivers can issue commands through the core command/response state
-machine. st-nci relies on this:
+Both PHYs request the NFCC interrupt with devm_request_threaded_irq(). The
+IRQ stays requested and enabled until devres runs after remove() returns.
 
-st_nci_close()
-    ndlc_close()
-        nci_prop_cmd(ndlc->ndev, ST_NCI_CORE_PROP, ...)
-            __nci_request()
+nfcmrvl_i2c_remove() and nfcmrvl_spi_remove() only call
+nfcmrvl_nci_unregister_dev(), which does:
 
-After nci_cmd_work() sends the reset request just above, cmd_cnt is 0.
-Only the "trigger the next cmd" step in nci_rsp_packet() puts it back
-to 1. On an NCI 1.x controller, nci_core_reset_rsp_packet() calls
-nci_req_complete() before nci_rsp_packet() gets to that step:
+	nci_unregister_device(ndev);
 
-nci_rsp_packet()
-    timer_delete(&ndev->cmd_timer);
-    nci_core_reset_rsp_packet()
-        nci_req_complete()    <- close thread wakes, sets NCI_CLOSING
-    nci_core_rsp_packet(ndev, rsp_opcode, skb);
-    kfree_skb(skb);
-    if (test_bit(NCI_CLOSING, &ndev->flags))
-        return;               <- cmd_cnt stays 0
+	nfcmrvl_fw_dnld_deinit(priv);
 
-If the woken close thread sets NCI_CLOSING first, cmd_cnt is never
-restored. The response already deleted cmd_timer, so nci_cmd_timer()
-won't restore it either. The command queued from ndlc_close() then sits
-in cmd_q and nci_cmd_work() never sends it. Close stalls for
-NCI_CMD_TIMEOUT before __nci_request() returns -ETIMEDOUT. ndlc_close()
-then powers the PHY down without the mode-set command ever reaching the
-controller.
+	nci_free_device(ndev);
+	kfree(priv);
 
-Even when the reset response wins that race, the response to the first
-close-time command will see NCI_CLOSING. A close callback which sends
-more than one command would then stall on the second one.
+Nothing disables or frees the IRQ first, and drv_data->priv is never
+cleared. So this guard in nfcmrvl_i2c_int_irq_thread_fn() still passes:
 
-The rx_wq flush and nci_cancel_pending_cmds() only run after
-ops->close() returns. Would setting NCI_CLOSING after ops->close(), for
-example next to clear_bit(NCI_INIT), still give the ordering the commit
-message describes? Or does the nfcmrvl shutdown path later in the
-series depend on it being set before ops->close()?
+	if (!drv_data->priv)
+		return IRQ_HANDLED;
+
+	if (test_bit(NFCMRVL_PHY_ERROR, &drv_data->priv->flags))
+
+Suppose the controller raises an interrupt after kfree(priv). Can the
+thread handler then read the freed priv and ndev through nci_skb_alloc()
+and nfcmrvl_nci_recv_frame(), and possibly enter
+nfcmrvl_fw_dnld_recv_frame()?
+
+The SPI thread handler calls nfcmrvl_nci_recv_frame(drv_data->priv, ...) in
+the same way.
+
+The stopping and rx_active state lives inside the freed priv, so it can't
+reject entries that begin after the free. No patch in this series quiesces
+the IRQ either.
+
+[ ... ]
+
+> @@ -497,6 +582,13 @@ int nfcmrvl_fw_dnld_start(struct nci_dev *ndev, const char *firmware_name)
+>  	if (!firmware_name || !firmware_name[0])
+>  		return -EINVAL;
+>  
+> +	spin_lock_irqsave(&fw_dnld->rx_lock, flags);
+> +	if (fw_dnld->stopping) {
+> +		spin_unlock_irqrestore(&fw_dnld->rx_lock, flags);
+> +		return -ENODEV;
+> +	}
+> +	spin_unlock_irqrestore(&fw_dnld->rx_lock, flags);
+> +
+>  	strscpy(fw_dnld->name, firmware_name);
+
+[Severity: High]
+Should this also reject a start while fw_dnld->active is set, or while a
+fw_dnld_over() is still running?
+
+nfc_fw_download() in net/nfc/core.c only rejects shutting_down and dev_up.
+It does not check fw_download_in_progress, unlike nfc_dev_up().
+
+So a second NFC_CMD_FW_DOWNLOAD during an active download reaches this
+point. It then overwrites fw_dnld->name, fw, header, binary_config and
+state while rx_work, timeout_work or abort still own them.
+
+For example, take download A, active with its timer armed. A second request
+names an existing file with the wrong magic or phy:
+
+nfcmrvl_fw_dnld_start()
+    request_firmware(&fw_dnld->fw, ...)   <- A's firmware leaks
+    release_firmware(fw_dnld->fw);
+    fw_dnld->header = NULL;
+    return -EINVAL;                       <- fw_dnld->fw left dangling
+nfc_fw_download()
+    dev->fw_download_in_progress = false;
+
+fw_dnld->active is still true, so when A's timer fires:
+
+fw_dnld_timeout_work()
+    fw_dnld_over()
+        release_firmware(fw_dnld->fw);    <- second release
+
+Can this double free the struct firmware?
+
+If a queued frame is processed before the timer fires,
+process_state_init() would dereference the NULL header. Alternatively,
+process_state_fw_dnld() would read the freed fw->data.
+
+If the second request names a file that doesn't exist, request_firmware()
+sets fw_dnld->fw to NULL. Would A's state machine then dereference
+fw_dnld->fw->data with fw_dnld->fw NULL?
+
+There is also a window in fw_dnld_over() itself:
+
+	fw_dnld->active = false;
+	spin_unlock_irqrestore(&fw_dnld->rx_lock, flags);
+
+	strscpy(name, fw_dnld->name);
+	wait_event(fw_dnld->rx_wait, !READ_ONCE(fw_dnld->rx_active));
+	timer_delete_sync(&fw_dnld->timer);
+	...
+	nci_cancel_pending_cmds(priv->ndev);
+	skb_queue_purge(&fw_dnld->rx_q);
+
+	if (fw_dnld->fw) {
+		release_firmware(fw_dnld->fw);
+
+fw_dnld_over() runs from the work items and from abort without
+device_lock. If start() runs during these sleeping steps, could
+fw_dnld_over() release the new download's firmware, purge its rx_q,
+delete its timer and clear fw_download_in_progress?
+
+The commit message says firmware state is released "exactly once". Does
+that hold while start() does not check the new active flag?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130130240.65411-1-shubham%40octane.security
