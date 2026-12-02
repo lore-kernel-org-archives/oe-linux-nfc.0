@@ -1,70 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225536;
-	b=xgRTsqubQGhzsKPm4iJnWdMVvjIduaG4ecD5Loyy6dp5c1//KRgSaLM4qmY+qAwqW/ND
-	 jk+DTJKaMqZLow8KP2hH2WJchtTGjYrarYqWk6vJlo0MaXqfFkPJxrxEjI75xX1SR87Ej
-	 DJDJzxqKDe7UMieehGNjlfZOIsxcojyTnvgVsAKHfPg2L4wmyhasTeOjCt2+0VM7T7fXM
-	 D2fm+BGpQBNYU7wacc0awwKgY3nN4lHduoDXUJi2l05+cv28hBQkrrhHlGEJSce1cqNRy
-	 Yxp4/sJ3dlz7dGBMcAKobYjQ3YSLA/CScy4ICPCWffMAgN2S2D4Z/MtYJWwt03a8cmw==
+	t=1796226545;
+	b=14HisGnMc1bHSYT6bb3WvuknPIrCnTdSeaHwIpsPVd+EFnYxzSPDTjPRKTbShRQz3O/k
+	 +deH0SHPK6H0h3isLtHLf/7THsNDCdTE2zzmqEObzdEJsr5BXPFlFsYq9iLdLfek9mMuH
+	 0sMoPJCIKDwKblZRW7ekYF9tU46mx0oLXwxxen5sEcEULXqqxegcOkUxiOTbA53cixZxy
+	 QVcjkw67+A5fs1wQvi0nnAdN+M7UdoVGRZBTsBcU8PtIiZGW6cKCnUCM0oiv0/kgCyxYU
+	 rUs7NRSCpTIXT2AeQs5o1IEO2EIuLFvYHJ4z0hpHE6IWK0EVf24BT2wiptnvSnkM6xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225536;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Lks1J8a3N2apKgV2pD74oFWmp9oajRaxH9CdTODFF7Y=;
-	b=lVvYX0XrNi4/t/G70h/XoBhLphD2lpxDrisdHMZ8rCgqO5OP8elC2A62TTAsdM1Y1ZX7
-	 g9Pc/V2eD2Hsvm9+MJO2cLlbXH46EaD8hnZZZkhp712MUhfWMQmT0O+DnSyE3DSxAysDX
-	 wNk2ufFTzIUP1iStOeE1yHQe2BjdIFa5p1aaAL+w/C8d+ViA2YYDBDnSMfWKcQpLOq/jc
-	 r48ZD6PdFrReN1UvIlF35RLbtIk5cVrl/NMPgyb0hiExbHJ08I8zPiQzqnw2xVnsseAgT
-	 RQ/ooInb1fh6MGWQ95GVn3iZGjp/ihDw1hmvY1fiVlJ4Ae/vk2i1KxRn9zSw4IpaxyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226545;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ynoQTAGFHakogO3+3YUEaCQxb8lZqYhY8i8d1MisLwM=;
+	b=as8WnDzvsHZwNNdOxXAGr9netGtVCblWy+2TN5+TmhmZ1FsvkneXJ7u0woElfJ2dCh2l
+	 QNPhD04WWX0FUd+IC9f85miX/ioJdQYH5vmK+KFQEWc0YSoqG/pef9E7avfJU9RHeHB15
+	 Zd5/R1ZQvxdh2aEPPUswyFThBQULGOfSMKuO2izEJYGjE39zfxochwe1XOYSoQTizkBwA
+	 jl4PKC7eNmhD4A3NPBNpOvkL/yWsa/YuQXENm10UeEwlCtSic32vusXTblDoUyir3t9F4
+	 ziooaa7weO6STFz7wYMS/uqzMKO6UDs3h5urO8owdDnMnOKC7dW91vzKzZzjplUxUsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i42nNJtd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhNkPYpU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE348606A31A;
-	Wed,  2 Dec 2026 15:32:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 455AA606A325;
+	Wed,  2 Dec 2026 15:49:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i42nNJtd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18AC91F00896;
-	Wed,  2 Dec 2026 15:32:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhNkPYpU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2013E1F00919;
+	Wed,  2 Dec 2026 15:49:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225536;
-	bh=Lks1J8a3N2apKgV2pD74oFWmp9oajRaxH9CdTODFF7Y=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i42nNJtd+y4AUd2y3ZmgZ++C6ddhYXcwfvS2ryiqBFbPGe6DfFaQHxmC3J6A6z2Nq
-	 Z5pfpzXho56HVWB/fOIEMlJmQjsHUKVl8a3vb89Uhv2MPPvC6KwGwk1QM55ER7unuQ
-	 CRoxK0fKrzCoSvqVxxaQUrEg5JwJwfrOw8YGMUkYK2pIS9KrwEXH9dB9IfuFj9wOTw
-	 rY4o1I9Q1dg0leYW3L4Bwjvglmp3YaV8bYJgKDgwQOVMSOZzhODjMyTYcugBgx6Z2f
-	 hXCNeft+NT8cI5sr2uM/AIc1eVdLh6XFGlv4lWcq+aZ1nGNFOluhYjQZDRRJXQOMZO
-	 0h8z5ztkfSUzQ==
+	s=k20260515; t=1796226544;
+	bh=ynoQTAGFHakogO3+3YUEaCQxb8lZqYhY8i8d1MisLwM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BhNkPYpU2YpIT7mSYWfvhCQ3JeYZWeFbbi5hz1Pclv54EJJJdIIB8MFQGf0Co0O1M
+	 CRnqtjBZCKSACiISDUfHGcZBG3j9QmvxDwWFkraytxdfP1GmI2+kjNw3dMDbaygboT
+	 bM+q+UQzAcEVDt3QtWh60aU056JSWj43AMIYBO+gO+LBpEOSCCj9tddKVBoMQ47aXG
+	 o25y9QMr+6Dy5dDYBZqras+AXIA5fqMIZeu3Dq4et8SwPfzrNFDgQZVVJjf66uQPjA
+	 GajCksl06IRE5DvHu+3LwdDToRGhUiEUsB7OyHA7MiFELLEkLPxXqZmhH7WAhN6Lqx
+	 toXp8Nia8cf3A==
+Date: Wed, 2 Dec 2026 15:49:00 +0000
 From: Simon Horman <horms@kernel.org>
-To: xuyuqiabc@gmail.com
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	oe-linux-nfc@lists.linux.dev,
-	david@ixit.cz,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	stable@vger.kernel.org,
-	vega@nebusec.ai,
-	weir@nebusec.ai,
-	xuyq21@lenovo.com,
-	mgreer@animalcreek.com,
-	u.kleine-koenig@baylibre.com,
-	ian.ray@gehealthcare.com,
-	dmitry.torokhov@gmail.com,
-	thierry.escande@linux.intel.com,
-	sameo@linux.intel.com
-Subject: Re: [PATCH net v3 1/1] nfc: digital: fix use-after-free in unregister
-Date: Wed,  2 Dec 2026 15:31:36 +0000
-Message-ID: <20261202153135.109610-2-horms@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261121181620.57904-1-xuyuqiabc@gmail.com>
-References: <20261121181620.57904-1-xuyuqiabc@gmail.com>
+To: Suyuan Wang <shyckless@gmail.com>
+Cc: david@ixit.cz, kuba@kernel.org, edumazet@kernel.org, pabeni@redhat.com,
+	davem@davemloft.net, oe-linux-nfc@lists.linux.dev,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net] nfc: only send the SE_IO response to privileged
+ listeners
+Message-ID: <20261202154900.GB36956@horms.kernel.org>
+References: <20261121-nfc-se-io-filter-v1-1-a28b383a6300@gmail.com>
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -74,125 +58,57 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261121-nfc-se-io-filter-v1-1-a28b383a6300@gmail.com>
 
-This is an AI-generated review of your patch. The human sending this
-email says "This review does seem to be a legitimate concern, I'd
-suggest dropping the duplicate call to cancel_delayed_work() in
-trf7970a_abort_cmd()"
-Full review at: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261121181620.57904-1-xuyuqiabc@gmail.com?part=1
----
-nfc: digital: fix use-after-free in unregister
+On Sat, Nov 21, 2026 at 11:21:13AM +0000, Suyuan Wang wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+> 
+> NFC_CMD_SE_IO sends an APDU to a secure element and needs CAP_NET_ADMIN
+> (GENL_ADMIN_PERM). The response from the secure element is not sent
+> back to the requester, though: se_io_cb() multicasts it with
+> NFC_ATTR_SE_APDU on the "events" group, and generic netlink lets any
+> user join that group. So an unprivileged user can read every response
+> APDU that a privileged process exchanges with the secure element.
+> 
+> The response has to stay on the multicast group, because that is where
+> userspace reads it: neard's seeld sends NFC_CMD_SE_IO on one socket and
+> handles the response on the socket it has subscribed to "events".
+> Requiring CAP_NET_ADMIN for the whole group would also hide the device
+> and target events from unprivileged listeners.
+> 
+> So keep the multicast, but filter the receivers: deliver the SE_IO
+> response only to sockets that were opened with CAP_NET_ADMIN in the
+> initial user namespace, the capability that NFC_CMD_SE_IO itself needs.
+> The check uses the credentials of the socket's opener, as
+> do_one_broadcast() does, because se_io_cb() runs in the driver's
+> context; a socket opened by a privileged process still gets the
+> response after the process drops the capability or passes the socket
+> on. Kernel sockets have no file and are skipped. Other events on the
+> group are not affected.
+> 
+> Found with a static analysis tool and checked by hand.
+> 
+> Fixes: 5ce3f32b5264 ("NFC: netlink: SE API implementation")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+> ---
+> Tested in QEMU (x86_64, KASAN) with a test-only NFC driver whose se_io
+> answers from a work item. Four listeners subscribe to "events": root;
+> a socket opened by root that then drops CAP_NET_ADMIN; and two sockets
+> opened without the capability (root without CAP_NET_ADMIN, nobody).
+> Root then does DEV_UP (which adds the secure element), ENABLE_SE and
+> SE_IO.
+> 
+> Before: all four get SE_ADDED and the SE_IO response with the APDU.
+> After:  root and the socket opened by root get both; the two sockets
+>         opened without the capability get SE_ADDED only.
+> 
+> Not tested on hardware (st21nfca and st-nci implement se_io).
 
-This patch makes nfc_digital_unregister_device() abort the in-flight
-driver command and drain the completion works before it frees the queued
-commands. It also stops new commands from being queued or submitted once
-the device is shutting down. The port100, nfcsim, st95hf and trf7970a
-drivers are updated so that no completion callback can run after abort or
-removal.
+Reviewed-by: Simon Horman <horms@kernel.org>
 
-> diff --git a/drivers/nfc/trf7970a.c b/drivers/nfc/trf7970a.c
-> index 001748d91ec1c..bf3567c146fff 100644
-> --- a/drivers/nfc/trf7970a.c
-> +++ b/drivers/nfc/trf7970a.c
-> @@ -652,6 +652,12 @@ static void trf7970a_send_upstream(struct trf7970a *trf)
->  	dev_kfree_skb_any(trf->tx_skb);
->  	trf->tx_skb = NULL;
->  
-> +	/*
-> +	 * A timeout handler may already be running and waiting for trf->lock.
-> +	 * It must not deliver another completion after this one.
-> +	 */
-> +	trf->ignore_timeout = true;
-> +
 
-[Severity: High]
-This is a pre-existing issue, but with this change, can
-trf7970a_issue_eof() leave the driver stuck with a stale cb_arg when
-trf7970a_cmd() fails?
-
-trf7970a_issue_eof() does not return after it completes the command on an
-error:
-
-drivers/nfc/trf7970a.c:trf7970a_issue_eof() {
-	ret = trf7970a_cmd(trf, TRF7970A_CMD_FIFO_RESET);
-	if (ret)
-		trf7970a_send_err_upstream(trf, ret);
-
-	ret = trf7970a_cmd(trf, TRF7970A_CMD_EOF);
-	if (ret)
-		trf7970a_send_err_upstream(trf, ret);
-
-	trf->state = TRF7970A_ST_WAIT_FOR_RX_DATA;
-	...
-	schedule_delayed_work(&trf->timeout_work,
-			      msecs_to_jiffies(trf->timeout));
-}
-
-The first trf7970a_send_err_upstream() calls trf->cb(), which is
-digital_send_cmd_complete(). That queues cmd_complete_work, which frees
-the digital_cmd.
-
-If the EOF command fails as well, the second call passes the same cb_arg
-again. digital_send_cmd_complete() can then write cmd->resp into a freed
-digital_cmd and queue cmd_complete_work again.
-
-In both cases the state goes back to TRF7970A_ST_WAIT_FOR_RX_DATA and a
-new timeout is armed for a command that has already completed.
-trf->cb_arg is never cleared.
-
-Before this patch, the re-armed timeout delivered that stale completion.
-With the unconditional ignore_timeout = true above,
-trf7970a_timeout_work_handler() now only clears the flag:
-
-	if (trf->ignore_timeout)
-		trf->ignore_timeout = false;
-
-The device then stays in WAIT_FOR_RX_DATA. trf7970a_send_cmd() and
-_trf7970a_tg_listen() reject every new command with -EIO ("Bogus state"),
-so cb_arg is never refreshed.
-
-What happens on the next event in that state? An SRX IRQ would reach
-skb_tailroom(skb) in trf7970a_drain_fifo() with trf->rx_skb == NULL. An
-error IRQ, or trf7970a_shutdown() on suspend or remove, would call
-trf->cb() through trf7970a_send_err_upstream(trf, -ECANCELED) with the
-freed digital_cmd as cb_arg.
-
-Should trf7970a_issue_eof() return after each trf7970a_send_err_upstream()
-call?
-
-[ ... ]
-
-> @@ -1903,7 +1909,9 @@ static void trf7970a_abort_cmd(struct nfc_digital_dev *ddev)
->  		trf->aborting = true;
->  		break;
->  	case TRF7970A_ST_LISTENING:
-> -		trf->ignore_timeout = !cancel_delayed_work(&trf->timeout_work);
-> +	case TRF7970A_ST_LISTENING_MD:
-> +		if (!cancel_delayed_work(&trf->timeout_work))
-> +			trf->ignore_timeout = true;
->  		trf7970a_send_err_upstream(trf, -ECANCELED);
-
-[Severity: Low]
-The commit message says:
-
-    Preserve an ignore_timeout already set by the IRQ path, and cancel the
-    timeout work synchronously after shutdown and before unregister
-
-Does this conditional store change anything?
-trf7970a_send_err_upstream() calls cancel_delayed_work() again and then
-calls trf7970a_send_upstream(). That function now sets
-trf->ignore_timeout = true unconditionally.
-
-So ignore_timeout ends up true whichever branch is taken here. The same
-is true of the new LISTENING_MD hunk in trf7970a_shutdown().
-
-The store that actually stops a running timeout handler from completing
-the command a second time is the one added to trf7970a_send_upstream().
-
-This is tagged for stable. Could the commit message say that the abort and
-shutdown hunks depend on the trf7970a_send_upstream() change, so a
-backport does not take one without the other? Alternatively, could the
-redundant cancel_delayed_work() and conditional store be dropped?
--- 
-pw-bot: changes-requested
