@@ -1,78 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796152439;
-	b=BW5ECNU8ShcIJ/YMztUchIaGkQZpyeb6Nq9knu7f9gvJfqQndSo4V3g0nNBHB6sseWgK
-	 bWgcyTY8QCkz2yThoTm36hvWThxdlsBe9nAVERbFKTpZwxBszIXBzzxH7A194y0LEn2nM
-	 t7LMfsgIL97+ntP12ux8bp3/Ed2yy3DhnUc8WT1m/pNONrtsvqui7S9NX9vp4m0XZzx+0
-	 JGy6Lb8vLKbLaZpU2VE1/ocDFXwaWJ+eHDOz6dE9NUbxpzRZdPC18XuRyQKTngjN2bWEe
-	 e34p+gKotnogr35O5wkuB0PpOkhx6Xv/Riycas08QwYHk5EF/1G5pJaajLY8B3/s/sQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152439;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kssX9y58vZ3G/eGKRP/mucRkTg69HHUltEtL8vIqJm4=;
-	b=HMD5DVeG4tKlYNycYgnwyh9bfL61WB5H3Khd0jFxmRF07z9AdbqcDETNpmDZTTN/iJ+V
-	 zjoUINDkpm2vvBR3mlQ/A6yEibEPW/YF01plI8WqfvWAeoOljLxYP4RaA9VUmfLs5Beip
-	 8IEC8G8jMB3u8Dh+xCzRt2aIf71EdxXHRk7T+oiq26OgYseZiHkend7ErEr7RHSPD/p0N
-	 ggJcEN7MMEnb9rLFMq0VjzrWEnN0moRPwqgc9e/FdtG1JSIRofG+ipmuLfnr0e7J60Muk
-	 QWUI+adPsp2ced8fQX8hD17e05R7m8GDnZTNJV0WHHH7egHN8Wd903vb4CthM2PElpQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlYCORCs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796182244;
+	b=BnWO7l3r+nXNlEfrP416a8zeDqGoxGdpZw53iLoFtDTSDrKeb9JUcf6G8skD3FQzvF+H
+	 ieep2vMP5yVpxhsewH+SUI7uWNR+vV3ayjP9PGCe9jw26K91NdPwzGkRo/2TIZU4AE672
+	 wgW76wc/HHQfXo6ck0p29IcYSG1HkjiLQbums6zIshIXX3tAqgk1juDNcpfonQaVgQYjy
+	 qRKRFb1qVm8VVUdTzyNlP/vqUYQv03q61bR+5RakFHzm/x2QxzS2AkdYhiTjHaVfQEvaT
+	 QQOy0u9nlm+M1298Bs9/3Wb2H6lEUkpQ3QXvVVo+Lhex+GJBYjol8TMS4TeXPLYfgFQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796182244;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=EMetO+0IlJ4V2aZONE200sMBtpu2W74VyHZ2OKEoNck=;
+	b=DnRD780wMoNbFa0cuK4sIYnD0FWyvV4rtKdXF0K1GNkwXhxNRYbGyFNOC/HyNC0E7Lh6
+	 IcX67EG0beBfiyfXPjeFBvhGb8RF5xZig2VS2BWVNBGQgruL1nrDBgXlbSVeimCmZixHc
+	 TFvXy+tcGJ6ywrVnj4CJwxzCo23Jyhhk7jQ+Q+ADnsDMpJng0OD1HiRzK3hfhP1xseYDT
+	 lhZ669KoEbVhuMx29QMMt80pRmWGjg2/1CkAGcIlhYvZfLkNfV1ukp9ncEUcPt1mMRpc7
+	 rG4IZpJ8PxlijhgZSQbY1IxLHOOsi/9wTrSNujvmDBoUNsluc2b8jFuo4MdsmObQ3Dg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinsec.com.cn;
+	spf=pass smtp.mailfrom=kylinsec.com.cn;
+	arc=none smtp.remote-ip=54.204.34.130
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF28606A325;
-	Tue,  1 Dec 2026 19:13:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlYCORCs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796152438;
-	b=nwBHC16/Bb21RGg6sJTtyYqYFpKdcIwh8grTLLPhfKLF0URGDLarF67anFMW5OwDyM7p
-	 Fpd52BNEIqSpHcvcoS+mz/npzdQt/INASxnajRfiflbt0xUB6NKqEuSeY2vi2d16sSjoq
-	 1I6Eb1yU0xWOTvSAYXxRcKooAu2H3D4CA9yy8l0wFPlFoJR4ENnBlci63HZKEi9Erhj9K
-	 hq4TSYNQKx07cf4eH7Gn2GnI1E/9xc3Wk/GWzLVwthEteLPdJxcTKwB0Qi3PJtfbR/mpN
-	 1a2oALSoVrvYOLSQIdKkMl3sim0rvy1FzZiIn0LuXGHqoHaQ7TG9ZZQ4CKV+iZMF4XQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796152438;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kssX9y58vZ3G/eGKRP/mucRkTg69HHUltEtL8vIqJm4=;
-	b=glKeaEeTaVl1GXMvdAt4+xX+KU+e38Shhmt6JOLl5qU3Bd/jZCOBQ3OZ8wvRzAXtERRq
-	 CUrWkso+TuQTx4cJT6S4l9530lPV43ldyhkjsogPSDUn1Gp2VkL5nNVOmZkPwnMHJD+mU
-	 x0pqbmC3AyQ3KLG4A9sF7pqwroByt41WQYHMWmj8x4QBQJIbHA6+pcWN5DLLW7iyVPBsV
-	 Cj90m9J2Us/wpbLo81zUupVR4wEfDx/Xm4ZPtqQ2AA4T/jchesrYmcG/0goGasSfOJwmD
-	 wUrgVb98Q0dMANZco7x0TBy1YKAETAutvt/JAXLKx+bktJWGwHnn1+c/E5DhcMgYa/A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7EDBE1F000C1;
-	Tue,  1 Dec 2026 19:13:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152438;
-	bh=kssX9y58vZ3G/eGKRP/mucRkTg69HHUltEtL8vIqJm4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OlYCORCsEYB9wyGixU7eMGTSiWheMq88vucWT1iz7LlTEGKoz+aHDqok8uZHTO9Dg
-	 jEgfZF210prj7AKoo2v5HuF54caAOndRTliBERdGSVJaYUajFdu38s3ag5phLk4tbO
-	 1VUZuxFIiFeLItuMpcwkaBICR3Ru/vNXtP+x/47ZzCAUELK2d60ZZeexRYIQK+LcpN
-	 I4Ok7xUgRawrmr+iyLElM5jOQaL0O0/sr4ylTWR+0UDmkph3NZIZnpF7ypezoGBGBb
-	 uZp442rWDEh3wuAibWXeZyYRdXPI4jlh+3Viii/U3PXGUIsXLGWhMgsuIwYd3WaIzB
-	 MkcROTNYSlbfg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4EEE84EFA8;
-	Tue,  1 Dec 2026 19:13:41 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:13:41 +0400
-Subject: [PATCH net 5/5] nfc: nfcmrvl: do not use devres for the reset GPIO
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90371606A325
+	for <oe-linux-nfc@lists.linux.dev>; Wed,  2 Dec 2026 03:30:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90371606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
+X-QQ-mid: zesmtpgz7t1796182213t61ccf4d6
+X-QQ-Originating-IP: y+BOYWV5UJc48RIEAfTt79T1RhVO+51GY75Y+b5JjBY=
+Received: from kylinsec-189.localdomain ( [175.0.188.152])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 02 Dec 2026 11:30:11 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 972106913253624
+EX-QQ-RecipientCnt: 11
+From: Hu Xinyao <huxinyao@kylinsec.com.cn>
+To: David Heidelberg <david@ixit.cz>,
+	Jakub Kicinski <kuba@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	oe-linux-nfc@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hu Xinyao <huxinyao@kylinsec.com.cn>
+Subject: [PATCH net] nfc: rawsock: prevent tx_work re-arming during socket
+ release
+Date: Wed, 02 Dec 2026 12:30:11 +0900
+Message-ID: <52206D3F42758A16+1796182211.53619-1-huxinyao@kylinsec.com.cn>
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -82,148 +65,132 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-lpr-net-v1-5-6d9279b0f3f1@mbzuai.ac.ae>
-References: <20261201-s2p-lpr-net-v1-0-6d9279b0f3f1@mbzuai.ac.ae>
-In-Reply-To: <20261201-s2p-lpr-net-v1-0-6d9279b0f3f1@mbzuai.ac.ae>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Michal Simek <michal.simek@amd.com>, Esben Haabendal <esben@geanix.com>, 
- David Heidelberg <david@ixit.cz>, Jialu Xu <xujialu@vimux.org>, 
- Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Byungho An <bh74.an@samsung.com>, 
- =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-Cc: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>, 
- Andrew Lunn <andrew@lunn.ch>, netdev@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- oe-linux-nfc@lists.linux.dev, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152419; l=3969;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=JH5b1sfldHtFRK0sPds8PPSA29vbY9imPYfw8QN+g0w=;
- b=tTV6MaKrBLxVEHN8IwHdO3SooQVYuac1lFgMzzlkTXuPXU2iHJwkP4TlQJhn8w36bQxHlh7TU
- TC4rUaYXgFQBYlQL9oo50xv/JsZF85yO/K9JsXb4qhEX3LAphJM9Jwp
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Mailer: git-send-email-compatible/1.0
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz5b-2
+X-QQ-XMAILINFO: NpRRfpiBdKfJ49goGmFF5Zw41bCb4/D+9qDrW6GkBG6fuHvV1/gc3T9p
+	Wh/7p7ul9D/Ek9YtKSgnoztXO6C0AJjUALT4RoqUjYqPo58Z90AGf0bCIhMoCuKOzY4ftJb
+	sKTkdLcz6n5IQxRMrKbl5M+z0kk8L8NJj6YdHAMMfq/xvan3muex/JkoTCtiQdUUaTtRk8o
+	VFCjqn6ZyYVX5AGCEsgpJNqnY3H3V3oA6CuQOll09G6ackoJ/REOdFxlRHv/rcKmuLgPsY2
+	komo9tD1uoCZyFXX5TqMBP5CcgIHwK6I/NFc81Iv9kX7wdgwoYNdZ8YU0N6VOuZQ7HzcuUC
+	F56W+rJPaII2abNSF1aArVD356WOD3uNmicqZyIbaihN6a+PxlXz6vD6vEUbolADoe2dc2B
+	7dRmIOvtquGnMN2rCADOka8Z+jSpRenkjm+3tGehonHIR7o/14yIjJKPjOwD6iz6eXyz/R2
+	cfWcl9TMu1R4ZwAId4bXX+pbvPyqwsmvUjW/r9GddTUTNC0iO9pKOXJPWuCmeij3zwrT8zB
+	gJrYI27s6Liriu2XI1TSHccMuJL7Hd1ioh5DiPdEoU4/wy+2i0Jwc35HicQ2nih80AP1Ht4
+	OrG+OuMUJ1z/UOPQpkajciIf0IpJkTl7v+N+DuslgNtOctaPPtonBoNf0iWgQXrWUEgEbRl
+	s8/4IwvITbgJL7SPfrTGEZCI1jAZrQ8zL38bQ9D9w4a40K6AfI4pTm9y6/8Jc9Js/4T+h1S
+	aDzAIflkQAtLNh190o6c7U0fa5zeS35uAaa8kRWI/ligunJ14HX3BGENxzIlKxp0HF0Bkna
+	KU0F/uFnODXMGjLJgKyq3Y8J+0SYhqBl2XOBl4s8mawbM0r08w3AYD4c9BSG70+/7RNiA7W
+	7Vlx3ozEza1Dg6pimvaV3eyl/qOc1cuMtzr+Pj7vD4MSL+FJcC2tOory+TzDT8qFdWY4Ao4
+	M6SaeTWGPiary3n2c6EXjCV669iSxgDhnkzlyzeHqPrKPY2OrRxNFiWNizyjgHaLcxhRZQ/
+	L1lZzzYvkm7c4YofmExxcPE/l99w1fQZMTQQXIP7ADc/LcTzL/ubmZgFJ6T0udhSMDTCl4W
+	A==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Commit d793458c45df ("nfc: rawsock: cancel tx_work before socket
+teardown") added SEND_SHUTDOWN and cancel_work_sync(&tx_work) to
+rawsock_release() to prevent rawsock_tx_work() from running against a
+freed socket or NCI device.
 
-nfcmrvl_nci_uart_open() runs every time the N_NCI line discipline is
-set and passes the tty device to the code that requests the reset GPIO
-with devm helpers. The tty device outlives the line discipline, and
-nfcmrvl_nci_uart_close() does not release the GPIO. The next open gets
--EBUSY and falls back to the module parameters, without the reset line
-and without the DT settings.
-This needs a marvell,nfc-uart child node under the UART and a kernel
-without serdev ttyport (SERIAL_DEV_CTRL_TTYPORT=n).
+However, two races remain on an in-flight nfc_data_exchange() transmit:
 
-Commit 0cbe40112f42 ("NFC: nfcmrvl: do not use device-managed
-resources") removed devres from this driver for this reason, and the
-conversion to GPIO descriptors brought it back.
+1. cancel_work_sync() only cancels queued work and waits for any
+   running tx_work instance; it does not stop an asynchronous completion
+   callback from re-queueing tx_work afterwards. If
+   rawsock_data_exchange_complete() finishes on another context after
+   cancel_work_sync() returns, it does not check SEND_SHUTDOWN and
+   unconditionally calls schedule_work(&tx_work) when sk_write_queue
+   is non-empty. That can re-arm tx_work past rawsock_release() and
+   sock_put(sk), leading to a use-after-free in rawsock_tx_work().
+   Likewise, rawsock_report_error() sets SHUTDOWN_MASK without holding
+   sk_write_queue.lock before purging sk_write_queue.
 
-Request the GPIO with the unmanaged helpers and put it in
-nfcmrvl_nci_unregister_dev() and in the error paths of
-nfcmrvl_nci_register_dev().
+2. If rawsock_tx_work() starts concurrently with an error completion
+   that calls rawsock_report_error() and purges sk_write_queue after
+   tx_work checks SEND_SHUTDOWN, skb_dequeue() returns NULL and passes
+   NULL to skb_get_kcov_handle(skb).
 
-Fixes: 253350dbf3e7 ("nfc: nfcmrvl: convert to gpio descriptors")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Serialize SEND_SHUTDOWN updates under sk_write_queue.lock, replace
+cancel_work_sync() with disable_work_sync() in rawsock_release(), check
+SEND_SHUTDOWN under sk_write_queue.lock before scheduling tx_work in
+rawsock_data_exchange_complete(), and bail out in rawsock_tx_work() if
+skb_dequeue() returns NULL.
+
+Found during a GLM-5.4-assisted code audit and verified manually against
+mainline; compile-tested only (KCFLAGS="-Werror" on net/nfc/rawsock.o).
+
+Fixes: d793458c45df ("nfc: rawsock: cancel tx_work before socket teardown")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
 ---
- drivers/nfc/nfcmrvl/main.c |  9 +++++++--
- drivers/nfc/nfcmrvl/uart.c | 15 +++++++--------
- 2 files changed, 14 insertions(+), 10 deletions(-)
+ net/nfc/rawsock.c | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/nfc/nfcmrvl/main.c b/drivers/nfc/nfcmrvl/main.c
-index 6efa83219117..0e2a7f8353b2 100644
---- a/drivers/nfc/nfcmrvl/main.c
-+++ b/drivers/nfc/nfcmrvl/main.c
-@@ -102,8 +102,10 @@ struct nfcmrvl_private *nfcmrvl_nci_register_dev(enum nfcmrvl_phy phy,
- 	u32 protocols;
- 
- 	priv = kzalloc_obj(*priv);
--	if (!priv)
-+	if (!priv) {
-+		gpiod_put(pdata->reset_gpio);
- 		return ERR_PTR(-ENOMEM);
-+	}
- 
- 	priv->drv_data = drv_data;
- 	priv->if_ops = ops;
-@@ -114,7 +116,7 @@ struct nfcmrvl_private *nfcmrvl_nci_register_dev(enum nfcmrvl_phy phy,
- 
- 	if (!priv->config.reset_gpio) {
- 		priv->config.reset_gpio =
--			devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
-+			gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
- 		if (IS_ERR(priv->config.reset_gpio)) {
- 			priv->config.reset_gpio = NULL;
- 			nfc_err(dev, "failed to get reset gpio\n");
-@@ -171,6 +173,7 @@ error_fw_dnld_deinit:
- error_free_dev:
- 	nci_free_device(priv->ndev);
- error_free:
-+	gpiod_put(priv->config.reset_gpio);
- 	kfree(priv);
- 	return ERR_PTR(rc);
- }
-@@ -186,6 +189,8 @@ void nfcmrvl_nci_unregister_dev(struct nfcmrvl_private *priv)
- 
- 	nfcmrvl_fw_dnld_deinit(priv);
- 
-+	gpiod_put(priv->config.reset_gpio);
-+
- 	nci_free_device(ndev);
- 	kfree(priv);
- }
-diff --git a/drivers/nfc/nfcmrvl/uart.c b/drivers/nfc/nfcmrvl/uart.c
-index 9aedd168759c..3023757ab976 100644
---- a/drivers/nfc/nfcmrvl/uart.c
-+++ b/drivers/nfc/nfcmrvl/uart.c
-@@ -62,8 +62,7 @@ static const struct nfcmrvl_if_ops uart_ops = {
- };
- 
- static int nfcmrvl_uart_parse_dt(struct device_node *node,
--				 struct nfcmrvl_platform_data *pdata,
--				 struct device *dev)
-+				 struct nfcmrvl_platform_data *pdata)
+diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
+index f7d7a59..5bec4b6 100644
+--- a/net/nfc/rawsock.c
++++ b/net/nfc/rawsock.c
+@@ -48,11 +48,14 @@ static void rawsock_report_error(struct sock *sk, int err)
  {
- 	struct device_node *matched_node;
- 	struct gpio_desc *reset_gpio;
-@@ -86,11 +85,11 @@ static int nfcmrvl_uart_parse_dt(struct device_node *node,
- 	pdata->flow_control = of_property_read_bool(matched_node, "flow-control");
- 	pdata->break_control = of_property_read_bool(matched_node, "break-control");
+ 	pr_debug("sk=%p err=%d\n", sk, err);
  
--	reset_gpio = devm_fwnode_gpiod_get_optional(dev,
--						    of_fwnode_handle(matched_node),
--						    "reset", GPIOD_OUT_HIGH,
--						    "nfcmrvl_reset_n");
--	if (IS_ERR(reset_gpio)) {
-+	reset_gpio = fwnode_gpiod_get(of_fwnode_handle(matched_node), "reset",
-+				      GPIOD_OUT_HIGH, "nfcmrvl_reset_n");
-+	if (reset_gpio == ERR_PTR(-ENOENT)) {
-+		reset_gpio = NULL;
-+	} else if (IS_ERR(reset_gpio)) {
- 		of_node_put(matched_node);
- 		return PTR_ERR(reset_gpio);
++	spin_lock_bh(&sk->sk_write_queue.lock);
+ 	sk->sk_shutdown = SHUTDOWN_MASK;
++	__skb_queue_purge(&sk->sk_write_queue);
++	nfc_rawsock(sk)->tx_work_scheduled = false;
++	spin_unlock_bh(&sk->sk_write_queue.lock);
++
+ 	sk->sk_err = -err;
+ 	sk_error_report(sk);
+-
+-	rawsock_write_queue_purge(sk);
+ }
+ 
+ static int rawsock_release(struct socket *sock)
+@@ -68,13 +71,16 @@ static int rawsock_release(struct socket *sock)
+ 		nfc_sock_unlink(&raw_sk_list, sk);
+ 
+ 	if (sk->sk_state == TCP_ESTABLISHED) {
+-		/* Prevent rawsock_tx_work from starting new transmits and
+-		 * wait for any in-progress work to finish.  This must happen
+-		 * before the socket is orphaned to avoid a race where
+-		 * rawsock_tx_work runs after the NCI device has been freed.
++		/* Prevent rawsock_tx_work from starting new transmits or
++		 * being re-queued by rawsock_data_exchange_complete(), and
++		 * wait for any in-progress work to finish before orphaning
++		 * the socket to avoid a race where rawsock_tx_work runs after
++		 * the NCI device has been freed.
+ 		 */
++		spin_lock_bh(&sk->sk_write_queue.lock);
+ 		sk->sk_shutdown |= SEND_SHUTDOWN;
+-		cancel_work_sync(&nfc_rawsock(sk)->tx_work);
++		spin_unlock_bh(&sk->sk_write_queue.lock);
++		disable_work_sync(&nfc_rawsock(sk)->tx_work);
+ 		rawsock_write_queue_purge(sk);
  	}
-@@ -119,7 +118,7 @@ static int nfcmrvl_nci_uart_open(struct nci_uart *nu)
- 	 */
  
- 	if (dev && dev->parent && dev->parent->of_node)
--		if (nfcmrvl_uart_parse_dt(dev->parent->of_node, &config, dev) == 0)
-+		if (nfcmrvl_uart_parse_dt(dev->parent->of_node, &config) == 0)
- 			pdata = &config;
+@@ -168,7 +174,8 @@ static void rawsock_data_exchange_complete(void *context, struct sk_buff *skb,
+ 		goto error_skb;
  
- 	if (!pdata) {
-
+ 	spin_lock_bh(&sk->sk_write_queue.lock);
+-	if (!skb_queue_empty(&sk->sk_write_queue))
++	if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
++	    !skb_queue_empty(&sk->sk_write_queue))
+ 		schedule_work(&nfc_rawsock(sk)->tx_work);
+ 	else
+ 		nfc_rawsock(sk)->tx_work_scheduled = false;
+@@ -201,6 +208,8 @@ static void rawsock_tx_work(struct work_struct *work)
+ 	}
+ 
+ 	skb = skb_dequeue(&sk->sk_write_queue);
++	if (!skb)
++		return;
+ 	kcov_remote_start_common(skb_get_kcov_handle(skb));
+ 
+ 	sock_hold(sk);
 -- 
-Git-157)
-
+2.43.0
 
