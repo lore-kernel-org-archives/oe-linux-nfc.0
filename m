@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796256170;
-	b=Q8eAmcqhRp6dXtgGL97pT6aPwFijFpwdBNsZG2OokmxhFNcMi/yJOn0N86Jpu7Qad4DA
-	 818y59NG4QSYsxA/Ewxv2qRfpQuUq9Dp23/LDwCmAxjHsFKYMaV7V05mnMlJpHfWrMyIf
-	 ecPG13hmi3LcYtOqgUIQDXBBN4LYCSCV9AoGU0mYDdaKRy/FDHqrLV3jJb1U7SM5GGghJ
-	 71Dwi9Y5dBL549ItwTXzGNAWfk5IGF/yZhFuKeCS3Co0UE55FfL8uiT1oe9SDGdFdFtI0
-	 nsvKgrqQazOEr8Mf0R1+eTFyG7aUEuV4bl9DIMITvU9MGjaTlWN2Nbl4HGpwatJPS2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796256170;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=uhb4YWIx2qHFqtaqxyD2oS3eewLeiIGemRAgY7QWwok=;
-	b=unEDQGk6mSNrUSucb7Be2hePVVJZ71n7xEw5hMCYOostwJGPV8XrsFIUC8czlI84Cxh9
-	 b7PaFCpqlQ2pQ92Kc7LZc6JwdFo5fecmzGe8+OhoEvZhRp5HFx5ZKDTtgAWVvyh4K8/cw
-	 iZSqzCQOSvKjwWbh0jTCb8LytcOrCDIR9KaSPsePogeE+Nr9BlqqkAtuv5INCJWsWb5nc
-	 0M/I6Ewi201Oqv31K8S2cPsF1IQwUrfogw1k29t5o1ailSv/nsMMC6jAUEkcZbNiN4Oej
-	 5ncID3KsmQNoXgbcqwcrbt7otEOvCC97T3cEtW8/U3cXT6Aao9+THMWSkWKn+MLhDpg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.72
-Received: from mail-oa2-f8.google.com (mail-oa2-f8.google.com [74.125.231.72])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796282116;
+	b=legDTZQKwyIFVCNrkeuGnm8vIdYUBA8aREf25VUvERdEHTyW8DBdCVxJmlsdtcRAryzb
+	 LtlmMor68m07dt+SNqqrIuiy9C7pmFKGzgHOcrYDi/e6S6ALXN24j6qcENqARTuM37yRB
+	 rzY6jzrHL0YeloCBYt9qJXQLGfn9RfXleY7KTcj4vll3kBqZvv8SJN7WWk42NY68r9lSE
+	 sNN5MftzX41w2LoS63MMtZacc07pFXTfLxd0xufkA2O7RZrcEQTbxuF/3W63bnNr4sbAw
+	 DtEqUbQEI1+BJF9+c41KNWkpWlt1s7DQL7XbTfn4+rnBHvMHhCqsKboe2mNeT/7uhqA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796282116;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=M9Vk2Cl/5hro1s2s8ciXnoXscx+VhhliPTMADJx1hH0=;
+	b=b/FU8r4egp3+bXjd55NkKjXIoi0QH+RqSbvOlCANNjBpTcRJ7wDrvXJoTCtgHueSULV+
+	 okaxpxPgVyXGFLH9yFLK0yanR/YNVSz4JKXj78m757XcfCwzRRCMzocGXhoh6K16lmE0H
+	 eQjgtr0NExtzI9UR0CwZh2aorTE5zDM62332seZpSddiKIq0NoAvs6Yg9Dp/QN7vBcP5q
+	 fUW/p2TvseKM0V7BgUR0TW2dxU2Q7jaxJ40NDEu7t4h7f7K0x5qaW76s0ZZdEYwySvftO
+	 bRfsmZiq4uH3n2v3gM+RISfPkr3JKjHgmsV+5gtO7E0mHoZYPVicdEr7zFmkj4dLUGw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TOStmmYn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABA0606A32C
-	for <oe-linux-nfc@lists.linux.dev>; Thu,  3 Dec 2026 00:02:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ABA0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa2-f8.google.com with SMTP id 586e51a60fabf-48f1c6a7779so8935086fac.0
-        for <oe-linux-nfc@lists.linux.dev>; Wed, 02 Dec 2026 16:02:49 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 055FD606A32C
+	for <oe-linux-nfc@lists.linux.dev>; Thu,  3 Dec 2026 07:15:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 055FD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TOStmmYn
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3aff7fb5faeso185021fa.0
+        for <oe-linux-nfc@lists.linux.dev>; Wed, 02 Dec 2026 23:15:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796282114; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hLbhEheVuGikKFHWmMKhpWUhN1yLyZhTpe0UASeTz4iU4wZs0lpAKGfiQHdBBSmPq+
+         XvlNSuSfhwJp1tJIBRFEF/e16PXg6LylbivaW5HUN71dnBNNnoEy8gHtcdWnWR3wrL3d
+         LCudczEj1VLG3dKoKYjYzyWF04mc2IGEAsnJB07Sm02sFCFKFNgxhq4rt3dQK3ijPA3Z
+         Hv3ttoYgOtVDoawlEITZIMaJiDcZZRCgUTmfWJAWpYD+XisFR3z5K52yxdL4HW0oP5Jh
+         WlurJpAH+xjkxHiAII1H3AO7BTrY0kWr1dYh1U33IHpXB4COs0cJK3HctqDRvguAUC/C
+         Dcag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=M9Vk2Cl/5hro1s2s8ciXnoXscx+VhhliPTMADJx1hH0=;
+        fh=HNmTwaJpxL6osnXwNVdxyKZXDzs1PKD5wrQryEjJXg4=;
+        b=RMot6dJJ81rSJfyOVBErtEVaLiBg8rKqDRkc2r2HHpwzrewNkBMeSqrNslAhPV4zO0
+         kB6fj9QPv77bqYnF8m7oPYCypF+QaBQUh1p5AennksG8WDRYfXQ6/N27eEP1y9BpZO8R
+         HQWwCiyr9MHeASWo46TF1uQjBZBmQ3nqzs7bPxbg9sfSnI7AoUKwPZEsmJbedoJ/8gAk
+         2RDICqrqjmpVQ44C1waXyJQVeQJfBpNaYaPyvoKJUD7Nd+XzFLFmQpbZUG+4JrzKEwoq
+         Snkaz3M6h9XOnbszzwtzhDz3/u2Q7mkpHKIcKOhWeDZbNZBCZQuJXNE97mODpVndMycF
+         HHLA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796282114; x=1796886914; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=M9Vk2Cl/5hro1s2s8ciXnoXscx+VhhliPTMADJx1hH0=;
+        b=TOStmmYnM2aRxgvGl2sYMuUHoXMAYfpZE19NveEu14PAYreyko8pWa1raUvyHVqV9x
+         BXiMXhYMv2niwzpOpgSdFezF1UzQhkhEjjoFPtPGGLXujsTn2OWmHrs8Ru8Pp9VsfRaP
+         iFUSAB1XS1YQSu2EytngGjORtHfSXFX6pz058nkTv4x4oQka2D9TiNWxGIsPt0pbxSiK
+         LTuhkQLyBrCvbu1Tp+o5T8Tz5IOeFnbWN00ZNDwUCc6RcgB4A/ed23xpF96W24jBetH+
+         OvLUfDs5SNXx85QOlDp9jsxftu4UGZZ3vO04GnV60/Ta6RQkFOef140bq9oeCZXHO9VM
+         hyYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796256169; x=1796860969;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uhb4YWIx2qHFqtaqxyD2oS3eewLeiIGemRAgY7QWwok=;
-        b=bv7ilM1VkW1fuMhK5uQUd9iIq/olw+g451ZaIRYe4GwTn5owWNMO0K+A6Q9/LSz/pm
-         YRQjf/tOOjVJABaMr4Bz0HyeV2tZ5o0Ij5Qu6YA6KpB7E2FMW1NA7WIe6n7OV7OPwque
-         q3r4ClNzuU/4vPuGuYyhIvpF0adxSoADOVoGAE3j6fjVmTkCI2sR+w3ttaOf3aXOgPmR
-         U2GrzfwwmFcV3JrZN/lwnn2QAfCUbIc6Nj/W4vKG8N/bEsFCdpanDMQL/oQld9Pr2cz3
-         hjUNtJTA3xuvm6LduGYT9U9sAmDlrDOisSvsVD3ckETIZ9d3t8QBUD4DXloLtB7a6FX+
-         cLkw==
-X-Forwarded-Encrypted: i=1; AL+hErG56sSpGzZWPfryty32xmruo3j/4/s2CROcF7uV79DVfxFj/jt8+3bbHQhjLVfNu3qG6dLUcOUv1JHIGHo=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+FaklSs2M3ZLxWBdCq869VXzUI2Co/YZQ1k8rPXmT0tRJ3NaNK
-	v7ICa83KGtolT+Fl16LnFvMJxtkGH+Fukfa4yjyAgMC3yQP/xtzaVOc+I0EuB4Tpuv4yt2YA3Z2
-	ZTBsbgHXAFkR1wZzArgrt+NsMboLK/8n+ObRPNdJhRBJT4zdZTXVCBJVNt+k=
+        d=1e100.net; s=20260707; t=1796282114; x=1796886914;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=M9Vk2Cl/5hro1s2s8ciXnoXscx+VhhliPTMADJx1hH0=;
+        b=qO69MTW3PrkGqaCNUKcRNXZMBztFWOJdbFwb4uLtFBF92S2ShRhhAE3vs9xtB3Qjgl
+         SvCcFlrLmYmn6EUYVhCbyTfX9NYRup/WksFTFYu0EzmNby2850QLacWV/6B2+yNUY3PU
+         wavu5YbccYF3DBgkEaSniH2qxHwLPWdsCczo3btz4HNC3Ytez+Xvq0LXh9Y845FhYaa0
+         vjVkVsNgQkneY4FOn+halPqM+HEDb/BMOPkvW7PG3M00OwCaVhQmh4Zoz2i8IPhbGA2z
+         qjw7rGslFH2xI0yaEbkER3TwcxWfTNgTBgme8LmslLrU8tu+HEeCCuGhBNpxFz3iQ1sV
+         O9rg==
+X-Gm-Message-State: APuU4Z9Sol4oEwu9zYTYiKOFt/g2dzi37mWoUZUfQIBcrQy4O+k1IVLz
+	apZ/du7VWYK2ziNFukXhkZVnDm8jakDMp8C9RCnxvvV6R7vrFEECDKwM9JMsL5J+e3XM8nFsKti
+	RrL8tKRvOu+Dbec8jx58iY2QDSeIlpv0=
+X-Gm-Gg: AZFdTZfJEDB/NDzWfy+Eg3HHNHi+pk/21/bL+XtReMR/fnVCdLyB9Znyf7gCibhAvEW
+	zoXgxc/JT89aRfNneuBNr9D5mnufkzFHwMQkPQtGr9jWNj7DOdGW69r/mudIHMsspUZVQAkkZtx
+	/F9SRm9WR8+csh+xcNYQ7FoFv3aXogJp69VY5w+uRHu9Ikik9MjnzEaX9MPY6KB0pZL/u5cFM4c
+	HcWuYpeqGsRKH+0j58yXhDzqGoOGdLJkGYXh1geUmJxJdCmv78E6+7O67agjEmKE7a9cpWdFNU0
+	nxxTE9qodJj5+3i5SDXn3Cl2Zm5fkf5wov/7KKnIoixAnAefeVegIXEJ4rrRZWcADszeClCkXRJ
+	oj1yF/Qhu9agJMVgVBZ3x7D47bL1a8+JHLTXDBu47zSicGTQ7lYoN591yazx452Fqu0fnkxUVHw
+	HhKLk7hmI608blcahxEI3iUVTLwujmAs1bZ5/RjROxizaG/fKHjHumdKtRxJQ237ezZpiU2/VtS
+	8eDRw8f/tavTzx1jRcZlQ56
+X-Received: by 2002:a05:651c:54f:b0:3ae:25fc:66ee with SMTP id
+ 38308e7fff4ca-3ae7fa20a4bmr128479431fa.14.1796282113974; Wed, 02 Dec 2026
+ 23:15:13 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 2 Dec 2026 23:15:13 -0800
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -58,163 +103,178 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:570b:20b0:71a:d8a5:4d1b with SMTP id
- 006d021491bc7-71b3947aef8mr25832133eaf.36.1796256169024; Wed, 02 Dec 2026
- 16:02:49 -0800 (PST)
-Date: Wed, 02 Dec 2026 16:02:49 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b10b1a9.8744ccba.1c9cf9.0098.GAE@google.com>
-Subject: [syzbot] [nfc?] memory leak in napi_get_frags (2)
-From: syzbot <syzbot+6ff33f5523299c56d363@syzkaller.appspotmail.com>
-To: akarwar@marvell.com, alice.kernel@fastmail.im, bzhao@marvell.com, 
-	davem@davemloft.net, david@ixit.cz, edumazet@kernel.org, horms@kernel.org, 
-	kuba@kernel.org, kylebot@openai.com, linux-kernel@vger.kernel.org, 
-	netdev@vger.kernel.org, oe-linux-nfc@lists.linux.dev, pabeni@redhat.com, 
-	sameo@linux.intel.com, syzkaller-bugs@googlegroups.com, willemb@google.com
+From: bin luo <luob87709@gmail.com>
+Date: Wed, 2 Dec 2026 23:15:13 -0800
+X-Gm-Features: Aa3M54rIbtKtSWuqt6v5qIDW3QtQgMe0nCNo-EEk8aXoaI4Av0vvY_O4g_merRk
+Message-ID: <CALa7h7EK5ASt=i65D69S=iaGhvNRbUdt7Pm371eU87dFi9vDaQ@mail.gmail.com>
+Subject: [PATCH net] nfc: rawsock: serialize SEND_SHUTDOWN and write queue teardown
+To: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, horms@kernel.org
+Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+From: Bin Luo (University of Electronic Science and Technology of
+China) <luob87709@gmail.com>
 
-syzbot found the following issue on:
+Commit d793458c45df ("nfc: rawsock: cancel tx_work before socket
+teardown") set SEND_SHUTDOWN and called cancel_work_sync(&tx_work)
+before rawsock_write_queue_purge() in rawsock_release().
 
-HEAD commit:    19cc08c1a6a6 Merge tag 'clk-fixes-for-linus-v7.4' of git:/..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=12abf01d580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=a4bc392f8c76896d
-dashboard link: https://syzkaller.appspot.com/bug?extid=6ff33f5523299c56d363
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=14d5c5d9580000
+However, two races remain on tx_work and sk_write_queue:
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/495c3275286d/disk-19cc08c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/51d62a04dad0/vmlinux-19cc08c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/120010f6d87b/bzImage-19cc08c1.xz
+1. rawsock_release() sets SEND_SHUTDOWN without holding
+   sk_write_queue.lock and purges sk_write_queue only after
+   cancel_work_sync().  Meanwhile, rawsock_data_exchange_complete()
+   checks !skb_queue_empty(&sk->sk_write_queue) without checking
+   SEND_SHUTDOWN and schedules tx_work without holding a socket
+   reference.  If an in-flight completion runs between
+   cancel_work_sync() and rawsock_write_queue_purge(), it reschedules
+   tx_work while rawsock_release() proceeds to drop the final socket
+   reference, leaving tx_work queued on a freed sock.
 
-The issue was bisected by AI to:
+2. rawsock_tx_work() checks SEND_SHUTDOWN without sk_write_queue.lock
+   and then passes skb = skb_dequeue(&sk->sk_write_queue) directly to
+   skb_get_kcov_handle(skb) without checking for NULL.  If
+   rawsock_report_error() or rawsock_release() purges sk_write_queue in
+   between, skb is NULL and skb_get_kcov_handle() dereferences NULL.
 
-commit f26e30cc6b50ba81e30ca3016c29ad4b48b93eaa
-Author: Amitkumar Karwar <akarwar@marvell.com>
-Date:   Mon Jan 6 20:58:19 2014 +0000
+Serialize SEND_SHUTDOWN updates/checks, write-queue purging, and
+tx_work scheduling under sk->sk_write_queue.lock:
 
-    NFC: nfcmrvl: Initial commit for Marvell NFC driver
+- In rawsock_release(), set SEND_SHUTDOWN and purge sk_write_queue
+  under sk_write_queue.lock before calling cancel_work_sync().
+- In rawsock_data_exchange_complete() and rawsock_sendmsg(), refuse to
+  enqueue or schedule tx_work once SEND_SHUTDOWN is set.
+- In rawsock_tx_work(), check SEND_SHUTDOWN and dequeue skb under
+  sk_write_queue.lock, returning cleanly if the queue is empty.
+- In rawsock_report_error(), update sk_shutdown and purge
+  sk_write_queue under sk_write_queue.lock.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=4d1821e0-712e-4374-b70d-989f7012fa49
+Discovered by static analysis and AI-assisted code review.  Confirmed by
+inspecting the window between cancel_work_sync() and
+rawsock_write_queue_purge() via ftrace without modifying the kernel;
+not triggered standalone without delay injection, and regression-tested
+in QEMU KVM (KASAN, LOCKDEP, DEBUG_OBJECTS) against virtual_ncidev
+teardown loops and tools/testing/selftests/nci/nci_dev (8/8 passed).
 
-AI-generated root cause summary:
-In drivers/nfc/nfcmrvl/usb.c, nfcmrvl_usb_nci_send() relies on the URB
-completion callback nfcmrvl_tx_complete() to free the transmitted sk_buff via
-kfree_skb(skb), but fails to free skb when URB allocation or submission fails.
-When triggered via NFC_CMD_DEV_UP on a USB device whose bulk OUT endpoint has
-wMaxPacketSize == 0, usb_submit_urb() rejects the URB with -EMSGSIZE, so
-nfcmrvl_tx_complete() never runs and the sk_buff allocated by nci_send_cmd()
-(along with its kmalloc_reserve() head buffer) is leaked. The callers
-(nfcmrvl_nci_send(), nci_send_frame(), and nci_cmd_work()) hand skb ownership to
-ndev->ops->send() and do not free it on error.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=6ff33f5523299c56d363
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+6ff33f5523299c56d363@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: f26e30cc6b50 ("NFC: nfcmrvl: Initial commit for Marvell NFC driver")
-
-BUG: memory leak
-unreferenced object 0xffff88810de57c00 (size 240):
-  comm "syz-executor", pid 5815, jiffies 4294943783
-  hex dump (first 32 bytes):
-    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-    00 20 b9 26 81 88 ff ff 00 00 00 00 00 00 00 00  . .&............
-  backtrace (crc 9941ea3a):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4733 [inline]
-    kmem_cache_alloc_bulk_noprof+0x258/0x3d0 mm/slub.c:7671
-    napi_skb_cache_get net/core/skbuff.c:292 [inline]
-    __alloc_skb+0x3de/0x4e0 net/core/skbuff.c:694
-    napi_alloc_skb+0x1ed/0x2f0 net/core/skbuff.c:856
-    napi_get_frags net/core/gro.c:721 [inline]
-    napi_get_frags+0x3c/0x80 net/core/gro.c:716
-    napi_get_frags_check net/core/dev.c:7819 [inline]
-    netif_napi_add_weight_locked+0x232/0x3c0 net/core/dev.c:7860
-    netif_napi_add_weight include/linux/netdevice.h:2918 [inline]
-    netif_napi_add include/linux/netdevice.h:2935 [inline]
-    wg_peer_create+0x204/0x2b0 drivers/net/wireguard/peer.c:57
-    set_peer+0x680/0x9f0 drivers/net/wireguard/netlink.c:392
-    wg_set_device_doit+0x459/0x740 drivers/net/wireguard/netlink.c:569
-    genl_family_rcv_msg_doit+0x12e/0x1a0 net/netlink/genetlink.c:1114
-    genl_family_rcv_msg net/netlink/genetlink.c:1194 [inline]
-    genl_rcv_msg+0x302/0x440 net/netlink/genetlink.c:1209
-    netlink_rcv_skb+0x89/0x1c0 net/netlink/af_netlink.c:2585
-    genl_rcv+0x28/0x40 net/netlink/genetlink.c:1218
-    netlink_unicast_kernel net/netlink/af_netlink.c:1336 [inline]
-    netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1362
-    netlink_sendmsg+0x36f/0x710 net/netlink/af_netlink.c:1921
-    sock_sendmsg_nosec net/socket.c:800 [inline]
-    __sock_sendmsg net/socket.c:818 [inline]
-    __sys_sendto+0x2d2/0x2e0 net/socket.c:2283
-    __do_sys_sendto net/socket.c:2290 [inline]
-    __se_sys_sendto net/socket.c:2286 [inline]
-    __x64_sys_sendto+0x28/0x30 net/socket.c:2286
-
-BUG: memory leak
-unreferenced object 0xffff888106699b80 (size 704):
-  comm "syz.5.22", pid 5987, jiffies 4294943783
-  hex dump (first 32 bytes):
-    20 00 01 01 00 00 00 00 00 00 00 00 00 00 00 00   ...............
-    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-  backtrace (crc 40ddf9):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4733 [inline]
-    slab_alloc_node mm/slub.c:5033 [inline]
-    kmem_cache_alloc_node_noprof+0x368/0x400 mm/slub.c:5105
-    kmalloc_reserve+0xd2/0x1b0 net/core/skbuff.c:616
-    __alloc_skb+0x15d/0x4e0 net/core/skbuff.c:716
-    alloc_skb include/linux/skbuff.h:1391 [inline]
-    nci_skb_alloc include/net/nfc/nci_core.h:330 [inline]
-    nci_send_cmd+0x46/0x110 net/nfc/nci/core.c:1397
-    nci_reset_req net/nfc/nci/core.c:167 [inline]
-    __nci_request net/nfc/nci/core.c:108 [inline]
-    nci_open_device net/nfc/nci/core.c:503 [inline]
-    nci_dev_up+0x1b6/0x690 net/nfc/nci/core.c:643
-    nfc_dev_up+0xca/0x160 net/nfc/core.c:118
-    nfc_genl_dev_up+0x3d/0x70 net/nfc/netlink.c:775
-    genl_family_rcv_msg_doit+0x12e/0x1a0 net/netlink/genetlink.c:1114
-    genl_family_rcv_msg net/netlink/genetlink.c:1194 [inline]
-    genl_rcv_msg+0x302/0x440 net/netlink/genetlink.c:1209
-    netlink_rcv_skb+0x89/0x1c0 net/netlink/af_netlink.c:2585
-    genl_rcv+0x28/0x40 net/netlink/genetlink.c:1218
-    netlink_unicast_kernel net/netlink/af_netlink.c:1336 [inline]
-    netlink_unicast+0x3e0/0x530 net/netlink/af_netlink.c:1362
-    netlink_sendmsg+0x36f/0x710 net/netlink/af_netlink.c:1921
-    sock_sendmsg_nosec net/socket.c:800 [inline]
-    __sock_sendmsg net/socket.c:818 [inline]
-    ____sys_sendmsg+0x54a/0x580 net/socket.c:2713
-    ___sys_sendmsg+0x12c/0x160 net/socket.c:2770
-    __sys_sendmsg+0xcd/0x140 net/socket.c:2802
-
-connection error: failed to recv *flatrpc.ExecutorMessageRawT: EOF
-
-
+Fixes: d793458c45df ("nfc: rawsock: cancel tx_work before socket teardown")
+Fixes: 7e8cdc97148c ("nfc: Add KCOV annotations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo (University of Electronic Science and
+Technology of China) <luob87709@gmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ net/nfc/rawsock.c | 44 ++++++++++++++++++++++++++++++--------------
+ 1 file changed, 30 insertions(+), 14 deletions(-)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
+index f7d7a59..291f509 100644
+--- a/net/nfc/rawsock.c
++++ b/net/nfc/rawsock.c
+@@ -34,25 +34,25 @@ static void nfc_sock_unlink(struct nfc_sock_list
+*l, struct sock *sk)
+ 	write_unlock(&l->lock);
+ }
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+-static void rawsock_write_queue_purge(struct sock *sk)
++static void __rawsock_write_queue_purge(struct sock *sk)
+ {
+ 	pr_debug("sk=%p\n", sk);
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+-	spin_lock_bh(&sk->sk_write_queue.lock);
+ 	__skb_queue_purge(&sk->sk_write_queue);
+ 	nfc_rawsock(sk)->tx_work_scheduled = false;
+-	spin_unlock_bh(&sk->sk_write_queue.lock);
+ }
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+ static void rawsock_report_error(struct sock *sk, int err)
+ {
+ 	pr_debug("sk=%p err=%d\n", sk, err);
 
-If you want to undo deduplication, reply with:
-#syz undup
++	spin_lock_bh(&sk->sk_write_queue.lock);
+ 	sk->sk_shutdown = SHUTDOWN_MASK;
++	__rawsock_write_queue_purge(sk);
++	spin_unlock_bh(&sk->sk_write_queue.lock);
++
+ 	sk->sk_err = -err;
+ 	sk_error_report(sk);
+-
+-	rawsock_write_queue_purge(sk);
+ }
+
+ static int rawsock_release(struct socket *sock)
+@@ -73,9 +73,11 @@ static int rawsock_release(struct socket *sock)
+ 		 * before the socket is orphaned to avoid a race where
+ 		 * rawsock_tx_work runs after the NCI device has been freed.
+ 		 */
++		spin_lock_bh(&sk->sk_write_queue.lock);
+ 		sk->sk_shutdown |= SEND_SHUTDOWN;
++		__rawsock_write_queue_purge(sk);
++		spin_unlock_bh(&sk->sk_write_queue.lock);
+ 		cancel_work_sync(&nfc_rawsock(sk)->tx_work);
+-		rawsock_write_queue_purge(sk);
+ 	}
+
+ 	sock_orphan(sk);
+@@ -168,7 +170,8 @@ static void rawsock_data_exchange_complete(void
+*context, struct sk_buff *skb,
+ 		goto error_skb;
+
+ 	spin_lock_bh(&sk->sk_write_queue.lock);
+-	if (!skb_queue_empty(&sk->sk_write_queue))
++	if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
++	    !skb_queue_empty(&sk->sk_write_queue))
+ 		schedule_work(&nfc_rawsock(sk)->tx_work);
+ 	else
+ 		nfc_rawsock(sk)->tx_work_scheduled = false;
+@@ -195,12 +198,20 @@ static void rawsock_tx_work(struct work_struct *work)
+
+ 	pr_debug("sk=%p target_idx=%u\n", sk, target_idx);
+
++	spin_lock_bh(&sk->sk_write_queue.lock);
+ 	if (sk->sk_shutdown & SEND_SHUTDOWN) {
+-		rawsock_write_queue_purge(sk);
++		__rawsock_write_queue_purge(sk);
++		spin_unlock_bh(&sk->sk_write_queue.lock);
+ 		return;
+ 	}
+
+-	skb = skb_dequeue(&sk->sk_write_queue);
++	skb = __skb_dequeue(&sk->sk_write_queue);
++	if (!skb) {
++		nfc_rawsock(sk)->tx_work_scheduled = false;
++		spin_unlock_bh(&sk->sk_write_queue.lock);
++		return;
++	}
++	spin_unlock_bh(&sk->sk_write_queue.lock);
+ 	kcov_remote_start_common(skb_get_kcov_handle(skb));
+
+ 	sock_hold(sk);
+@@ -239,14 +250,19 @@ static int rawsock_sendmsg(struct socket *sock,
+struct msghdr *msg, size_t len)
+ 	}
+
+ 	spin_lock_bh(&sk->sk_write_queue.lock);
+-	__skb_queue_tail(&sk->sk_write_queue, skb);
+-	if (!nfc_rawsock(sk)->tx_work_scheduled) {
+-		schedule_work(&nfc_rawsock(sk)->tx_work);
+-		nfc_rawsock(sk)->tx_work_scheduled = true;
++	if (sk->sk_shutdown & SEND_SHUTDOWN) {
++		rc = -EPIPE;
++		kfree_skb(skb);
++	} else {
++		__skb_queue_tail(&sk->sk_write_queue, skb);
++		if (!nfc_rawsock(sk)->tx_work_scheduled) {
++			schedule_work(&nfc_rawsock(sk)->tx_work);
++			nfc_rawsock(sk)->tx_work_scheduled = true;
++		}
+ 	}
+ 	spin_unlock_bh(&sk->sk_write_queue.lock);
+
+-	return len;
++	return rc ? : len;
+ }
+
+ static int rawsock_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
+-- 
+2.43.0
