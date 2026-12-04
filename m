@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379266;
-	b=bBK+3qZkB7IGeQ/60BbFkAzopv6lSwZXjHQZWoPXukXGOLj/BWhV6zPUMrt2EoeBeopD
-	 xkn+x2vgdY+AZIsurSq6nGvuZcvRSyPS649PzGOq/mDBmsyXkExFYty1iKmyQaORAMV/K
-	 2A9sjRwEqm1Yjx1BquEomk9im1beriTvs4BHKjZZR3XXaT4/bxgrclJ0pbIhCbYNwHfgQ
-	 IDnAWMQsGxnxTGi86yU+/NGEnE6lLci/y6uODyGukidRjawz9XAhGaDNiiQ0c6uYnL4PW
-	 K5j/iaKQhXfsDvfal9aegMCQs9GITw99JWucfUnaUdozd59ycx2lRXbqqJaoAcyWwWw==
+	t=1796379267;
+	b=row0JS8PJsf5v2oM/GFRPIttSvOBCUwlB5e5G69QQWbeoDBhgEVv84ebXkRSsUz3rHmM
+	 vb/tpDi5DTJalR1bbNDiiartjUJ/8MSmuNbWYMGEvm6nR6+up4ypSrwmtH4QxBHBvwpFA
+	 fPY3gfpP0xwz6YX+X6VTbJUWGTdF8thT8fR/S+Qq+QwOZzrqO0ZQIZSyLlMBE2rwdhDhq
+	 7Vttz2xVuEpMuHWL0l43la+QO/5fkg62kcLcYhTIWunc9mtzr0nsyZVIvLtcfQ1Yuwlrh
+	 LS5Dnz2GFL6JyAIOALQ8xyIq2Z597+ZZGG2yhVGlWyII5qBslTKgbCPRz6VsXMA0oQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379267;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=o/TUJnYWaD4bGIrpQg64CE8AwKYD9sBE3fTVBPmi5OE=;
-	b=XWTVXef1MdDTPulmrfV4qYXnSRnOO366Mz6/RKthTkPg+Ew/s5bJXaJQxiG6kkwSgl/y
-	 POhfmqCvE+mvA10+n4354KHXnSWThueIK0WRZEiveFwQPjVPYhDjUd3uE98IRiqHTSTGq
-	 CII6YP2kwSH47m7DTfIVCbYPhzYef6Od2TziTHTnFC1T0Z3mLdJL4rtFVVKCfNLXF+Nnc
-	 I5hCv9Byod3Fxmx3hptXo772wNGpOSBIaOpC5jL8RpNEfWAdOf9Al4UQJPk0GhZmdYGQz
-	 1+ZEhOtMTZm96KvlRzHaJeBv/hvIUkXQdZ/0FzOSsQns8qcXKjjn9c6OBgXxkUjaW9w==
+	bh=5786JSbMYykkoe9kWcjlS6yMEO7zFqvD+xJ5Rxrs/QM=;
+	b=bprwKr0lDrqsnul5dmdCWk6lFE5uFeRPHDC5AgIaTmLFwZPi3BgbpwUJNCq6250NY6z8
+	 yndwi3sNtq0WYzjUYFJW6whacGdQt+dg6NExl39G0re5IkmUcdxahBSLg/iaP/iXKIS3p
+	 uGoUIeL9d21wDIDh84Ns4ljlUbCKVuLniU3/zv/hBeS4R4C+zZyelMP/R38fHDqBohj5n
+	 tU71ZTtDOJLkD1I4nkG9koByHFWrcUo2YPz0TVXSNhR525HJFuGbvDlzSiaGd7Bf0kS/t
+	 MVVh8Z7cpPGiiEFq/mLPP6yxfg3uvRBIc5LfBv/33P+S7MNzHLhrZ8g40JvWHszs6xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFqZSGuR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlthSlLm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1611606A322;
-	Fri,  4 Dec 2026 10:14:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7101B606A339;
+	Fri,  4 Dec 2026 10:14:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFqZSGuR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1611F00897;
-	Fri,  4 Dec 2026 10:14:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlthSlLm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D7491F000CE;
+	Fri,  4 Dec 2026 10:14:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796379265;
-	bh=o/TUJnYWaD4bGIrpQg64CE8AwKYD9sBE3fTVBPmi5OE=;
+	s=k20260515; t=1796379267;
+	bh=5786JSbMYykkoe9kWcjlS6yMEO7zFqvD+xJ5Rxrs/QM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nFqZSGuRMtRXuu3QvaBMoYgc7x3a8PlKzqQJl/nBPrBecYTKoSkdp7xY8foNzZCMu
-	 W3WtPy1vUFO9XyuWMadlBhmU1TKRsXEmg/CsAKed/oYSobuw+Nz9Md+k41wcyRU3iW
-	 baMy7Tu9bfjhe4W7T766+5odROfDA8mmgcUaH5eWh3TGFyzgnGLfJ0RRNuBt6Dploz
-	 QbVsWt54EfpoHAMv+vzxpev8j1ybSDbh/JikP+TI52U/5C4F6frTbJEY0mn9lsFiPW
-	 P6hXlhpq1uZsHZ6IZQIGHD+mFRt+V5Fe53I1SsZUvn4jZFlRvCL5Gi2Hpc8SyCH0ue
-	 NaIk/acRp02Rw==
+	b=YlthSlLm7AcE6D+QhVCeq6D5n1zMhu73n4xidhwMhn2URg39PjIIqG/sw4TYDLFXA
+	 2KD4kQAbfZZEBlv2GcjuS2Om1VQpIsB8TswGQD/PmEDH/XMla3QboJi4PNjBMr4Enj
+	 OALPsC92URj/EBVbg+swOq3oynNKZ58GsPdnYbwMnxxxbyq3s6InM1z1tefhW6hcf8
+	 b1ALDFisH0XIVhZL3A4y1CdlnhBAIsOKHTCdGFIk3EoGTrwIvaQ8zdXXWuwJAX08an
+	 EmN0VjdUKDHoil1C/L/ZSJLfJ0GSjPiTMtr+YBz33hNis21YSFjCo7TRhO1KNxMKmu
+	 c0xMu2qa1Yq5Q==
 Subject:
- Re: [PATCH net 2/5] net: sxgbe: free the interrupts in sxgbe_release()
+ Re: [PATCH net 5/5] nfc: nfcmrvl: do not use devres for the reset GPIO
 From: netdev-bot+sashiko@kernel.org
 To: arina.kharlamova@mbzuai.ac.ae
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -51,11 +51,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  niklas.soderlund@ragnatech.se, niklas.soderlund+renesas@ragnatech.se,
  andrew@lunn.ch, netdev@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, oe-linux-nfc@lists.linux.dev
-Date: Fri, 04 Dec 2026 10:14:24 +0000
-Message-ID: <179637926416.3146.11823472949499832087@kernel.org>
-In-Reply-To: <20261201-s2p-lpr-net-v1-2-6d9279b0f3f1@mbzuai.ac.ae>
-References: <20261201-s2p-lpr-net-v1-2-6d9279b0f3f1@mbzuai.ac.ae>
-X-sashiko-severity: Medium
+Date: Fri, 04 Dec 2026 10:14:25 +0000
+Message-ID: <179637926576.3146.8123139661626716612@kernel.org>
+In-Reply-To: <20261201-s2p-lpr-net-v1-5-6d9279b0f3f1@mbzuai.ac.ae>
+References: <20261201-s2p-lpr-net-v1-5-6d9279b0f3f1@mbzuai.ac.ae>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
@@ -68,265 +68,203 @@ List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 (3) · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Now that this patch makes back-to-back
-  sxgbe_release()/sxgbe_open() succeed, for example from…
-- [Low] The commit message leaves out two user-visible effects of the
-  devm IRQ leak that this patch fixes.
+- [Low] The commit message says nfcmrvl_nci_uart_open() "runs every time
+  the N_NCI line discipline is set".
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  sxgbe_change_mtu() (sxgbe_main.c:1836-1837) calls sxgbe_release(dev)…
-- [High] This problem wasn't introduced by this patch, but
-  sxgbe_poll_controller() (sxgbe_main.c:1941-1948, wired as…
-- [High] This problem wasn't introduced by this patch, but
-  sxgbe_release() (sxgbe_main.c:1218-1219) calls…
+- [High] This problem wasn't introduced by this patch, but the patch adds
+  a new step to the same unsafe teardown window.
+- [High] This problem wasn't introduced by this patch, but it is a TOCTOU
+  race in the NCI UART core, and after this patch it can also leak the…
 
 --
 
-net: sxgbe: free the interrupts in sxgbe_release()
+nfc: nfcmrvl: do not use devres for the reset GPIO
 
-This patch converts the IRQ requests in sxgbe_open() from
-devm_request_irq() to request_irq(). It frees the common, LPI, TX queue
-and RX queue interrupts in sxgbe_release() and on the sxgbe_open() error
-path, so that the interface can be brought up again after being stopped.
+The patch moves the nfcmrvl reset GPIO request from the devres helpers
+to the unmanaged gpiod_get_optional() and fwnode_gpiod_get(). The GPIO
+is now released with gpiod_put() in nfcmrvl_nci_unregister_dev() and in
+the error paths of nfcmrvl_nci_register_dev(). Later opens no longer
+get -EBUSY when the tty device outlives the N_NCI line discipline.
 
-> The handlers stay installed after the interface is stopped, and the
-> next sxgbe_open() fails with -EBUSY on the first TX queue interrupt,
-> which is not shared. The interface cannot be brought up again until
-> the driver is rebound.
+> nfcmrvl_nci_uart_open() runs every time the N_NCI line discipline is
+> set and passes the tty device to the code that requests the reset GPIO
 
 [Severity: Low]
-Could the commit message also mention two other effects of the leaked devm
-IRQs that this patch fixes?
+Is this description accurate? In net/nfc/nci/uart.c, the N_NCI ldisc
+open hook nci_uart_tty_open() does not call the driver open callback.
+It only does this and flushes the buffer:
 
-The first is MTU changes. sxgbe_change_mtu() does this on a running
-interface:
+    tty->disc_data = NULL;
+    tty->receive_room = 65536;
 
-	sxgbe_release(dev);
-	return sxgbe_open(dev);
+nfcmrvl_nci_uart_open() is only reached through the NCIUARTSETDRIVER
+ioctl:
 
-Before this patch the reopen always failed with -EBUSY, so every MTU change
-on a running interface failed. The netdev was then left marked running with
-the PHY disconnected, the DMA rings freed, NAPI disabled and the clock
-gated.
+nci_uart_tty_ioctl()
+    case NCIUARTSETDRIVER:
+        if (!nu)
+            return nci_uart_set_driver(tty, (unsigned int)arg);
 
-The second is unbind. sxgbe_drv_remove() calls unregister_netdev() and then
-free_netdev(ndev), but the devm IRQ actions are only released after
-remove() returns. Until then sxgbe_common_interrupt() was still registered
-on the IRQF_SHARED common and LPI lines, with dev_id pointing at the freed
-net_device. With CONFIG_DEBUG_SHIRQ, __free_irq() calls shared handlers
-once on free, which makes this use-after-free deterministic.
+nci_uart_set_driver()
+    ret = nu->ops.open(nu);
 
-Would stable backporters want both of these described?
+The matching close runs from nci_uart_tty_close(). So the cycle that
+hits -EBUSY is: attach N_NCI, issue NCIUARTSETDRIVER, then detach.
 
-> diff --git a/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c b/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c
-> index f2fecc3bcea12..4a7d149149ad8 100644
-> --- a/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c
-> +++ b/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c
+The bug being fixed looks real. Could the commit message name the
+NCIUARTSETDRIVER ioctl as the trigger instead of setting the ldisc?
 
-[ ... ]
-
-> @@ -1112,39 +1112,36 @@ static int sxgbe_open(struct net_device *dev)
+> diff --git a/drivers/nfc/nfcmrvl/main.c b/drivers/nfc/nfcmrvl/main.c
+> index 6efa832191172..0e2a7f8353b28 100644
+> --- a/drivers/nfc/nfcmrvl/main.c
+> +++ b/drivers/nfc/nfcmrvl/main.c
 
 [ ... ]
 
->  	/* Request RX DMA irq lines */
->  	SXGBE_FOR_EACH_QUEUE(SXGBE_RX_QUEUES, queue_num) {
-> -		ret = devm_request_irq(priv->device,
-> -				       (priv->rxq[queue_num])->irq_no,
-> -				       sxgbe_rx_interrupt, 0,
-> -				       dev->name, priv->rxq[queue_num]);
-> +		ret = request_irq((priv->rxq[queue_num])->irq_no,
-> +				  sxgbe_rx_interrupt, 0,
-> +				  dev->name, priv->rxq[queue_num]);
-
-[Severity: High]
-This is a pre-existing issue, but the RX handler is registered here with
-priv->rxq[queue_num] as dev_id. sxgbe_poll_controller() calls the same
-handler with the net_device instead:
-
-drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c:sxgbe_poll_controller() {
-	...
-	disable_irq(priv->irq);
-	sxgbe_rx_interrupt(priv->irq, dev);
-	enable_irq(priv->irq);
-}
-
-sxgbe_rx_interrupt() casts dev_id back to a queue and then dereferences
-priv->hw:
-
-	struct sxgbe_rx_queue *rxq = (struct sxgbe_rx_queue *)dev_id;
-	struct sxgbe_priv_data *priv = rxq->priv_ptr;
-
-priv_ptr is the first member of struct sxgbe_rx_queue, so priv becomes the
-first word of struct net_device (the priv_flags_fast bitfields).
-
-Can this oops when netconsole is bound to an sxgbe interface and the TX
-queue is busy?
-
-__netpoll_send_skb()
-  netpoll_poll_dev()
-    ndo_poll_controller()
-      sxgbe_poll_controller()
-        sxgbe_rx_interrupt(priv->irq, dev)
-
-Two related points:
-
-- sxgbe_poll_controller() disables priv->irq, the common line, not an RX
-  line.
-- The kernel-doc for sxgbe_tx_interrupt() and sxgbe_rx_interrupt() says
-  "@dev_id: to pass the net device pointer". That matches neither the
-  registration nor the casts.
-
-This patch rewrites the request_irq() calls that define the dev_id
-contract. Should sxgbe_poll_controller() be updated to match?
-
-[ ... ]
-
-> @@ -1205,6 +1213,7 @@ static int sxgbe_open(struct net_device *dev)
->  static int sxgbe_release(struct net_device *dev)
->  {
->  	struct sxgbe_priv_data *priv = netdev_priv(dev);
-> +	int queue_num;
+> @@ -186,6 +189,8 @@ void nfcmrvl_nci_unregister_dev(struct nfcmrvl_private *priv)
 >  
->  	if (priv->eee_enabled)
->  		timer_delete_sync(&priv->eee_ctrl_timer);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the EEE timer is deleted
-before phy_stop(), phy_disconnect() and napi_disable(). At that point the
-RX and TX handlers are still installed and NAPI is still enabled.
-
-Can an RX or TX interrupt in that window re-arm the timer? sxgbe_poll()
-calls sxgbe_tx_all_clean(), which does:
-
-	if ((priv->eee_enabled) && (!priv->tx_path_in_lpi_mode)) {
-		sxgbe_enable_eee_mode(priv);
-		mod_timer(&priv->eee_ctrl_timer, SXGBE_LPI_TIMER(eee_timer));
-	}
-
-sxgbe_eee_ctrl_timer() also re-arms itself unconditionally:
-
-	sxgbe_enable_eee_mode(priv);
-	mod_timer(&priv->eee_ctrl_timer, SXGBE_LPI_TIMER(eee_timer));
-
-Once re-armed, the timer keeps running after close and accesses
-priv->ioaddr after clk_disable_unprepare(). That leads to two further
-problems:
-
-- On the next sxgbe_open() (or ethtool set_eee), sxgbe_eee_init() calls
-  timer_setup() and add_timer() on the still-pending timer. That would
-  corrupt the timer wheel.
-- On unbind, sxgbe_drv_remove() calls free_netdev() while the timer is
-  still pending.
-
-Before this patch, reopen failed at the TX request_irq() before it reached
-sxgbe_eee_init(). Now reopen succeeds, so sxgbe_open() is a new way to call
-timer_setup() on a pending timer.
-
-Would it be better to stop the timer with timer_shutdown_sync() or
-timer_delete_sync() after napi_disable() and after the IRQs are freed?
-
-> @@ -1229,6 +1238,15 @@ static int sxgbe_release(struct net_device *dev)
->  	/* disable MTL queue */
->  	sxgbe_disable_mtl_engine(priv);
+>  	nfcmrvl_fw_dnld_deinit(priv);
 >  
-> +	/* Free the IRQ lines */
-> +	SXGBE_FOR_EACH_QUEUE(SXGBE_RX_QUEUES, queue_num)
-> +		free_irq(priv->rxq[queue_num]->irq_no, priv->rxq[queue_num]);
-> +	SXGBE_FOR_EACH_QUEUE(SXGBE_TX_QUEUES, queue_num)
-> +		free_irq(priv->txq[queue_num]->irq_no, priv->txq[queue_num]);
-> +	if (priv->lpi_irq != dev->irq)
-> +		free_irq(priv->lpi_irq, dev);
-> +	free_irq(priv->irq, dev);
-
-[Severity: Medium]
-sxgbe_release() followed directly by sxgbe_open() now succeeds, for example
-from sxgbe_change_mtu(). Does anything clear the DMA channel interrupt
-state between the two calls?
-
-The channel IRQs are freed here after stop_tx() and stop_rx(), without
-masking SXGBE_DMA_CHA_INT_ENABLE_REG or clearing SXGBE_DMA_CHA_STATUS_REG.
-SXGBE_DMA_ENA_INT includes TSE/RSE (transmit and receive stopped).
-
-sxgbe_open() does no DMA soft reset; sxgbe_sw_reset() is only called from
-sxgbe_drv_probe(). It also rewrites the enable register before any
-request_irq():
-
-sxgbe_open()
-  sxgbe_init_dma_engine()
-    sxgbe_dma_channel_init()
-      writel(SXGBE_DMA_ENA_INT,
-             ioaddr + SXGBE_DMA_CHA_INT_ENABLE_REG(cha_num));
-
-Suppose a TPS status latches after the TX free_irq() here. The TX
-request_irq() in the next sxgbe_open() would then unmask a pending source.
-sxgbe_tx_interrupt() would decode TPS as tx_hard_error and call
-sxgbe_restart_tx_queue(). That starts the TX queue DMA, increments
-tx_errors and wakes the queue. All of this would happen before
-sxgbe_mtl_operation_mode(), start_tx(), the MAC TX enable and
-napi_enable().
-
-If a later RX request_irq() then fails, the new rx_irq_error and
-tx_irq_error unwind frees the descriptor rings but does not stop the TX
-DMA that the handler re-enabled. Could that leave the channel enabled with
-its descriptor registers pointing at freed memory?
-
-Whether the hardware can latch TPS after the TX handler is removed depends
-on DMA stop timing.
-
+> +	gpiod_put(priv->config.reset_gpio);
 > +
->  	/* Release and free the Rx/Tx resources */
->  	free_dma_desc_resources(priv);
+>  	nci_free_device(ndev);
+>  	kfree(priv);
+>  }
 
 [Severity: High]
-This is a pre-existing issue, but what happens in sxgbe_change_mtu() if
-the reopen fails?
+This is a pre-existing issue, but the new gpiod_put() sits in the same
+teardown window. Can fw_dnld_timeout() still be running when
+nfcmrvl_nci_unregister_dev() puts the reset GPIO and frees priv?
 
-	sxgbe_release(dev);
-	return sxgbe_open(dev);
+nfcmrvl_nci_unregister_dev() never cancels priv->fw_dnld.timer
+synchronously. It only does this:
 
-sxgbe_release() calls napi_disable(). Every failure path in sxgbe_open()
-returns before napi_enable():
+    if (priv->ndev->nfc_dev->fw_download_in_progress)
+        nfcmrvl_fw_dnld_abort(priv);
 
-- init_dma_desc_rings() failure
-- sxgbe_init_phy() failure
-- any request_irq() failure, through the new labels
+The timer handler runs in softirq context:
 
-Those paths free the DMA rings, IRQs and PHY and gate the clock, but the
-netdev stays netif_running(). The next ndo_stop (ifdown or unregister)
-calls sxgbe_release() again:
+fw_dnld_timeout()
+    fw_dnld_over(priv, -ETIMEDOUT)
+        nfcmrvl_chip_halt(priv)
+            gpiod_set_value(priv->config.reset_gpio, ...)
+        nfc_fw_download_done(priv->ndev->nfc_dev, priv->fw_dnld.name, ...)
+            dev->fw_download_in_progress = false;
+            return nfc_genl_fw_download_done(dev, firmware_name, result);
 
-dev_close()
-  sxgbe_release()
-    napi_disable()
-      napi_disable_locked()
-        while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC)) {
-            usleep_range(20, 200);
-            val = READ_ONCE(n->state);
-        }
+nfc_fw_download_done() clears the flag before its last use of dev and
+firmware_name. The unlocked check in unregister can therefore read false
+and skip the abort while the handler is still running.
 
-The first napi_disable() left both bits set. Can this loop forever while
-rtnl and the netdev instance lock are held?
+If the check reads true, fw_dnld_over() only waits when the timer is
+pending:
 
-Even without the hang, sxgbe_release() would go on to call the newly added
-free_irq() on IRQs that are already freed, and free_dma_desc_resources()
-on rings that are already freed.
+    if (timer_pending(&priv->fw_dnld.timer))
+        timer_delete_sync(&priv->fw_dnld.timer);
 
-Before this patch, any MTU change on a running interface followed by
-ifdown hit this, because the reopen always failed with -EBUSY. With this
-patch it only happens when sxgbe_open() fails inside sxgbe_change_mtu().
+timer_pending() is false for a handler that is already running. Both
+CPUs can then run fw_dnld_over() at the same time, and both can call
+release_firmware() on priv->fw_dnld.fw.
+
+In both cases unregister continues through these steps while the
+handler may still be using priv->config.reset_gpio, priv->fw_dnld.name
+and nfc_dev:
+
+- nfcmrvl_fw_dnld_deinit(), which only destroys rx_wq
+- gpiod_put()
+- nci_free_device(), which frees nfc_dev
+- kfree(priv)
+
+With this patch, the handler can also drive a reset line that has
+already been released and may have been requested again by the next
+N_NCI instance.
+
+One way to trigger this:
+
+1. A user with CAP_NET_ADMIN starts NFC_CMD_FW_DOWNLOAD.
+2. The chip does not answer, so fw_dnld_timeout() fires.
+3. At the same time the tty is closed:
+   nci_uart_tty_close()->nfcmrvl_nci_uart_close()->
+   nfcmrvl_nci_unregister_dev()
+
+Would an unconditional timer_delete_sync(&priv->fw_dnld.timer), or
+timer_shutdown_sync(), before gpiod_put(), nci_free_device() and
+kfree() close this window?
+
+> diff --git a/drivers/nfc/nfcmrvl/uart.c b/drivers/nfc/nfcmrvl/uart.c
+> index 9aedd168759c7..3023757ab976b 100644
+> --- a/drivers/nfc/nfcmrvl/uart.c
+> +++ b/drivers/nfc/nfcmrvl/uart.c
+
+[ ... ]
+
+> @@ -86,11 +85,11 @@ static int nfcmrvl_uart_parse_dt(struct device_node *node,
+>  	pdata->flow_control = of_property_read_bool(matched_node, "flow-control");
+>  	pdata->break_control = of_property_read_bool(matched_node, "break-control");
+>  
+> -	reset_gpio = devm_fwnode_gpiod_get_optional(dev,
+> -						    of_fwnode_handle(matched_node),
+> -						    "reset", GPIOD_OUT_HIGH,
+> -						    "nfcmrvl_reset_n");
+> -	if (IS_ERR(reset_gpio)) {
+> +	reset_gpio = fwnode_gpiod_get(of_fwnode_handle(matched_node), "reset",
+> +				      GPIOD_OUT_HIGH, "nfcmrvl_reset_n");
+
+[Severity: High]
+This isn't a bug introduced by this patch, but a race in the NCI UART
+core can now leak this unmanaged descriptor for good. Can two
+NCIUARTSETDRIVER ioctls issued at the same time on one tty both
+register a device?
+
+tty_ioctl() holds only an ldisc reference around ld->ops->ioctl(), not
+the tty lock. nci_uart_tty_ioctl() checks tty->disc_data without a
+lock. nci_uart_set_driver() only publishes it after the open callback
+returns:
+
+nci_uart_set_driver()
+    ret = nu->ops.open(nu);
+    ...
+    tty->disc_data = nu;
+
+That window covers all of nfcmrvl_nci_register_dev(). A possible
+sequence:
+
+Thread A: nfcmrvl_uart_parse_dt() gets the reset GPIO from
+          fwnode_gpiod_get()
+Thread B: fwnode_gpiod_get() returns -EBUSY, so it falls back to the
+          module params
+Both:     register an NCI/NFC device, take a module reference and
+          store tty->disc_data (the last store wins)
+Close:    nci_uart_tty_close() closes only the winning nu
+
+Nothing releases the losing nu. Its nfcmrvl_private, its registered NFC
+device and its module reference leak. If the loser was thread A, its
+reset GPIO leaks too.
+
+The leaked nu->tty also points at a tty that is freed after the final
+close. If the leaked NFC device is later brought up,
+nci_uart_send()->nci_uart_write_work() would dereference it.
+
+Before this patch, the devres GPIO was at least released when the tty
+device went away. Now the loser's descriptor is never put. Every later
+open of the port would then lose the reset line and the DT settings,
+which is the symptom this patch sets out to fix.
+
+> +	if (reset_gpio == ERR_PTR(-ENOENT)) {
+> +		reset_gpio = NULL;
+> +	} else if (IS_ERR(reset_gpio)) {
+>  		of_node_put(matched_node);
+>  		return PTR_ERR(reset_gpio);
+>  	}
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-s2p-lpr-net-v1-0-6d9279b0f3f1%40mbzuai.ac.ae
