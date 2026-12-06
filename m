@@ -1,90 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796554335;
-	b=emLDeeYCrOsb/kjgtvfBv5XLlhKZY3ekkrlpYyi4tqpR8IcUyQ6rSbkqqIPUHcy1QRT1
-	 ydHvLgvYlRTr6W0U4UCBgy2OxPhwLg3V5i9zJ804p1mirRe0nrRKPLslBmVESedXJ9QJO
-	 LoFsBuRzYTWaXsXRSN/uCdWYrp8x5pglLlX+ZWoE1Fx9aXz2PLzhzC0djk6IqsWslaqvF
-	 W6tbBnFUxeyL7ub230+nbHjliJ+vuX6E7CI33PjcUqdoMmcgGkyBJ/m7AubMO+dc1RYhb
-	 ue+ne7d8xq09Dsmy9/knHVtsLYiITCWvP10Rvv6WzIzMV56vfb6Rwg3lLrQGAlhCx6A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796554335;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=2G2AdcmQevCrGxUK8ZuC2Pc2JqjYHtXsdeJTvNw94ns=;
-	b=3KSKgufH4HNbLiTzUFUAf8Dr+toeR/zNnUFdhBfWnql0kPJG3rCmzdsWMFhm2OiyRDZ9
-	 AvHOPVIFuQxAePpuovwBQf+RYVLmoLVgQVHTVVu/MBr7IXez3DveESbDRtjf9zg3uLiSv
-	 dzZTXfisGZKjsAYvTPm4hjK9wcKxaNvkcxEj0kiM1llwaI0VDjamdAOHK5gTd0tF9RqDh
-	 eGim5DlSPsO6Vw+8e96xEBI9PuqsWrf6gLJbaXKmD2ixUWfVH3v+5bhYWgYmMhgCAM90C
-	 btoTsaD35tVBkGd2JjQuHW2xFyL0mcu582T/4i91yYJdr7ZV1euPSOdWc+C275bwKjw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RmEq5azZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796554627;
+	b=H9LISZy/Gu+lT4fbGDNlc32oMrFO628l9eajTK9jIFuzTJc0T6V//EO/IqrDq6kku8mY
+	 O+sRBl/C22a9QsEeC/+aya6RKZQTWp6Bno7rfLRsavspgK8pyb4JL8zIpi/Tc7ZS9KLRU
+	 pJ7LPC8Bx0hpo/Nn+HMBgmnoHL8Kaqpif/MHJLw8vfhn6iQLL7oxbdJDDVE/3uVPCzOwk
+	 Gl3ixDtS5wjL7LK909s9TJ14ZhSY+KB0UoGq7myYGiEOoBEybbEpbnNVx3jl3gskGeImx
+	 F/vFE+0J88mn5znPTxGRMOrIsYttF/+IGJAZd6XTHD25iDswsFfykHprMICktYZg+6A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796554627;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	b=o/1I5TWBoP/Mb2IE9yWPqgaYCHdpNwIUGUZHsQFhCn3K9p0YIlw+QoxfTFdmwSCc63Xl
+	 xABT6HU4DrIFwWFoPrzDn8lxlsOjy5XWtBTlIO9WMjAkT+lhMOt60tUFffq+n9HpIvdUi
+	 z0hfSxbOuc817wgxfXYA80/v20mHe0mEtKh1PpuB1rbMunhREInZLKZIhhPBIlR5HFnf9
+	 LcK7dAglctImkPQGYmzSRF2iV3mRsgp/SZa2z1psh73uSfmLBasTDyOVpDiZXJ6fRSYs9
+	 wKUFeuILu/k6K1WxPdpl1Ke3Dm8D3thwEo3sIL5NsPwR2ycebmwca5JWvWAm36oQL8Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0Cd8RwF;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38959606A33A;
-	Sun,  6 Dec 2026 10:52:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F98606A31F;
+	Sun,  6 Dec 2026 10:57:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RmEq5azZ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796554335;
-	b=2eLB4O0J+BK6sUh/nVZu4hH2ZF9kuSQF6tKZsNIs6LctG5BFrPUgQIOM/rEwH/qJcSUs
-	 FP2PSFgBeXTUuzaK4hggAlM1IAP+0pTuyPokPpp1MSf/SrbuY7jc+iEj32HnJJp4nFTbG
-	 x/noSMxyYLxCezLdSuPvx+5HlkQKQwuUfm706lKfF1y1cKqFks172uAmVYRmWkTpKJKes
-	 /YMCPS/EzBaDWcF4TTUmqRIcLZs+CcsDw6tv9tC3yXym2MHrJ2aLI8GWiJPFADCYgleM3
-	 6CWtooTKlO1UAztVoWs/sH/rN7BvkQwKMg/vkxjmrhTlueMpWE8QIAxBCJDsXnnBlXw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796554335;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=2G2AdcmQevCrGxUK8ZuC2Pc2JqjYHtXsdeJTvNw94ns=;
-	b=1Y4TsTO0rKOJ52csPsXth0f3rqhK0ClrylBjUY/jEi4XkrgEBiFK05SDL7e7M1q7Dz+Z
-	 nd7EHMIyNzA1dQoRsfPD0vLrqycWCshbaoFM9Gr/qUpyzpAgXQjvbAqqorfCoTgArS8tU
-	 t327mkRekpk0fE/3Ea0KGCPMTeOqfHDu4EPg7utgMkVr7lfytD3FoPgVH5WE/00wBikd4
-	 8VdLTvs3q1+rYO7zhROAsbMstm2WuCup1l0IgFyYhyIR2FQ0mH8LFAteckSBTxgb1GqHr
-	 J5mue+8+B5njoewfXd6YrCMVzwOY2ElssUKmBoE87XCyNSY4L6xUr9sIWoDROwd9+uA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F00C1F00A07;
-	Sun,  6 Dec 2026 10:52:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0Cd8RwF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0C711F0092B;
+	Sun,  6 Dec 2026 10:57:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796554335;
-	bh=2G2AdcmQevCrGxUK8ZuC2Pc2JqjYHtXsdeJTvNw94ns=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=RmEq5azZthS5mnn42vjYHkAeFQvPT+KC07TEMfTDNaImuq9FUZOxIusREaWdfMCou
-	 RjLiN6iKBrhPSsQD3DlWEnJA+DsWKhsp6QddZ1yCuZ5jQuFjO3mUWeEb1dUrV8hBK+
-	 a3OlWGpFtsgU1tUbHQh386ty8SH9D75nHIWtWwpryG6IxYy+XqRdGQH8cFlAQB423Q
-	 ja2qW9kFrMQjfJf8mO+nCmt+G1Qddfg7dUWNwZpxAzAo5dbOs7D9qU08pQjN8dXiPo
-	 EALvzjz4RI+1SXV8DPAOj8dpqW22Oy/7b6m3wlE/70fidtntPYVJ5TjM40oYGUa6bH
-	 PRg9lfV/GJbHQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E309250711;
-	Sun,  6 Dec 2026 10:52:13 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: David Heidelberg <david@ixit.cz>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH net v3 1/2] nfc: rawsock: serialize SEND_SHUTDOWN and write
- queue teardown
-Date: Sun, 06 Dec 2026 10:52:11 -0000
-Message-ID: <20261206105211.379-2-luob87709@gmail.com>
-In-Reply-To: <20261206105211.379-1-luob87709@gmail.com>
-References: <20261206105211.379-1-luob87709@gmail.com>
+	s=k20260515; t=1796554627;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=G0Cd8RwF4oPWCwfNjI31+uuwSyT3+ypCQ85iJDmfz/UvomEAwXNCUGEdH0QsSwdaF
+	 e/cKwHczawhQC3hFPhtNMv21Y9ID+IsUCUE/OH/HbF4L8pu2IMuwEn+fCoNHcN0Shi
+	 4st/O9Cd+ZPLj269egsSrvJEveGvRW+BVjrVrDiXwnXfGvEdNlENVP4bzHInP8Lo+C
+	 sNpDlsmygza7ebiWdiw7FSE0zlauRGX7Ysaz9mj111foJMON9s93y72ae4L8crZCf4
+	 dO8SwjuYA3phQKOn6uxVF/h1d+jkbz2pPe/m5MJ2KsurR2TAlvYOGwg5X80XX6+BIG
+	 jlZNtAcZ0rfqg==
+From: netdev-bot+sinfo@kernel.org
+To: Bin Luo <luob87709@gmail.com>
+Cc: David Heidelberg <david@ixit.cz>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>, oe-linux-nfc@lists.linux.dev,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net v3 0/3] nfc: fix LLCP, nfcsim, and digital teardown
+ ordering races
+Date: Sun, 06 Dec 2026 10:57:06 +0000
+Message-ID: <179655462622.3307.9541314615601036808@kernel.org>
+In-Reply-To: <20261206105215.479-1-luob87709@gmail.com>
+References: <20261206105215.479-1-luob87709@gmail.com>
+Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -94,186 +65,22 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796554331; l=6253;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=7kKs4me/YaEe+82gueCvQi+XZk7KKEIQ9SvaRv2+Td8=;
- b=M2urcPniecGmuX8zoOP5l6pCUPceqWeE+U4wqLmdECCBpsSuhwC/1xPcOfXg/u4hg3Olf28Vv
- CKxVEw4fpqDBAYCMickp07jiavUQBBas7b1b6y76WTVNBqU1g4M49r4
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
 
-From: Bin Luo <luob87709@gmail.com>
+Hi!
 
-Commit d793458c45df ("nfc: rawsock: cancel tx_work before socket
-teardown") set SEND_SHUTDOWN and called cancel_work_sync(&tx_work)
-before rawsock_write_queue_purge() in rawsock_release().
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-However, two races remain on tx_work and sk_write_queue:
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-1. rawsock_release() sets SEND_SHUTDOWN without holding
-   sk_write_queue.lock and purges sk_write_queue only after
-   cancel_work_sync().  Meanwhile, rawsock_data_exchange_complete()
-   checks !skb_queue_empty(&sk->sk_write_queue) without checking
-   SEND_SHUTDOWN and schedules tx_work without holding a socket
-   reference.  If an in-flight completion runs between
-   cancel_work_sync() and rawsock_write_queue_purge(), it reschedules
-   tx_work while rawsock_release() proceeds to drop the final socket
-   reference, leaving tx_work queued on a freed sock.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-2. rawsock_tx_work() checks SEND_SHUTDOWN without sk_write_queue.lock
-   and then passes skb = skb_dequeue(&sk->sk_write_queue) directly to
-   skb_get_kcov_handle(skb) and nfc_data_exchange() without checking
-   for NULL.  If rawsock_report_error() purges sk_write_queue in
-   between, skb is NULL and dereferencing it crashes.
-
-Serialize SEND_SHUTDOWN updates/checks, write-queue purging, and
-tx_work scheduling under sk->sk_write_queue.lock:
-
-- In rawsock_release(), set SEND_SHUTDOWN and purge sk_write_queue
-  under sk_write_queue.lock before calling cancel_work_sync().
-- In rawsock_data_exchange_complete() and rawsock_sendmsg(), refuse to
-  enqueue or schedule tx_work once SEND_SHUTDOWN is set.
-- In rawsock_tx_work(), check SEND_SHUTDOWN and dequeue skb under
-  sk_write_queue.lock, returning cleanly if the queue is empty.
-- In rawsock_report_error(), record sk->sk_err with WRITE_ONCE() before
-  acquiring sk_write_queue.lock so any waiters woken by sock_wfree()
-  during queue purging observe the NFC error rather than -EPIPE, then
-  call sk_error_report() after unlocking.
-
-Fixes: d793458c45df ("nfc: rawsock: cancel tx_work before socket teardown")
-Fixes: 23b7869c0fd0 ("NFC: add the NFC socket raw protocol")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
-Changes in v3:
-- In rawsock_report_error(), write sk->sk_err with WRITE_ONCE() before
-  acquiring sk_write_queue.lock so waiters woken by sock_wfree() during
-  write-queue purging see the NFC error instead of -EPIPE.
-- Drop the inaccurate rawsock_release() mention from the race 2
-  description and fix the second Fixes tag to 23b7869c0fd0.
-- Normalize From:/Signed-off-by: author metadata.
-
-Changes in v2:
-- Resend cleanly via b4 web relay and include both dependent rawsock
-  patches as a threaded series.
-
- net/nfc/rawsock.c | 46 +++++++++++++++++++++++++++++++---------------
- 1 file changed, 31 insertions(+), 15 deletions(-)
-
-diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
-index f7d7a59..2fa0f05 100644
---- a/net/nfc/rawsock.c
-+++ b/net/nfc/rawsock.c
-@@ -34,25 +34,25 @@ static void nfc_sock_unlink(struct nfc_sock_list *l, struct sock *sk)
- 	write_unlock(&l->lock);
- }
- 
--static void rawsock_write_queue_purge(struct sock *sk)
-+static void __rawsock_write_queue_purge(struct sock *sk)
- {
- 	pr_debug("sk=%p\n", sk);
- 
--	spin_lock_bh(&sk->sk_write_queue.lock);
- 	__skb_queue_purge(&sk->sk_write_queue);
- 	nfc_rawsock(sk)->tx_work_scheduled = false;
--	spin_unlock_bh(&sk->sk_write_queue.lock);
- }
- 
- static void rawsock_report_error(struct sock *sk, int err)
- {
- 	pr_debug("sk=%p err=%d\n", sk, err);
- 
-+	WRITE_ONCE(sk->sk_err, -err);
-+	spin_lock_bh(&sk->sk_write_queue.lock);
- 	sk->sk_shutdown = SHUTDOWN_MASK;
--	sk->sk_err = -err;
--	sk_error_report(sk);
-+	__rawsock_write_queue_purge(sk);
-+	spin_unlock_bh(&sk->sk_write_queue.lock);
- 
--	rawsock_write_queue_purge(sk);
-+	sk_error_report(sk);
- }
- 
- static int rawsock_release(struct socket *sock)
-@@ -73,9 +73,11 @@ static int rawsock_release(struct socket *sock)
- 		 * before the socket is orphaned to avoid a race where
- 		 * rawsock_tx_work runs after the NCI device has been freed.
- 		 */
-+		spin_lock_bh(&sk->sk_write_queue.lock);
- 		sk->sk_shutdown |= SEND_SHUTDOWN;
-+		__rawsock_write_queue_purge(sk);
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
- 		cancel_work_sync(&nfc_rawsock(sk)->tx_work);
--		rawsock_write_queue_purge(sk);
- 	}
- 
- 	sock_orphan(sk);
-@@ -168,7 +170,8 @@ static void rawsock_data_exchange_complete(void *context, struct sk_buff *skb,
- 		goto error_skb;
- 
- 	spin_lock_bh(&sk->sk_write_queue.lock);
--	if (!skb_queue_empty(&sk->sk_write_queue))
-+	if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
-+	    !skb_queue_empty(&sk->sk_write_queue))
- 		schedule_work(&nfc_rawsock(sk)->tx_work);
- 	else
- 		nfc_rawsock(sk)->tx_work_scheduled = false;
-@@ -195,12 +198,20 @@ static void rawsock_tx_work(struct work_struct *work)
- 
- 	pr_debug("sk=%p target_idx=%u\n", sk, target_idx);
- 
-+	spin_lock_bh(&sk->sk_write_queue.lock);
- 	if (sk->sk_shutdown & SEND_SHUTDOWN) {
--		rawsock_write_queue_purge(sk);
-+		__rawsock_write_queue_purge(sk);
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
- 		return;
- 	}
- 
--	skb = skb_dequeue(&sk->sk_write_queue);
-+	skb = __skb_dequeue(&sk->sk_write_queue);
-+	if (!skb) {
-+		nfc_rawsock(sk)->tx_work_scheduled = false;
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
-+		return;
-+	}
-+	spin_unlock_bh(&sk->sk_write_queue.lock);
- 	kcov_remote_start_common(skb_get_kcov_handle(skb));
- 
- 	sock_hold(sk);
-@@ -239,14 +250,19 @@ static int rawsock_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 	}
- 
- 	spin_lock_bh(&sk->sk_write_queue.lock);
--	__skb_queue_tail(&sk->sk_write_queue, skb);
--	if (!nfc_rawsock(sk)->tx_work_scheduled) {
--		schedule_work(&nfc_rawsock(sk)->tx_work);
--		nfc_rawsock(sk)->tx_work_scheduled = true;
-+	if (sk->sk_shutdown & SEND_SHUTDOWN) {
-+		rc = -EPIPE;
-+		kfree_skb(skb);
-+	} else {
-+		__skb_queue_tail(&sk->sk_write_queue, skb);
-+		if (!nfc_rawsock(sk)->tx_work_scheduled) {
-+			schedule_work(&nfc_rawsock(sk)->tx_work);
-+			nfc_rawsock(sk)->tx_work_scheduled = true;
-+		}
- 	}
- 	spin_unlock_bh(&sk->sk_write_queue.lock);
- 
--	return len;
-+	return rc ? : len;
- }
- 
- static int rawsock_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.43.0
-
-
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
