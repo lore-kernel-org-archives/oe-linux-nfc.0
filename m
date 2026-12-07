@@ -1,88 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796626392;
-	b=0eJNHQiHde+TmhGi6CGMrfEpPk1CMfqrlQnNQ6nXAU4zGQuq+YnfzDyDA9LAWRUnnU4j
-	 tLj7J8enm1H0CuAog837ZzAzWq+OC1OjSmbU/lF7Jy4cSuK2UHkJ9jfkNeaUCtL9tF5PI
-	 ZWVHRAO2fsQ7e3Db5Rl2E67AaXTqp+f1DwjTWWA3+UDUt+IUsuNYpe5A18cNHiORNHNLs
-	 GP6HEY/N94Vwmav3Ujz1wepAaPKmAtEBYQ+1CrsBXk8TipkJByIpnbPRWFazMkuSg5pfS
-	 CtBXLom1tSeAc0rXdwiXH4w8hb7bW685FcHsirNDWrzJ3EwTnejBIOKIqV/SoCYz0vw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626392;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=cRvFa1nsTnqKwve3cRrp9coHOpO58+WeTpu9arGRs/Y=;
-	b=focKtRJ+CFmkWLjvlENjtP/gxtrAjAZ9BkfN5/qLlGzuMjNntgRIYDTbmW6l6jJ78F3r
-	 0fKhLLrWVi06QqSCKanBGRBiqgARbSd6011cowm43+D/POhnTv6Ixh7M07uchPOv5Hefe
-	 FNcLE2pkLPJlrnSNB+vgxVl/LMyiwHmL8oYCXlhmDnvWQUY6GSe4Cm9Xgl471b4B1atPI
-	 NN0zArCk0hx+3FAIvPixz8SQslDiV6U/rlD8hQP/GFYeiT+0ljfVsa8wbaxYQoVhCPA1n
-	 OpUpdnfZiLfNFujKB5ZOCp5D+kPcokExy7xEES8a9bwPxWJMZXjRyzRj66/gzYb3YRw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCVdGYlD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B213606A680;
-	Mon,  7 Dec 2026 06:53:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCVdGYlD
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796626391;
-	b=tQ+SFM18XspEwCFerl8ToZ3ODy7G8gMzUUNHYPjNSpe+GZsj97req2aT5Ky5kKuQFiOT
-	 I5PrugIvBuAFEj6GxvxQRPQAOlSDLOXJSGHOm+OfZrtkfcIda07nr75d+vUEWZcPPT6JA
-	 VNbG/EUNOMpJWhV21gMKh6CQ1uBPrMx1OqlVMUFpDAj6FVouxCjNMdtAhiYszPE7b9nrq
-	 27McWURCh2tmht/fn7vOJgiQtwir981Rd+64NmUmoKfRZaHiAgGgsOVxjzIcih6eZzN/l
-	 ylgSRyawJutlFslbqPn4z2hs/P51zvaHHSZveN0QajEyA9636tMwyqo+dxQarOL8vMA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796626391;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=cRvFa1nsTnqKwve3cRrp9coHOpO58+WeTpu9arGRs/Y=;
-	b=YHIZmCXLioITbKDk62AzJ1qv3mmjhICqV1cmks8H3FAy1d4c7elX85A3LdOXeI/DLBiB
-	 SLV2hdbyAn43i9rsWgd2uoeW9R4Wpe6hoQR1QY6jaWXYJGOMKB2gxobo42Rb3JzfEwizA
-	 Jw+t7a94BU2PtilkHgoAWGEVGQq5/8uWePW/Syh2WBtXvqe2BJ1QMDU3La7GnMU3m31eL
-	 ob6A67GSiMIsc7LyawBFNYpmHTHswhQGxfeEOa7bnIzYs/0vHLwZIR4z2wpZ2tmjyIxsV
-	 zNXuN00zMUTJmGrH6RifLYaWKJ1WBu0KcnoGyWsBLT+rR+i5IxLpgjtBQkKcNYDUQ0A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796629455;
+	b=BDBiEj3qwMhOGTvc+lh2xfT9Be/yMyrEgFSavzwMmwhlpWIntrdC6SkLNpcvTE07ItXz
+	 0CnKIGUTLLc3J2XN47CWsVcWI8ELZBgi+hMrW6KptWU5WM+LdUiXZM/dkE+mZtVJWQ97b
+	 ESIGTcB5KFOXAnUaKq7wPHJHc3xnkQ0dQ5D13lHoyd14N7JhgLOZmw5+VGVu9neyNheuF
+	 mIjoiVisU7I5yH+yeNLXebBOIcBbud5tG66l6eXSMUKYUCb+uFZcQ2qODCvRMXKn3zxJM
+	 8py6zkmOwCs6j5QhjgCry9WJYnSsZmXYKZXnIjOoZkDt4lYOv/7gB8TErmaWAbBHd0A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629455;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=hddAGFKwGA0Sy/t17ischmS5FfT4NVWYr6EgM9QJe0U=;
+	b=dEESPsK7h46tZV6wQ6/XWHx7Ylrvaw9RpDfCd5YSETnr2MGGac1acobpc0zgE+lTBRA2
+	 4lo9gvOgyoDvz2nLwL1Hmohfis35bA9aR1xHDcZBJx64SGP1L//TlL4CtcUurBVU47cgZ
+	 wD4jzGAjosAmD5GssA42/muvzyB3RdNc1wj7zf3jATcBYDHJt1l5UfoKEF/5m2evj6dCf
+	 Ex6Oanzc9YdHY5203NvNFPlDPT+habGlXv0+nOfzxEts2mXajWlkAcEJiU93V5H0fTFCr
+	 wBF5eOr+4xu5BKP3HcUDLjH09IKbc8nSaHaSsFGEGva4A4G4eshPgvBuPyejydIeGSQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nAtWAAIt;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DF12D1F00A12;
-	Mon,  7 Dec 2026 06:53:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796626391;
-	bh=cRvFa1nsTnqKwve3cRrp9coHOpO58+WeTpu9arGRs/Y=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=PCVdGYlDCIXqsvsBYLIqydUZfnLxqAvb+AiR/b1li4adrM2VbXhFwytK2lhFCS/I8
-	 Ch6Ce0YXqxfx8xGggbUeOTsX8XgRUAV6Wzo5uFEzkFmUJBXnxZGtHhUDRWALmmeDa5
-	 RVrXi7mcOoazzcBAmQ8iolZ/n00mgKOMKc7blf6o9GfryL6dlJpjARZeQWYggcm3b1
-	 4U62p5iYya5vvuG+nJW96Obnezlh7jVPp8gtQBwhdh7ouJbF/YNk7ELkqQm86V4bas
-	 KYW2xopRQvSuTPtTY2HiMocFaHX1cXy/OtmfnhQfavcIAt5FcQjbprmIc0SQ17MRxz
-	 7CPbEX7uOcdtw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6F2E250B0B;
-	Mon,  7 Dec 2026 06:53:10 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: David Heidelberg <david@ixit.cz>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH net v2] nfc: rawsock: serialize sock->state and dev read in
- rawsock_sendmsg()
-Date: Mon, 07 Dec 2026 14:53:08 +0800
-Message-ID: <20261207065308.498-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A3B606A31F
+	for <oe-linux-nfc@lists.linux.dev>; Mon,  7 Dec 2026 07:44:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4A3B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nAtWAAIt
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6756bb1cso1845805e9.2
+        for <oe-linux-nfc@lists.linux.dev>; Sun, 06 Dec 2026 23:44:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796629453; x=1797234253; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hddAGFKwGA0Sy/t17ischmS5FfT4NVWYr6EgM9QJe0U=;
+        b=nAtWAAItTkg7oEM6QcHhr8X9Bm0O70C+PjNhTOqWTl/8/1IV9GzScu61vLJCJSucMx
+         RYKEYaveUOpbfu27H6mq2zr5YkMil0YW8pxwihcUeXxDKWzTfO865IUqzokUlexELXWs
+         8ukx+tdwjMMIFUUp4Q5/NaFG2TU215k1AkM8vAi8ESv5w6tzcXVzhdREs+JRRi0cfKWJ
+         15fd4oR0trars4HzCrSzHr0G6WY69NMwA0Whk0uIGn3MTJzybqXYdtOuBPiPI2P/tqsl
+         6LMez7bGfPxCbtnxyLjxy1LPDeJGfTacwBLj/ohwwmOgaK1IMogAnj8L2d33DYWGDSgi
+         0R4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796629453; x=1797234253;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hddAGFKwGA0Sy/t17ischmS5FfT4NVWYr6EgM9QJe0U=;
+        b=aXnMYyq2lU07FnYEe58nx+lyzSk2iJ7fx/xZb+haMycREDZ2aAsAMcILWlovkz1aLi
+         BYnYEAHSDkgrZjWhIFUCxiP6w8t5RpQpxGnR5QHRPj10UmBZefsfCCgdAHlBF/dd+ERK
+         VQdFZKVA/LHAhbcPEqbhshjEVQsHvjMPLCQRD66rBoMWjlBr0aTYqxiu79No2f5nSZlH
+         4fbp2q/DuF8XR0wZ6agNwoG8EX+oFGil7GVobN053XLD2t071OSgG2hiQWMB044rPsfr
+         jjn3r513g0YY/3RgG6H4E7LodoWilQJxZtJ1Xw3wjOia03nO5OgYEK8Zey37BRhTsXZ3
+         0NVg==
+X-Forwarded-Encrypted: i=1; AL+hErHOiYQSqMdWnPRMjXaUV3EPB8e5BuU25K8fEzBOnkdRv/jC+3/Bsicll13BCdyOV/n7q9UELYBdxRhoIKY=@lists.linux.dev
+X-Gm-Message-State: APuU4Z98RNd1xqx37nbaV2QuMDNBc4Viwl1XeAMYdddAPj8n6MIqwEqe
+	yB4SRDiT12CGk8EJK8HmPUXmREzyrF9XaeQnpVSdrVpN+6JUbWJTjbzN
+X-Gm-Gg: AZFdTZeTpbNFOy7dzFoTQr2gR6t8TA3eEExH1RqmmLlDusYz2FmvUlpX7CsfIJbbO5r
+	GCU94lpHN61ABaqFvCPYtLyfqUPmgK7/nekmmHVLfTtVCtF19mCrLK06DlHfb2dyAzJtHrNm4iY
+	zOYqjbfWLUByA1NnTWFzCVONWp9robdP6Dz0GqXKb7yx8QNVO8wgnkt59O/wRoP9+hATNPmkvbJ
+	71GVNHUO0unmYqJCkDUcOITWVNwdyZpkVeplzF4AwvlFVvFPoOBIpUOHFr8HlMsD7wNeg6akvkH
+	QxocShddqg0zg+i4aFQnABKnvonYoUDPJFYqri0ewp/CBqShr+BEnpOflmyL6+mroYOgOh5pT2S
+	RkYV9oCm9Rwi+2F7XFIctl/2DxwKv1sH4mSSILNdxlZt3wLqKmLQ0GUCpTK8NSimlpYywSBYIn9
+	KPTAYJUgiP5GadqV91oQTtgHayf3hobl+1KGXQieDzRfj26uHnXBTwPpX55EJPF+PWKQ+xn8i3F
+	AqoXa3nwwDxNQnzzgQtX1dtB61AqoOANozZiOUKo2IfzCffK/XPhSDxOCWv/dW6/0lJa08FNDgl
+	1ibabDAvLSL9NiZbhjhPGX4+18wFwRICzHcNq8za6m4df9xWrPdHUWxwru1J/gAjNuadqn0O10i
+	T5LeYIfDvHlOExDEvWns=
+X-Received: by 2002:a05:600c:502a:b0:4bb:bec2:33ee with SMTP id 5b1f17b1804b1-4bbf109d05amr148547715e9.1.1796629453290;
+        Sun, 06 Dec 2026 23:44:13 -0800 (PST)
+Received: from localhost.localdomain ([193.255.169.14])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174ef2372sm22969014f8f.59.2026.12.06.23.44.12
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 06 Dec 2026 23:44:13 -0800 (PST)
+From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+To: netdev@vger.kernel.org
+Cc: David Heidelberg <david@ixit.cz>,
+	oe-linux-nfc@lists.linux.dev,
+	Simon Horman <horms@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Kyle Pepper <cochcoder@proton.me>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] nfc: nfcmrvl: free skb of deferred TX URBs
+Date: Mon,  7 Dec 2026 10:44:09 +0300
+Message-ID: <20261207074411.67912-1-ahmetbilalyazicioglu@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261201072922.16127-1-ahmetbilalyazicioglu@gmail.com>
+References: <20261201072922.16127-1-ahmetbilalyazicioglu@gmail.com>
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -92,92 +106,27 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796626388; l=2632;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=oYsN1r82hq0QwgecMCvj/nd+YaQdLB9u2EC8R/gHOtA=;
- b=DB/FRTFRpck6IRyrQKWLlNqCU0u6Fs1Flgk1+bjmjh57IFbh3Gn7nhLxiydXg3uPZTxpovR6l
- D2rr4O5Y2n4Asi0Dd/cbYAf8YIg9chdYrntBtukxvLIUH+er45jzoO+
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+On Tue, Dec 01, 2026 at 10:29:22AM +0300, Bilal Yazıcıoğlu wrote:
+> 		err = usb_submit_urb(urb, GFP_ATOMIC);
+> 		if (err) {
+> 			kfree(urb->setup_packet);
+> +			kfree_skb(urb->context);
 
-rawsock_sendmsg() currently loads dev = nfc_rawsock(sk)->dev before
-checking sock->state != SS_CONNECTED, without holding lock_sock(sk) or
-using acquire/release ordering.
+The Sashiko review [1] points out that this kfree_skb(), and the ones
+in nfcmrvl_free_deferred() reached from here, can run with interrupts
+disabled: nfcmrvl_resume() calls nfcmrvl_play_deferred() under
+spin_lock_irq(&drv_data->txlock).
 
-Meanwhile, rawsock_connect() sets nfc_rawsock(sk)->dev and transitions
-sock->state to SS_CONNECTED under lock_sock(sk).  If an unprivileged
-SOCK_SEQPACKET socket invokes connect() and sendmsg() concurrently on
-two threads, rawsock_sendmsg() can read dev == NULL, then observe
-sock->state == SS_CONNECTED and pass NULL into nfc_alloc_send_skb(),
-dereferencing dev->tx_headroom and crashing the kernel.
+Thats correct, and this patch introduces it. It is probably harmless
+today, as nci_send_frame() orphans the skb before ->send(), but I will
+use dev_kfree_skb_any() in both places in v2.
 
-Discovered during Sashiko AI review of a related rawsock patch series
-and reproduced live in QEMU KVM on an unmodified kernel using
-/dev/virtual_nci without delay injection:
+pw-bot: cr
 
-  KASAN: null-ptr-deref in range [0x0000000000000590-0x0000000000000597]
-  RIP: 0010:nfc_alloc_send_skb+0x35/0x1b0
-  Call Trace:
-   rawsock_sendmsg+0x15b/0x4d0
-   __sys_sendto+0x36f/0x3c0
+[1] https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201072922.16127-1-ahmetbilalyazicioglu%40gmail.com
 
-Acquire lock_sock(sk) around the sock->state check and dev load in
-rawsock_sendmsg() (matching llcp_sock_sendmsg()), releasing the socket
-lock before calling nfc_alloc_send_skb().
-
-Verified fixed in QEMU KVM (KASAN, LOCKDEP, DEBUG_OBJECTS) across 400
-concurrent connect()/sendmsg() race iterations (0 Oops, 0 warnings) and
-tools/testing/selftests/nci/nci_dev (8/8 passed).
-
-Fixes: 23b7869c0fd0 ("NFC: add the NFC socket raw protocol")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
-Changes in v2:
-- Resend with 8bit transfer encoding; v1 failed to apply because
-  quoted-printable mangled 'if (skb == NULL)' into 'if (skb = NULL)'.
-  No code changes from v1.
-
- net/nfc/rawsock.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
-index f7d7a59..61c08c6 100644
---- a/net/nfc/rawsock.c
-+++ b/net/nfc/rawsock.c
-@@ -216,7 +216,7 @@ static void rawsock_tx_work(struct work_struct *work)
- static int rawsock_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- {
- 	struct sock *sk = sock->sk;
--	struct nfc_dev *dev = nfc_rawsock(sk)->dev;
-+	struct nfc_dev *dev;
- 	struct sk_buff *skb;
- 	int rc;
- 
-@@ -225,8 +225,13 @@ static int rawsock_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 	if (msg->msg_namelen)
- 		return -EOPNOTSUPP;
- 
--	if (sock->state != SS_CONNECTED)
-+	lock_sock(sk);
-+	if (sock->state != SS_CONNECTED) {
-+		release_sock(sk);
- 		return -ENOTCONN;
-+	}
-+	dev = nfc_rawsock(sk)->dev;
-+	release_sock(sk);
- 
- 	skb = nfc_alloc_send_skb(dev, sk, msg->msg_flags, len, &rc);
- 	if (skb == NULL)
--- 
-2.43.0
-
-
-
+Thanks,
+Bilal
