@@ -1,106 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731208;
-	b=iFsGvYo5AcvWZ59n7VdhKGHlc8ruPSzkEG58REu4pozLpLZdsLWOoINMozgiBwht6Uhj
-	 /kDwOZhiTnAEoZ9sssxNsbY+GWr01pbkPYUNZ5tgpsX+/lZdkMDz5/wqiQ5i5ROuuJPal
-	 Kv5E4EMWo7jrZJrRCmyvEp5jOfbdz3ZutX5aAzRdmiG2Hy1VDwvD1GbT3g5h8GN25H/L0
-	 BZlo59cZpDQJEs7jut+s7fitqZ2DGqQ0JDUOlLC8WOc+KB2RTUQ0a1LiLl3dRD/tzbsdO
-	 dMuXrzVvi2PvxHwd+CLYKHThOS8rNnyFIQ6VfHb08FG/OV/MEzK88TreiYhKBF7iWsQ==
+	t=1796736516;
+	b=3mTV51wXqzVxZT7tZRlwZok5ISLrGppDu4WthnLQANNLfxa+qUWklTGvPkTROY4IyQoI
+	 rcZgxY88V/YOvretRdGgQZNObPk/S5mwgo9YRpCdXNL3Z89ZhLVEpworVqZ/rPE9ydN4U
+	 JkxMgdt9KY1szurmAEK4639KSIlkTR+74QiF4mrT/r3aodS1Lu7vxxIcYpyoTz87bKFeP
+	 SIdMi2paQLETFPhYZvpQTYGnm9pn73hiD3cOz+x0j+ND3nNsTL0DQqWJOd9Ba/Owcbq/E
+	 CFtmOQ76vwm+y7c9Xxtts8MXornXIxIonA+gAFeJUhykU0DDBIJtgcgXfCgB06tCLJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736516;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=HXWVG0fjIRsZ9L0+SQnpARs3mo7GXrgbJPH4jUX605A=;
-	b=isxXxx2xYZbjiG1/9/1zJgwBTIWdQkJkqBcYLaZXn7Ok4FVlhEIo/wJP7e6ic9pMl+hv
-	 B9XGxio6N6TPxmZnvO1py/5xNwh8MmeKoFU/LJUcEQjj+tt4TjGsPosPcaG182dpSiftH
-	 akL0YrP3fVeXfrDBfVEcMZdsKR1ON9PJnAy26cprr11+W/fawsRxphdhuooPtI475cXUL
-	 XcUjyu1U9QLqB5pxFRiws6u90O1hDPRJBARm4qOFQZI5Lv2/SH1EXFj+pwsYZSZJM6qiX
-	 8Bn+umMQhpP8oP/YqMHm00WccoFuLzb4ffD8nlog82+BTNX+wdpIzmFbK/bPfiIN1Hg==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OA5Inh4a6/jO/ok1aU1FDbM7MNfm1FVgd4dVkw/V1EU=;
+	b=qd80oyjTUkpzhSMJgkEIKSzp5gr1dw3Dd569I4fFtFkKKutcFig/XGohUBoPRXB7XPJv
+	 c01HtfTSqRjHO8A743V7JroCYR+M9l+MkMR5AzslfGDGn94orTkwg0DVx2gqw2iHiWzGe
+	 RX4Ei77T5N6nSuniHJdD4YtcyHJMMNYeNP4o77mDwgWMbOvhvMW+PZM4heZ49mMFeR7Ry
+	 z/8aoZDuLw2ct1pCcSzdop0SLQJeI9O4jRBHW4rgfZxmbFFBaR2MWCobN8JUjLMim9UD6
+	 H5NOg32Zf3qA20grsFb6nXnWgM19WWSV5kGZP8tdFhDbN//Eiv4tjKr4mGk77b/QQhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIebdZ+3;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=VvApfdtB;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDF89606A339
-	for <oe-linux-nfc@lists.linux.dev>; Tue,  8 Dec 2026 12:00:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDF89606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A39606A31D
+	for <oe-linux-nfc@lists.linux.dev>; Tue,  8 Dec 2026 13:28:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5A39606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIebdZ+3
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8d1aec63541so2016291b3a.3
-        for <oe-linux-nfc@lists.linux.dev>; Tue, 08 Dec 2026 04:00:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=VvApfdtB
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38431138772so6379830eec.1
+        for <oe-linux-nfc@lists.linux.dev>; Tue, 08 Dec 2026 05:28:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796731207; x=1797336007; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HXWVG0fjIRsZ9L0+SQnpARs3mo7GXrgbJPH4jUX605A=;
-        b=FIebdZ+3HSUiVtZ/MavZs/T6CI0zeTy9sXEruRZkxoZAlqFAN5ni77USxYFtdOn8Yl
-         qprJwjK08D/9DwTATUuZNI+eO+bu+gh6pTI3VQXY9NvP8KADO65iDzmbqpO4ltVVKyXO
-         u2eWORKyTFQJbcuJ2G31yl1L3wHAwKM9LMdPF/EkoTzjI0nH0OHjMX+FX42h0QqVZtyQ
-         tOovYC7MmUAR0oB0ClkMCwhnZexN3ba7ikZpO4XO7NewxNl2EDnypCo2F3iIHVzrlbzH
-         GjQBe/054jcT51lGjywvqkdIiWtSYedKhCCNZBroe6SyRloOH6rM9HRUzn4EPewqLJ1T
-         AwHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796731207; x=1797336007;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=kernel.dk; s=google; t=1796736515; x=1797341315; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HXWVG0fjIRsZ9L0+SQnpARs3mo7GXrgbJPH4jUX605A=;
-        b=0FccyekIrnuGGHLuMteH1Prc53JjJfQ75ej1hl4HKwb8g743n5vEFkeXj4nL1ZoRQI
-         2yPXc2imnbBoGx+rmD5qHDwkVGCdIEW0+TUKyIy7LzNSgtCksDRv3OSjRR1lbiAlBsxq
-         TYYB6JCOJmZYbpfpRjjRV0dXF4NbXOPvJ9GA0FMjP4ilkH7oVE3hBynz74gFyp/7yP3f
-         mG5UaRgh+ur6r+RzN4IkjFA2qXYRBrFQRHAkvxsTo5ugyBvygfQaKcoXzxWQeaY+m7Mm
-         zNAc8w5GQLtFFxyaXuo/azVMdJwuh+mBrbuIYb8c42FNkiQmv2FeO5ohdtTU86U5wkrB
-         NnPA==
-X-Forwarded-Encrypted: i=1; AL+hErFwnPK42HmfYWUavLOk1W/UXkIxhLoErSAUciNCSjwzqjCy/IjRjmGqOm1OGe6DpUkBOBw48v90UloFXWc=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHZw8g/hEDgJzmqVrj5/7Wmo+/cUTtws6aVvlT68n3wTSIIoqL7
-	pcsmacuCYhUbfHZ0szKUhGHZyujsacqiQbJzBFoVry2Fo4gYMUR5UMNb
-X-Gm-Gg: AZFdTZf6jyiHSW4JOT4yI0oqi0gHYc8DYK25Yy/bb+CMMpcw1x2AwxIV1gsavsyv6q3
-	g1ks2rRJ6oDbT1rQUg9bHkWXLiGygXDxWo8pGeQfp0J2/xorWPxD4xbknE3ftv/4/rKtv9RrFrs
-	lY22uzfiwF+10MYuKs2SESP3mygwHchih+Lh/4S1ola8RwMs7BApOS0m6kNwmkx4yx8iq/HtO66
-	sMGKLV4Hyi+59oQVG3w0KkNyOcSAX6HLE4XbdgAwaDSeA7y5KszGhBOyu9AZGACCFN3WEzf/gaG
-	ZJ9BexB+IMLpUoCnI/RVTzL6pij8DLcmJNcmkVec2ojcaChL4IWaNZiE7/xI1A9sLCO65qVei9p
-	TOIGwwka8n6v2Lan+LpEbhkCV+NX+W1hy1yCRANv6OF9h9nP/jBJXwSw3RoPPA/MtIRoTOQyiZL
-	YrMiE9eUbd9Fk1ExwqljHKxt+U3gQEhbLFTgmM06EHUmbSqehL/aZPkBVq6lPvqyOF5GgI8Uhqs
-	EXQAPgWu1cW0lxsrM/XZAY8+FSW7GGqXEOO/aDLJPS7HVkfau1vfp9Wal6DU1Ldld96eUBlpHRB
-	Z1sm2RI39fnrBM4K7ROcLJcMEB9QwEVKVG84tq2mKp2eMT7QtbcZWbhBYTtdcnka66HQn5x7f/f
-	lLfu5eu3JTS+NfZ2q3W44b4MGnlZ9
-X-Received: by 2002:a17:90b:3d90:b0:3b4:1926:9e9c with SMTP id 98e67ed59e1d1-3b5e06370damr11651885a91.30.1796731207166;
-        Tue, 08 Dec 2026 04:00:07 -0800 (PST)
-Received: from reply.eml (n11212090147.netvigator.com. [112.120.90.147])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd8c8fasm4312088a91.5.2026.12.08.04.00.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 04:00:06 -0800 (PST)
-From: Yuqi Xu <xuyuqiabc@gmail.com>
-To: Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org, oe-linux-nfc@lists.linux.dev,
- David Heidelberg <david@ixit.cz>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, stable@vger.kernel.org,
- Vega <vega@nebusec.ai>, Ren Wei <weir@nebusec.ai>, xuyq21@lenovo.com,
- Mark Greer <mgreer@animalcreek.com>, Uwe =?utf-8?q?Kleine-K=C3=B6nig?=
- (The Capable Hub) <u.kleine-koenig@baylibre.com>,
- Ian Ray <ian.ray@gehealthcare.com>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Thierry Escande <thierry.escande@linux.intel.com>,
- Samuel Ortiz <sameo@linux.intel.com>
-Subject: Re: [PATCH net v3 1/1] nfc: digital: fix use-after-free in unregister
-Date: Tue, 08 Dec 2026 19:59:59 +0800
-Message-ID: <20261208195959.18336-reply-xuyuqiabc@gmail.com>
-In-Reply-To: <20261202153135.109610-2-horms@kernel.org>
-References: <20261121181620.57904-1-xuyuqiabc@gmail.com>
- <20261202153135.109610-2-horms@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+        bh=OA5Inh4a6/jO/ok1aU1FDbM7MNfm1FVgd4dVkw/V1EU=;
+        b=VvApfdtBG+/IN/ZA1LIhPRUBZUwaaTZk2nPDl6RQe8GPZEYbhBizZpMwZBk5pKTQcJ
+         lW8HrjrNHc4RjELb1PUk75K0fVcK4ehpsGNQQhcUgZsNj2VhRjULNYyO4NuXPITiUlPx
+         DQIZizntrcTR0iI3579dWqtjApsQhPRPa1Gq/thMXLaRpE2OLE68sna3JWpfjhUeQxxn
+         iSW5np1MEKRWpYnLw3ZDgxC0bO3XNlT8oSH7mFtxZwvROWLjR31qwFj7l3SIJINZuxP+
+         jvJLTmICp2fVrXxn0tpaV8ZJ0etk4O3Nq7t7O4iXraDZp7EyHfL/9soy10ptiFEVxr0G
+         UhXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796736515; x=1797341315;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OA5Inh4a6/jO/ok1aU1FDbM7MNfm1FVgd4dVkw/V1EU=;
+        b=xPs4Yh09hgjCYvndF6C7QbKKwFHsdlw6nM9Vt2NUqymLDIRv0km9dn62JcGk0dgi0A
+         JJuoKrTt8mItF7jHbiJIRdsYurdtQAxj4AiAJsyiWw14B3a4/rZJR98sUbNnWrLhdoDT
+         xJhoMveH+c0nUaftjUhrXcvuoQE/tP/oXUJZbQACiVOVLyJ+WvrJaJkandufzs1M1Ol9
+         Sb+iO46XnGiMv5Fp0dN9HiSEbLEBaYSej8DMq5fmu4OsrD2pQJpRxFnJ9Yctb2uPEuao
+         hbOqoi/6pv00+odAuNkXKjvkBxFTiUM8dGuMMgd8sbjiH2KykR93AO14AW7AK8yq+itf
+         1dkg==
+X-Forwarded-Encrypted: i=1; AL+hErHGggxRa4dxIMYF+4cwz+G42PAFgHpfxv1XwQf6k6A1PCWIgrXfG/nbxFlRtIcGhIYT6s0JuiOIiEZX29Q=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH/lJGpG70nbTmIk3G2s/JfWK4AtrVKXSCbjyg3G1zjT7eXVlwq
+	QsDJw2Hredxcsph66fgwwzDvW0HvUv2aD9M2LjzLb4nyIVFs9ZwvYsXNGKpdes13Fng=
+X-Gm-Gg: AZFdTZdqueZSojC/dHmzHYs3GMG+yJQigJCEPC02BMblsIuKHaEfkwHvocmu1Wc41zJ
+	8fHL64vlmiAW6ik+KHekcTKZ3SzswRcyPdQ1kMd6RcbgnXKLMqEFZs5JXLoKuY29hanwLuBwVzU
+	sihIPlR0OWv/q7J8XeUqlkGcjVDOWuFr/LiZQy5EHb8lZWcVwuGhH+EoDNO/a/Vqiikoau9daJ0
+	6Tsoc5sOg8y5/DS5BIkA3l3N2WDjTj4zFHjH+Voz4LfpFT8AiNKSIAFnDAAsBY9W+Xj7Vry/WN7
+	02ZJq498Hv1wAX3hHfsfFVVkHjX4P5ib4OD4tJXd7r2jlLuCJWsJBF4P113qvWP32fbRYQFAKij
+	c4GFh9Lg4tx7Li08VVJoz9i3cRlUDyqOK0XStMRLFwKuAyWVr+hJNdhPIuUfC3LvWah/BbajNuT
+	VvuAd2MRQsGgUM713K6Mo9R0aO3v+rxnVyBrIPLl7qpd1RIPLILW22v4WOvuWkBUXzVQKBCtelk
+	kGXcoIyIb86c1r4lSvqHFYESLpS5hDcOtrM8k0QozT4PCYrjvHNn59QJd7Mykpjqcx82nIMJaGQ
+	I3aiXXuIA7S2siVKuf4n9tnCy2xd83JgnMNBzamP9tPhS0P56vR7JWv9xhtz02QykwQLOkacEQQ
+	u3gtT2o4QzqXRwYCAZfGK5hF80ybEaV9oc1OlOEZOcl7DeuY=
+X-Received: by 2002:a05:7301:a0b:b0:387:5b34:9388 with SMTP id 5a478bee46e88-3875b34bf16mr13598985eec.40.1796736514616;
+        Tue, 08 Dec 2026 05:28:34 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm53667657eec.27.2026.12.08.05.28.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 05:28:34 -0800 (PST)
+Message-ID: <fa3f5de7-e13a-4b49-ad0f-c3fc0bdcd645@kernel.dk>
+Date: Tue, 8 Dec 2026 06:28:32 -0700
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -110,42 +93,78 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/6] tty: support IOCB_NOWAIT for reads and writes
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jiri Slaby <jirislaby@kernel.org>, Shuah Khan <shuah@kernel.org>,
+ Daan De Meyer <daan@amutable.com>, Christian Brauner <brauner@kernel.org>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Marcel Holtmann <marcel@holtmann.org>,
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ David Heidelberg <david@ixit.cz>, Simon Horman <horms@kernel.org>,
+ Willem de Bruijn <willemb@google.com>, linux-bluetooth@vger.kernel.org,
+ linux-input@vger.kernel.org, linux-ppp@vger.kernel.org,
+ netdev@vger.kernel.org, linux-serial@vger.kernel.org,
+ oe-linux-nfc@lists.linux.dev, linux-kselftest@vger.kernel.org
+References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
+ <2026120809-stubble-disloyal-f8c7@gregkh>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <2026120809-stubble-disloyal-f8c7@gregkh>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Simon,
+On 12/7/26 11:12 PM, Greg Kroah-Hartman wrote:
+> On Mon, Dec 07, 2026 at 02:32:38PM -0700, Jens Axboe wrote:
+>> Hi,
+>>
+>> ttys have no way of being told that a single read or write shouldn't
+>> block. IOCB_NOWAIT is never looked at, and the files don't set
+>> FMODE_NOWAIT, so RWF_NOWAIT fails and io_uring either punts tty IO to
+>> io-wq or issues it inline once poll says the tty is ready, where it can
+>> then sleep in io_uring_enter().
+>>
+>> Patches 1-2 are prep. The line discipline read and write ops get the
+>> kiocb rather than the file, and the read op becomes an iov_iter based
+>> one, which gets rid of the 64 byte bounce loop and the cookie
+>> continuation in tty_read(). Patch 3 makes the tty core, n_tty, n_hdlc
+>> and serport treat IOCB_NOWAIT like O_NONBLOCK, and patch 4 sets
+>> FMODE_NOWAIT on tty and ptmx files. Patch 5 stops n_tty_write() from
+>> failing a nowait write with -EINTR because io_uring task work is
+>> pending, and patch 6 adds a selftest for the io_uring case.
+>>
+>> One behavior change to note from patch 2: with VMIN above 64, a
+>> non-canonical read no longer returns after the first 64 bytes.
+> 
+> So the goal here is to use io_uring for tty connections?  While that is
+> cool, who actually needs this?  Are people doing lots of tty connections
+> that they care about the overhead of a normal read/write?
+> 
+> Ok, as I write this, I guess cell modems would care as that's how cpus
+> are tied to them for network data, but even then, the overall speeds
+> seem quite low to require io_uring.
 
-Thanks for the review.
+The goal is not specifically to use io_uring for tty connections, it's
+to ensure that the kernel drivers are sane and predictable and allow the
+use of proper nonblocking IO for any device type, really. We have a long
+history of shitty and unreliable nonblock semantics, and let's not get
+into the historical mistake that is O_NONBLOCK!
 
-> [Severity: High]
->
-> This is a pre-existing issue, but with this change, can
-> trf7970a_issue_eof() leave the driver stuck with a stale cb_arg when
-> trf7970a_cmd() fails?
+And while tty and model speeds are obviously low, there's no need to
+equate io_uring usage with only being for the fastest and lowest of
+lateancies. While it does do that, it's also just a generic async
+interface that you should be able to use across any file type,
+predictably.
 
-You are right. v4 returns from trf7970a_issue_eof() immediately after
-each trf7970a_send_err_upstream() call. A failed FIFO reset or EOF command
-therefore completes the command once, leaves the state at IDLE, and does
-not issue the next command or re-arm the timeout for a command that is
-already gone.
+I sent out 11 short series for this, with the hopes of closing all of
+these gaps once and for all.
 
-> [Severity: Low]
->
-> Does this conditional store change anything?
-> ...
-> So ignore_timeout ends up true whichever branch is taken here.
-> ...
-> Could the commit message say that the abort and shutdown hunks depend
-> on the trf7970a_send_upstream() change, so a backport does not take one
-> without the other? Alternatively, could the redundant
-> cancel_delayed_work() and conditional store be dropped?
+> Anyway, sashiko turned up a few issues, if you want to address them?
 
-Agreed. v4 drops the redundant cancel_delayed_work()/conditional stores
-from trf7970a_abort_cmd() and trf7970a_shutdown(). The unconditional
-ignore_timeout store in trf7970a_send_upstream() is the protection point,
-and the commit message now says that the abort and shutdown paths rely
-on it.
+For sure, I'll take a look at them.
 
-v4 is now sent as a new thread.
-
-Thanks,
-Yuqi
-
+-- 
+Jens Axboe
