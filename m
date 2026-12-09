@@ -1,86 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796855564;
-	b=gDGbumylO2vdxADlCHOHBovpkh7dBsinaFfJxjHNr2Pn8J0Zu4XbMxyOQA/f4ELFSiFl
-	 O2RWzYRtnHNTOUO8yf/nd+Ap2cRkVucNEsCEJAoedj4x0cnWkyDpYIPAeN3KMqedI1Bj8
-	 cuA/HCFTHomO5rB92nVOycwkXLJdUR7Gk+z2pEWd8w7Lkwl2m3xg/8emxEYbVo9V/KamS
-	 KPAHdUS67+H16cVZTtnfyXTygpXJMUVQ/QdMVnXckX97VDRMGVdkOPVoXX8GJm+4nNaFk
-	 rUZZr3OKFQ1qHlTK7G9CiGaIj8OiNjHSjH+J4oWUkgV8s4UUy6t9msX167AR+iRmHNQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796855564;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796856047;
+	b=SlaCsm1s4udl/HOSi935M2klmTWA7EagRIhXc9GxoNPW5EJWl864lLBUW0h3Qx5iBY1G
+	 mOJJyyaGfG4WvFve+TvLAkx78aPZfH8Y9fxwlvP6HedQ/iq8+fI50PqFVbr3NrhZ5V2Cf
+	 Eyg1LSLLr2hUSEcmwLBwFHMEajL5F/dv5KjeBXiMmx/1t8zbl8jzEdDXThDUvnrgOda9E
+	 KX8xmzpprrF0HUjpXUIW+4A8Uta4H5AftCAmEaCOxHGZutRQowxyZU6ObwdIghdBoORIX
+	 9HMOT3igYVTVMkgpouXg6vN4Hj4WbpiEOgCDJzpZgpa+lsoMVLPrIP/PPdiYaVTutUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796856047;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=FM4XvmWDf9cCE3Nqbs5N7k40SUXT/TdrNH+SW/ZmVyc=;
-	b=HmSm2z/cqWramPdUQCXIoN5v/yOJMhGQdXtHDPlsOM0/08R+bnkmpS1q25Xn8dPPBEno
-	 YpRLs0gb6x2GabfY9xub5Ecm1ihWzojneJ5J/7YHl6kDVZWsafEYZjuyG5m4T1q5aJpsP
-	 NXlIKSJ3wzS/dkU06UI40APvaBa3ECA+0wbBnlsfobYZpLItp+KwTrp5VjkglomVLoOW4
-	 UalzRVUv7RB67cMaIU8rCdC8vRXPSHc0NHleHte8zt6JcgdBB1WkWOmgc62GASvhbATxJ
-	 dH7ZhUwGv2+2B+vo9Q9TWfk1E4dtHX6brU3Ew5OE4b5BMC7Fay9uzpEkMQvL5X1J8jw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8FAD9tuR81LNzaXh5HBmgrtFZS5uVAircg8pn3OLO7w=;
+	b=XwPFNB181cHUWM7BQO7GPIaK2j2Bq+98EmJjvMTEVr8H1k+iIIxY17XM+4rjSKQS0geP
+	 PI63bklCSiAZP5Ji9MtoSepxKjpZ3CyvlI1LmLKa2fw+RhN6s7gdzwGeiDsIdXwChxeqC
+	 4MXwGG8OZmNrY1hM9tkfvkPFBx0xHht5ArPtP+qTwWkpqK5h9woy+wyFEq/+Si2B/mD5T
+	 DpZcYZuRNa5TXHFplfhfVsin8WNtXc5a2KW/qWXIDFIUxLbqTPuMIyCRkd5CrSPXjHMsB
+	 +E5YN2fLs+S/8zxKXvX5xXNMBBVpaQxDqH1pg/UhffTeVzs9131w2K66SHjKPNj6CKw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z5bWGyQV;
-	arc=none smtp.remote-ip=209.85.167.53
-Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jeMU3iWj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50673606A330
-	for <oe-linux-nfc@lists.linux.dev>; Wed,  9 Dec 2026 22:32:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50673606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56373606A31D
+	for <oe-linux-nfc@lists.linux.dev>; Wed,  9 Dec 2026 22:40:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56373606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z5bWGyQV
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c3a2d1c96dso1220338e87.2
-        for <oe-linux-nfc@lists.linux.dev>; Wed, 09 Dec 2026 14:32:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jeMU3iWj
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cd69954c755so1022347a12.3
+        for <oe-linux-nfc@lists.linux.dev>; Wed, 09 Dec 2026 14:40:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796856046; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ey2nq478VsKUoiDe9DzjXIo3VvYCoC/0gHk1Cugbz2fiGR9+QKws1h6pDzxz+bOTc8
+         hb+zYvWEIuQdEsiSPwK/ShL6Lb9ZUokH3B6znoL6TFtaOCWgghwo2V4lIvQ8Iy38Q4H5
+         0LAXsHp9s0IEsjIIKNqrAs81eBNQQKKg+4CTITv6UVqpcEUUa13H9sgcqR1NojqTGTc1
+         2/UqoZ3kz58w56IggZ/nd1N+jR4uw6fTMBnZSwDvkHOFxOwR2tXwFZAa8PkozRuIe6DM
+         2X0fvm1ne3p8Zp/QI3ZPuXzdF5KxSiM/qzHSJIB9caOBLKTZuXylDjEdVq50TorCbwI3
+         /sdA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=8FAD9tuR81LNzaXh5HBmgrtFZS5uVAircg8pn3OLO7w=;
+        fh=mXUifbLgdkGWfJed7KYcfvf9O28qkQ2NgRWVMoBbhJA=;
+        b=OlYw2Y5Cm38OeAofUx99tI4TTvTSEuOiquSVdUCeaxSdAtEAzYvuSLvMKN1hb5IfKx
+         mG9D92cbEQU/cVchpriHO9HXKmwZw3lRt5AdcD3tanu1D6S8dKOWWUgzAGBffx7cUVW6
+         mWb6YZF1UdTscBLqLpdm/WLyDMufTzDGfbF49OfxIDcEfrmS6wtgLOrxtPApfWpj0xTA
+         P3zuWfrIfUEOAltiTaYb9QPw9lu6ttDPYWUXSsbZKJmtlvoY901FEvbGwob2EA4F6c9C
+         x0wWCeOLP3gLsCtspw/XNqNRPds2MMCX009GYmct19mxxGgBTBkoehQeX/LM7e2FQWLw
+         MO0A==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796855562; x=1797460362; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FM4XvmWDf9cCE3Nqbs5N7k40SUXT/TdrNH+SW/ZmVyc=;
-        b=Z5bWGyQVcv+6CBIsisDqriogcBCFpzsis0lzTmo3dSgUN6AJvRjGi1sb4u9UGK4hbA
-         RysgotVbsyLAWfvrMXVkzF5LY015EIIR/UsKOHhi+C11bktLAKwCfV16IzpBh+lj0ry2
-         QkcB106rzB+CLFWc1HIjEhtVccTSbesPh0bfWjIuAn86YC5pbHSS47Oh7ij22Yq241Fh
-         ruQ8koh6wfa8h7VSkMmGUN+6qg8xGQTJpBdkorjDMD3aplk0Mra1v2I+bJkrXs0JFkvX
-         1tebFnVtTxlmB0K3rI/wk5Eb3OCrZoX2yC4+AuVawvBgypc+H/PzneOUsM2A7nN1S0T7
-         fz7A==
+        d=gmail.com; s=20260707; t=1796856046; x=1797460846; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8FAD9tuR81LNzaXh5HBmgrtFZS5uVAircg8pn3OLO7w=;
+        b=jeMU3iWjMJWBRm+OM/SNyFfjNG/y74YxrJJH31NIab4yOcy5UhScrFek2482Qv/+5Z
+         tp8mX9al7ToK/h8V7bLEu7OKYVUJ7cXuQP15G4EDdDT3NmZnjUzLiva9aKOmB4MHuG80
+         KZbJDhl/pdaCSRa1SukvbEBMb2u/h1A+kSKOJYJv7dIErW531MHs01Fk3tIbYBwoR9Oj
+         cD/WhHH005FphIVm1MZE5U0XeJBGYmmxgyehDXQkd5h2AoMauFIGKfUGfW1lGaAWPIfc
+         +bE/m83VIJvk5V2KlbBNGgojJUDIvu0QbQs+EZUUqiPacLeOKohhpq0WXPP/M8kvXzVz
+         06DA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855562; x=1797460362;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796856046; x=1797460846;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FM4XvmWDf9cCE3Nqbs5N7k40SUXT/TdrNH+SW/ZmVyc=;
-        b=ggbHr4ZaXzKOCUcM5AIphoneReQSqqZsi4VYen/36DkIeShpkZnSbH2++jXbvdCrRS
-         CSi6vMbkJGSTfDSedvjlg6RJ4dvY6c/9N9BB0mD1X1+VQ/9OLgtCbnjsKirjDpiaChzl
-         o136UTQdhXmTjq+1Neo7Om5wKKjAkH8F7P8U0DImoQQpkdRR+ZoVO5E3Afjhn0aCNhbx
-         bcHG6RX2pmVOuRHSBF/PES2CRCjfyKiz1qe9tqSJi+sKmL0pEYGI0bN1ORAPG57tWG6+
-         1FiY2XKoO6wqZ3l1TtOD/UA5ZtGrr5Wj+3lZHAbW5qpHOEDMoyYHwzuP3iHxPSWIPEfW
-         nRsQ==
-X-Gm-Message-State: AB4q+uEBm9LkfBHeWd5LMBK+E/8pgRngcZCSZWHB8KEYGHJeLttWGO7M
-	7tMYk5p90rfME6RSnT6kwoBIYbjDcwQu/A1IpPvC1fooiDrBjF3hqCo=
-X-Gm-Gg: AZFdTZf4aXTSGOkX2ZcpdMr7bkAv4zHZzfzfmOnni4YyrBWUrh496Phz8swCRpf4IUf
-	jmUY+h8NzSgVMF7KbCTqP2xzf27VmfgRQ72cWSEVQjB15Ch5gRKbRqFnMO+ne0fXId75vTocSIJ
-	ykfDq94VWjYNv9bl+ZIaHBZeycuDX+TcpyTbPMl5rsheTwOTQlAJF7Zu3QibnhWSxKiSopBzV/I
-	69VAP3Xy0+WX+sWTlMRkBibLy/n5itxr3IKW6iAzsnPPCOQFVYwwqZn+A7CYqlrCJh+JYf3WSti
-	3zP2sfRvEPN0H4Kgl55F/g+nfSEgLRp3sSmfBb1JVUozCi1lx/Rq5aDzemdtwzz365/jUPJf94A
-	7pLXNKxlo7NqJD0CD3uiMUm86r27rHH4lifwH7mV3HNR/D2OMeEt7mxJpqv2RX+VFfr2MM1kZg9
-	P/XRNh6OQ28F2HJImReMtzs/BGOg/NIRWGU2VCDn1A2eanscq0hFyvOcr/12bg4gVgRR3rvNaDa
-	vaWer0aglEXHuPefrZSN80EUEg+n3yfKt+iJgtYC3keHV4mL+Wqw4ixMIPt6ZiSH6dGC/g5K1X6
-	z120rG1WnpkrFWONIx4Z/npKn7yjGWWUBds+JXBpwa2X4lWXm8n9Cg==
-X-Received: by 2002:a05:6512:304a:b0:5c1:4a42:fb17 with SMTP id 2adb3069b0e04-5c3b4c1b405mr963272e87.59.1796855562452;
-        Wed, 09 Dec 2026 14:32:42 -0800 (PST)
-Received: from [127.0.1.1] ([185.159.163.49])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b45e2865sm816593e87.56.2026.12.09.14.32.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:32:40 -0800 (PST)
-From: Asdlerto Korry <korryasdlerto@gmail.com>
-Date: Thu, 10 Dec 2026 00:32:18 +0200
-Subject: [PATCH net-next v4 2/2] nfc: s3fwrn5: i2c: Enable the supplies
+        bh=8FAD9tuR81LNzaXh5HBmgrtFZS5uVAircg8pn3OLO7w=;
+        b=h9qXHSueLQ4AfOKBtGVWUGouBmA6+PVjKL//Kw8sMky/G3Smqa80MvNaqB+Y+wSxkJ
+         NwxNjNYklHV1XMf8a8b/5WqmPle1orCdRfyghPbGcSZG52525cFM66KOBDPZoVtIY38D
+         4hTaMQrYbufjGCe2zv2sfBAHUvOfdNSXteBMm7rCVizf8rzHtTCzBDZ4At24uqyoBIj2
+         fM5L8074d1Gweq0NsVRL8jDTsxoXs1PkiiGoDV2d8BHPwmAkeDegNKWQupmKCOPFLZ/6
+         drnDtxXilDl5YmcuWOXCkEVpqOiGqFAYd0y3TF5Ivy+DALDB5gT6vS3aZDmfbzAEhOUJ
+         PucQ==
+X-Forwarded-Encrypted: i=1; AL+hErFW3aWyjmdLlnuW7Eu6aucKeZhVxMIN/gFoC5G4O8uHJMNsrxGkDjCVTA++qkJBgRVLch2+NHaQP0dgHYk=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEI4hJNArfc/9yVUHYE5eT+zY1gs2VNqcq4YCocY5fACyXIPDMz
+	GTEAEfMhYsrr5xJlHmibGT7VBOjJPB5aSTOm5Nh95b85wMw5avGRfnnvUNQasdWzQ8/uoPxFOLG
+	KBYXwto42oCYttPLwCW3t4BysV7WlHg==
+X-Gm-Gg: AZFdTZdJK4nCY3NFNnjjdgzC2KplAbpPIwRmwwSAx4XQFP/n0Tf159aB4QQVXSdamfG
+	uFxMxnSAGdKwKsPCtlC6Btijl7zeYSEf5303VUYI5VIiqVT2DC12VAbAwEYgMN2uJ+fxsEI7pvs
+	Jg+vJ9chzeE+IE6TIZ27CJpcIEEbmpbDamfHR6IaGwQQTj/p+8hoznp65j8+b/5/hkfqVzx5Ydf
+	kib9y39gO3902RoiTSjHHGAOUa1yo0f6BU4b7IIpPgxQzPgh61gUNY/hg69PoN8JTVnLeLqrnTU
+	d8k6YwBuuKl1ETV0gFeLKzNdYo/cnHKK+y3LS8cnVxnXwdczxw75cIZjz5ZOvmTqTPsfNVFH5EU
+	9txM2JnzCnhCZLg6wqO3iak23OeYN02jo6qzM
+X-Received: by 2002:a17:90a:c2c6:b0:3b4:625:3d2f with SMTP id
+ 98e67ed59e1d1-3b86f4f2d80mr4252585a91.55.1796856046583; Wed, 09 Dec 2026
+ 14:40:46 -0800 (PST)
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -90,76 +104,73 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-m52xq-nfc-netdev-v4-2-b757b24adcca@gmail.com>
-References: <20261210-m52xq-nfc-netdev-v4-0-b757b24adcca@gmail.com>
-In-Reply-To: <20261210-m52xq-nfc-netdev-v4-0-b757b24adcca@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>, David Heidelberg <david@ixit.cz>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Asdlerto Korry <korryasdlerto@gmail.com>
-X-Mailer: b4 0.16.0
+References: <20261112-m52xq-nfc-netdev-v3-0-725a61ce4148@gmail.com>
+ <20261112-m52xq-nfc-netdev-v3-2-725a61ce4148@gmail.com> <5b31dcc8-8fc4-40ad-8c09-aad8d77965f0@ixit.cz>
+ <CAARotke1QDxr1XAHZhDBtq8nSqXzrbZk8pmdyy7ceK9ObBHNWw@mail.gmail.com> <CAARotkfmv3=4BtFCmXS+gDxv11ikFJUo3y-gE3Tviu7GzEa6Rg@mail.gmail.com>
+In-Reply-To: <CAARotkfmv3=4BtFCmXS+gDxv11ikFJUo3y-gE3Tviu7GzEa6Rg@mail.gmail.com>
+From: Asdlerto Korry <korryasdlerto@gmail.com>
+Date: Thu, 10 Dec 2026 00:40:35 +0200
+X-Gm-Features: Aa3M54q5TbWEoWBS07GSET5azLvgQKPQk6p0017GDOVAZTdlhZTsfoTKcotGUYw
+Message-ID: <CAARotkf1HFaoLn18tYOQsqGz+t4cKZqQyV0UryNA9eokRkcDPQ@mail.gmail.com>
+Subject: Re: [PATCH net-next v3 2/2] nfc: s3fwrn5: i2c: Enable the pvdd supply
+To: David Heidelberg <david@ixit.cz>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Get and enable the optional supplies before the enable GPIO is
-driven. Boards that switch one of these supplies from the SoC, like
-the PVDD supply on the Samsung Galaxy M52 5G, no longer have to mark
-the regulator always-on.
+Hi David,
 
-Signed-off-by: Asdlerto Korry <korryasdlerto@gmail.com>
----
- drivers/nfc/s3fwrn5/i2c.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+I went with your suggestion after all: v4 documents all the supply pins
+and the driver enables them as optional supplies.
 
-diff --git a/drivers/nfc/s3fwrn5/i2c.c b/drivers/nfc/s3fwrn5/i2c.c
-index 783c87425..c13cfab8b 100644
---- a/drivers/nfc/s3fwrn5/i2c.c
-+++ b/drivers/nfc/s3fwrn5/i2c.c
-@@ -11,6 +11,7 @@
- #include <linux/gpio/consumer.h>
- #include <linux/delay.h>
- #include <linux/module.h>
-+#include <linux/regulator/consumer.h>
- 
- #include <net/nfc/nfc.h>
- 
-@@ -144,9 +145,14 @@ static irqreturn_t s3fwrn5_i2c_irq_thread_fn(int irq, void *phy_id)
- 	return IRQ_HANDLED;
- }
- 
-+static const char * const s3fwrn5_i2c_supplies[] = {
-+	"vbat", "pvdd", "avdd", "dvdd", "pllvdd", "tvdd",
-+};
-+
- static int s3fwrn5_i2c_probe(struct i2c_client *client)
- {
- 	struct s3fwrn5_i2c_phy *phy;
-+	unsigned int i;
- 	int ret;
- 
- 	phy = devm_kzalloc_obj(&client->dev, *phy);
-@@ -160,6 +166,16 @@ static int s3fwrn5_i2c_probe(struct i2c_client *client)
- 	phy->i2c_dev = client;
- 	i2c_set_clientdata(client, phy);
- 
-+	/* The chip has to be powered before EN is driven */
-+	for (i = 0; i < ARRAY_SIZE(s3fwrn5_i2c_supplies); i++) {
-+		ret = devm_regulator_get_enable_optional(&client->dev,
-+							 s3fwrn5_i2c_supplies[i]);
-+		if (ret && ret != -ENODEV)
-+			return dev_err_probe(&client->dev, ret,
-+					     "failed to enable %s supply\n",
-+					     s3fwrn5_i2c_supplies[i]);
-+	}
-+
- 	phy->common.gpio_en = devm_gpiod_get(&client->dev, "en", GPIOD_OUT_HIGH);
- 	if (IS_ERR(phy->common.gpio_en))
- 		return PTR_ERR(phy->common.gpio_en);
+v4: https://lore.kernel.org/all/20261210-m52xq-nfc-netdev-v4-0-b757b24adcca=
+@gmail.com/
 
--- 
-2.53.0
+Thanks,
+Asdlerto
 
+
+
+On Thu, Dec 3, 2026 at 5:14=E2=80=AFPM Asdlerto Korry <korryasdlerto@gmail.=
+com> wrote:
+>
+> Hi David,
+>
+> a gentle ping on this one. Is keeping only the optional pvdd-supply for n=
+ow
+> acceptable to you, or would you like me to change something in a v4?
+>
+> Thanks,
+> Asdlerto
+>
+> On Sat, Nov 14, 2026 at 9:03=E2=80=AFPM Asdlerto Korry <korryasdlerto@gma=
+il.com> wrote:
+> >
+> > Hi David,
+> >
+> > thanks for looking into this and for the schematics pointer.
+> >
+> > I don't have schematics for the Galaxy M52 5G, so I can only go by the
+> > vendor kernel's device tree. Its NFC node describes a single switchable
+> > supply: PVDD, a GPIO-controlled fixed regulator that the vendor driver
+> > turns on before enabling the chip. None of VBAT, AVDD, DVDD, PLLVDD or
+> > TVDD are referenced or controlled there, so on this board they are
+> > presumably fed from always-on rails that the OS never touches.
+> >
+> > With only pvdd-supply wired up, the chip probes and reads tags fine on
+> > the M52.
+> >
+> > I'd rather not add bindings for supplies I can't verify on real
+> > hardware and that no board would use yet. If a board turns up where
+> > e.g. AVDD/DVDD are switchable, they could be added then as further
+> > optional supplies next to pvdd-supply.
+> >
+> > Does that sound OK to you?
+> >
+> > Thanks,
+> > Asdlerto
