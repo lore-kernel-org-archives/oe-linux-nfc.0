@@ -1,100 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939827;
-	b=WvMLCmt5sptjd095raDKK0WUd6DfppTVnsllrzlpztpAxOc9kie1tsLBYL6K6z91Gy8f
-	 pJF2A4XSr7LD6iZf+T7plNYEunBQKb255lh2xttDTmpT+KLjJ4eFNtnRtiXJp4l/5//ly
-	 lVxki8PY6WkVXXXrDFWZAoNm+Bd8sYFCpbVVTC9Blbiww2M/IKpN7QWkXHTVwhh8WPz2g
-	 yVCXQh5n2CzY3UhWuP/qbtNVXW2fPeSfBmrpR1Sngwq6n8rpSFWMxMWm3nP93x5e/pjoo
-	 ABkuSfHiUEPEcMrkYfF2gPOELr/Nf+23FQp0GUlqw1P1yrLO1FF0CdWqq5Kn1cF03JA==
+	t=1796944577;
+	b=nEqzh9gLN5mJCB2+fkBobHjcis9tdCAnPCHWYZVJl4O2emw7+e9IGaBpQ168Y8AjDkPi
+	 i2hBBDoPFZg8uHTwlcYgbebgE29BZk2/y197JinlPebtHWHRBKXRlPN5z0WIbRTjqAlIJ
+	 Sqmr3HhSOsBGbH82LReu6jLkwc9sAQfy9RgdwkGPydI68hPHOtrs28h9YEfiL+Zj6wnYo
+	 HVp3tHAz1VrPBlXuS9NLuFxL+/GWWXWhvFijJ8EQDGAC1YHvFsmRP8Ko3Tu1kDf1gGANA
+	 Y5LSH9ksYIGrUXEUcP0sz3l5luU7V6Y1e/PyRq7gBbFXKfiy93IuC+L6dMYATRhVLgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939827;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6Q8IVh+rkDS5TR5q3AjhfAKSCPNDFKmRIQZFaDfRqjU=;
-	b=q5y8l6KTGGzRRFzkH1F8oGYwVhoVBkvvdxzk+QGBVvBh4UML0bVZi3r0h1ekEKbR3yIK
-	 pc8lQrsEiqVmzW+JP46dDK5hH+4S4abY6L1j9Ch6hOlXVqm5Lwiktb4hsuVedp/t8JIcA
-	 VMJuu4xPxFzWNUjfIkOS+81VwoyJ57Fj3fdQYQCRDRHgi9IxmB5umHy51E9hBBT/P7jey
-	 lh+7Pry5/1KN8D9i/CjbnTrYZVxSHYE4Gqr7pc7UZrz2uGreAVeDDZVOdoS6vJFV37jQr
-	 EM4viwEtfL2rj0iKGigvIXlx2ANRG2hltupT2dtqRB7kkSmJi20YtF5vIF0kgvtjI/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796944577;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=tX2kLjtKpC4EYL2U/XQpX6VwSUKfyBE+gpqjEXy0SWs=;
+	b=Wa58u5wlO7SfR61nvFlY4d4gqensbU57chvsxSs7Og5wvGbavzvX5RmsHUchu4k1EOj7
+	 OTEu+uQ/bsuIZsz7uI89vl5y7CJuS7HqyZRJs8W50GCb1UptHtAQheNQAGxAYXYS8lrU4
+	 Je7t2csD0IuECe8Vgf+zPYyp3Jal+Z+uQf8qBQ0sUwx+CE9vt7URNMPC4WmM4B963s1SS
+	 JkNCSZX8y+0SsQpFm7rhrUA18OeL22/TaYjQxcsx9kk4bdu/oadOSenEyN4gMUH0qXKhc
+	 pYVGCJMmcj2TkTLTrn90ALC4mpr3KsGBBmw9uh8R8zFB2lhRuBJf3tjCpAdda6Vychg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dM4vPByE;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIlY8x+0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B558606A327
-	for <oe-linux-nfc@lists.linux.dev>; Thu, 10 Dec 2026 21:57:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B558606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F44606A31A;
+	Thu, 10 Dec 2026 23:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dM4vPByE
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-49355a50d11so17955f8f.2
-        for <oe-linux-nfc@lists.linux.dev>; Thu, 10 Dec 2026 13:57:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796939826; x=1797544626; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6Q8IVh+rkDS5TR5q3AjhfAKSCPNDFKmRIQZFaDfRqjU=;
-        b=dM4vPByETxF9mw9XonvLk4FZixh2fWhaeXDQ0rjU4LUVstLvkJ/s8Rqe0ZhMVoLIKm
-         eYqADkxt55AcTiGPOp2GwpWDuNLLzgyOYRlZKt/kAShJ3xp1ZnegVMlcd7c1XhxEgp+O
-         0CozXiPyyXyUPPNt1UhQPCSHuMC6R/MCMci4EKJfTDwb+AohKgNnoagOSl1WGY1UeQr6
-         /9oPTEv4pyS1dHgwVJNog/YgRmEXcx7LZBuw6M7C0YY+87G95UqLnTlqoERuHOgbSHg6
-         VZRuwlhzrUPQg79PuHnMIQ+rLBH8ISFbPgvyPkpHcJW5GFcWi/9odn40iiNAqZvhp5kX
-         3C6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796939826; x=1797544626;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6Q8IVh+rkDS5TR5q3AjhfAKSCPNDFKmRIQZFaDfRqjU=;
-        b=XIBksV6GxfbZ+xtMKXsPWDLSifwi5wrmNYhWJN5o6N2ytUhfEVZoR6//9WVzz/Adcv
-         +NtLk5tcxzxPDPaGbZzzse+SYI0y+610n4/Q0NzSXF0cR7VenPpS2T3O14vG0S/62Tt9
-         3ld2PiOaDfTKswtCdcmdu9grd2dUmwXJShNeZ4K3mypOfj9DkpFIfGuw+fyv2qWLiq33
-         uQPvSzL8j7HXGE4rc5sc/e9PyvQZCDNQdqF+CWRXO8XWr33Dz4HkzVeJ8ndXXG7WQyuR
-         ljG1HIdaINQ77DtYj6ikEjZsUQ112zqmCsd1BZ6XubFLnSHsNMVnq9VGni1cMHDZIjWK
-         nNdA==
-X-Forwarded-Encrypted: i=1; AL+hErGvzh1OiEWaMen6qowIaI1QaK61JN+CUfdpZzUciJdbLylN8tOcsYy24kU3ubHB5cAY3fsd8qZwhI2AmDs=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHwQWPpHSEkMKAV5waBoSwtZDgG1GqGXJDIzoECmB95W0rBryfh
-	9TrvI0ISy+Ei+JbKdZ6F6s6jpiipJHGPTbaPARFWD1b3ze2IaRYGEayV
-X-Gm-Gg: AZFdTZf6lRoFr8RgzXhSXwQffr5VNOU/cw4fbz1c71Qe4tMn4EG0LrabsDDK21HbxIS
-	BTEuD3PSsTetg1gSCwuc05letM6cbKaqnrFFJKAN9+eZhGlQbl+2Hhw20m9TfNLvpZj5AVGLB4R
-	cLWoWCNz26xPLXre2SXEDmGIEeS4LNJ65WvlB90cDjThp5HuDirGOQuKN9l+YvghbdAVEdyHebt
-	8xv8LGb+WZVWWNt0OAP1RPuiOhTlJAM8QZKX8r+jYCq/7+EaFvBHDU8F1QzkhC+5r5DG0ajzcHX
-	r9uIgRwxCzW0w8uzbQfuEfhc4wxO1PH4gjXHccCxXPH/O7aaln8mzHG9Osxa7ISryMMMcGdHOll
-	OiSp39t1bp8c/Nwqzloy3Sx9fV8yS9rGqmlBhgKCOFlpajyPFgKFtUgoBoOsLI+NvNQCxq+hLNI
-	K+wfU5A8EUUs/Hxm8LYor7w8OD3NOfXjcGP2+Hf/D82LTcklneqbjGqlvdPL0fh332Yxi/hudfJ
-	ejNpEyFAS5pQvBtezZPK0F0Ak3XyLzyCBDP9jJmOB6HiLnyt2PPqTREAaEX6M/2HgNNw77972PX
-	jGO/VxWhScNQWY++DwHZUrq500mdV8y/ORlVgy0VdNUxNnOOPmD4TGi6SeLx4B38ISdOpdOYNw=
-	=
-X-Received: by 2002:a05:6000:1a85:b0:4cd:6af4:aff9 with SMTP id ffacd0b85a97d-4e340474c84mr896751f8f.6.1796939825714;
-        Thu, 10 Dec 2026 13:57:05 -0800 (PST)
-Received: from localhost.localdomain ([2a02:e0:5b02:1800:6d4e:45c9:496d:85fc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34290baa3sm990372f8f.46.2026.12.10.13.57.04
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 13:57:05 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-To: netdev@vger.kernel.org
-Cc: david@ixit.cz,
-	oe-linux-nfc@lists.linux.dev,
-	kuba@kernel.org,
-	krzk@kernel.org,
-	johan@kernel.org,
-	horms@kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net 2/2] nfc: nfcmrvl: drop tx_in_flight when URB submission fails
-Date: Fri, 11 Dec 2026 00:57:01 +0300
-Message-ID: <20261210215701.55858-3-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261210215701.55858-1-ahmetbilalyazicioglu@gmail.com>
-References: <20261210215701.55858-1-ahmetbilalyazicioglu@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIlY8x+0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FBA51F0092B;
+	Thu, 10 Dec 2026 23:16:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796944577;
+	bh=tX2kLjtKpC4EYL2U/XQpX6VwSUKfyBE+gpqjEXy0SWs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=WIlY8x+0teaoutSKW73mLg4HAQKTqrmJIdIeRn2oKfg/cegPejg07ACpON6qdOJe4
+	 uG0Kz2U6gbBf45i9YE9yeqee1kR8PU9GsT+fTWWvId8cuYB3KKQamX3JD+zrHdvuLX
+	 8ZooIPgGfOErmC/5Ia7ShAf6ikVmkrdo45LBKzlecWBk/gRH2wn9AQMbvJtD2gjg0v
+	 py3FSMGwieX+5LgU9imVh1dpThTYpbT7v1A6vCXCG5iJk+I9Zt6/J8oWjIQvbhhxDF
+	 rUQ3t/zxR6BZ9ZNkfouKle4pw/Ygu2lcodqaE3Rvj54kBqELweiOpwFCnJsQnJ1hVo
+	 dB1VVvAyFGinQ==
+Subject: Re: [PATCH net-next v4 2/2] nfc: s3fwrn5: i2c: Enable the supplies
+From: netdev-bot+sashiko@kernel.org
+To: korryasdlerto@gmail.com
+Cc: krzk@kernel.org, david@ixit.cz, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ conor+dt@kernel.org, oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 23:16:15 +0000
+Message-ID: <179694457566.3148.14398914005850576955@kernel.org>
+In-Reply-To: <20261210-m52xq-nfc-netdev-v4-2-b757b24adcca@gmail.com>
+References: <20261210-m52xq-nfc-netdev-v4-2-b757b24adcca@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -104,52 +63,107 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-nfcmrvl_usb_nci_send() increments tx_in_flight through
-nfcmrvl_inc_tx() before submitting the URB. Only nfcmrvl_tx_complete()
-decrements it, and it never runs when usb_submit_urb() fails.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The counter then stays above zero until the device is disconnected,
-since nothing else resets it. nfcmrvl_suspend() returns -EBUSY for
-runtime suspend while tx_in_flight is not zero, so the device can no
-longer autosuspend.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Decrement tx_in_flight under txlock on the submission error path, as
-nfcmrvl_tx_complete() does.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Found by Sashiko while reviewing an earlier nfcmrvl patch. Compile
-tested only, with W=1 and sparse.
+- [Medium] s3fwrn5_i2c_probe() in drivers/nfc/s3fwrn5/i2c.c now gets and
+  enables the optional supplies through…
 
-Fixes: f26e30cc6b50 ("NFC: nfcmrvl: Initial commit for Marvell NFC driver")
-Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
----
- drivers/nfc/nfcmrvl/usb.c | 4 ++++
- 1 file changed, 4 insertions(+)
+--
 
-diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
-index 6d4a3cb21d54..3d79507de2e8 100644
---- a/drivers/nfc/nfcmrvl/usb.c
-+++ b/drivers/nfc/nfcmrvl/usb.c
-@@ -220,6 +220,7 @@ static int nfcmrvl_usb_nci_send(struct nfcmrvl_private *priv,
- 				struct sk_buff *skb)
- {
- 	struct nfcmrvl_usb_drv_data *drv_data = priv->drv_data;
-+	unsigned long flags;
- 	struct urb *urb;
- 	unsigned int pipe;
- 	int err;
-@@ -258,6 +259,9 @@ static int nfcmrvl_usb_nci_send(struct nfcmrvl_private *priv,
- 				"urb %p submission failed (%d)\n", urb, -err);
- 		kfree(urb->setup_packet);
- 		usb_unanchor_urb(urb);
-+		spin_lock_irqsave(&drv_data->txlock, flags);
-+		drv_data->tx_in_flight--;
-+		spin_unlock_irqrestore(&drv_data->txlock, flags);
- 		kfree_skb(skb);
- 	} else {
- 		usb_mark_last_busy(drv_data->udev);
+nfc: s3fwrn5: i2c: Enable the supplies
+
+This patch makes s3fwrn5_i2c_probe() get and enable the optional vbat,
+pvdd, avdd, dvdd, pllvdd and tvdd supplies before the EN GPIO is driven.
+Boards that switch one of these supplies from the SoC then no longer
+need to mark the regulator always-on.
+
+> diff --git a/drivers/nfc/s3fwrn5/i2c.c b/drivers/nfc/s3fwrn5/i2c.c
+> index 783c874254e9b..c13cfab8b832c 100644
+> --- a/drivers/nfc/s3fwrn5/i2c.c
+> +++ b/drivers/nfc/s3fwrn5/i2c.c
+
+[ ... ]
+
+> @@ -160,6 +166,16 @@ static int s3fwrn5_i2c_probe(struct i2c_client *client)
+>  	phy->i2c_dev = client;
+>  	i2c_set_clientdata(client, phy);
+>  
+> +	/* The chip has to be powered before EN is driven */
+> +	for (i = 0; i < ARRAY_SIZE(s3fwrn5_i2c_supplies); i++) {
+> +		ret = devm_regulator_get_enable_optional(&client->dev,
+> +							 s3fwrn5_i2c_supplies[i]);
+> +		if (ret && ret != -ENODEV)
+> +			return dev_err_probe(&client->dev, ret,
+> +					     "failed to enable %s supply\n",
+> +					     s3fwrn5_i2c_supplies[i]);
+> +	}
+> +
+>  	phy->common.gpio_en = devm_gpiod_get(&client->dev, "en", GPIOD_OUT_HIGH);
+
+[Severity: Medium]
+What happens to the EN line when these supplies are disabled again?
+
+Devres unwinds in LIFO order. Because the regulators are registered
+before the GPIOs, teardown runs in this order:
+
+  clock disabled
+  wake GPIO released
+  EN GPIO released
+  regulators disabled
+
+Releasing a GPIO descriptor doesn't change the pad state.
+gpiod_free_commit() only calls gc->free() and clears the flags:
+
+    if (guard.gc->free)
+        guard.gc->free(guard.gc, gpiod_hwgpio(desc));
+
+On TLMM (msm8916), .free is gpiochip_generic_free() and there is no
+gpio_disable_free hook. The pad therefore keeps driving its last level
+after the rails are switched off.
+
+In every case that last level looks like logical 1. Probe requests EN
+with GPIOD_OUT_HIGH, and s3fwrn5_phy_power_ctrl() never de-asserts EN
+in COLD mode:
+
+    gpiod_set_value(phy->gpio_en, 1);
+    ...
+    if (mode != S3FWRN5_MODE_COLD) {
+        msleep(S3FWRN5_EN_WAIT_TIME);
+        gpiod_set_value(phy->gpio_en, 0);
+        ...
+    }
+
+COLD mode is what s3fwrn5_i2c_remove()->s3fwrn5_remove() leaves the
+chip in.
+
+This would happen on unbind and on every probe failure after the EN
+lookup. That includes a wake GPIO lookup error, -EPROBE_DEFER from
+devm_clk_get_optional_enabled() (the msm8916 boards use an rpmcc clock),
+an s3fwrn5_probe() failure, or a devm_request_threaded_irq() failure.
+
+Could the SoC then keep driving EN high into an unpowered chip and
+back-power it through the pin? After a probe deferral, the next attempt
+also turns the rails back on while EN is still driven from the previous
+attempt. Doesn't that conflict with the "powered before EN is driven"
+ordering this comment describes?
+
+Before this patch the rails were always-on, so this state could not
+occur. Would it make sense to put EN into a safe level before the
+regulators are disabled, for example with a devm action registered after
+the GPIO is acquired?
+
+>  	if (IS_ERR(phy->common.gpio_en))
+>  		return PTR_ERR(phy->common.gpio_en);
+
 -- 
-2.56.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-m52xq-nfc-netdev-v4-0-b757b24adcca%40gmail.com
