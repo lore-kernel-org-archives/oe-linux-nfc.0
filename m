@@ -1,50 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796978984;
-	b=BymoW8r9g+xF+0VxTF0rX92ZO5YhZEFMcVDOAR2aKF1oaVJRgOPwhWYSpqa1XK7XrZ4d
-	 XIxOEz1mHoMS8e3ZR0eWGVOBScGeUFFI03VEjJtF+d+2lclpxG+znl66Pp9acR1RwXJ1U
-	 OTBr9/S3nrQpn3C5cjZfzOWVWKPnN3S3b7MWHB4/SpdFycb0yYsg+XRANmljF0nJlqtHE
-	 5EiXq7n+olw+aCxsVkGLujRXhzRVYpqGj+6PWHfhOO2LmZhNDYSiz2PjXH9visAs1naYB
-	 6UVb3G3LAgr6v+q5mUn4n+4p3pnFNVSx6baDmizN7Pld5P+yr5traW8m9EayhvmiLlQ==
+	t=1796991280;
+	b=5BomGo6I8YfD0MGGwV88sLjlrpDyw65YcoCMrjRGUn2sN9M+gDNfRsruA7R/XgDKssIP
+	 69/KHAAoQCHCT0kN/0U4G/E3kfDYjHdMc0D6ANsYRzQQQAsCDZpbBeLveV7RT+/o19oH8
+	 96eSV9XJLY+fQMdoM8Jic9/MeGYz2AVqcI4GGPpYU54IFf4GTEFwtO1s6NnqiG8XPrxrk
+	 /ZtUdZoE9F0IjvF7q0/uc1QVfZKhAdUkNMSiu31sGA4qDDj/1bGrgOiQt6FYmfiLFSh/F
+	 uRKzXQbt3M4u9zQeEnB5m62RC2XaRR8CvRxU4bQRTYbSllsY874uNKJLTgkZB8WuXpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796978984;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=lxi62W9q1RsEIiFfud7St5iNcsAIVrUB11nvI7atZmU=;
-	b=rX6erCvI++uLYXmv9zB55ievmdkAEIwCGFVPstdaqAf0IQvy67JksGd0Bo0fAmNFxwV8
-	 rZXQrmqrBg195pZ9hwYjsxC8TGlPhMeLc/b6HMMugRaOHJSSbiH6+8MpgsU//RaGD39/r
-	 i/EN62qpDbLeIZ7wwogTuBsV1c/TFgI/wApiglWxHDWg0SfTSkQ18y0em7Q6WnaLREA/B
-	 Dvd9iIrgAaeXnw/ad1yWO4Dyjm+RupTlulFXsNLCjz95zL1fY6IDLRCA2ferYQsg5rVsi
-	 5PtptyLodrhw8OvY5bOqiQrKsr3J4PuV4OI0IqMJ5lOJQTp33pU2BAcnilSlr0IEQ8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991280;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=O5/6xwufTBcu/rXrMTwXtYXm8sQhBX2gnT2C19+rON8=;
+	b=c7mE9onAPwJEZAGLenCHEUPWiA2YndpoaOcFRkZPexVQikoP7CMsdElBvrLvMVz4HZ+0
+	 vOBWMHIVpROXtDXGsLcnWfR5jmWTUTiRkp7C2bZYjW9C2cUJYh99X52ds/bjX7dofogB+
+	 0j2C1jOQ8QNRUZfoHsq+IKZadodOeZM9WNEPpuXDUDh6z1lBkVd8MHAs2LW+yZnh6Uo2P
+	 cW+bEVGK8VPCPYX0tMMbBKbUqPO+kvuB5GUXnEnRfwX/obUcv8YLhcYXZp1c63eQ0IsBI
+	 M/gZeYnLr48VB/1u1DaofwowaFtVts2rxEiEybcg7YIbKbDKHfiHD7me7LINFw6gCLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IMh9AuCB;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKHdkTeA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E36E606A68A
-	for <oe-linux-nfc@lists.linux.dev>; Fri, 11 Dec 2026 08:49:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E36E606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9B3606A31A;
+	Fri, 11 Dec 2026 12:14:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=IMh9AuCB
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7094ef4b8;
-	Fri, 11 Dec 2026 16:49:36 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: David Heidelberg <david@ixit.cz>,
-	oe-linux-nfc@lists.linux.dev
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKHdkTeA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CF8A1F0092B;
+	Fri, 11 Dec 2026 12:14:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796991280;
+	bh=O5/6xwufTBcu/rXrMTwXtYXm8sQhBX2gnT2C19+rON8=;
+	h=From:To:Cc:Subject:Date;
+	b=hKHdkTeAz5OqRbXTj+nzFtx3U8E6AtrVVHs9WVtIUsvmhWkdSGs4FzO0bX9Yim74P
+	 3k38n2EFc1frXKPB7RTKZFrv6tlhgqQRL2rqP0eEuz83ZtiA0oOmDOFPaKo/nDdXBB
+	 IXZmYH0jJoCXgcehETwonEm4cEuzLEj/xaDRtTZb8j9d2O+ufiE72O+u3xtDXIPNdU
+	 dR9QMmTIEKVzWOuFudpz3067tzTKMA7t3/I15lPyzibSIIPcyDNVKQkiHeJLJe4S2l
+	 OzLGYdFOqxK7QVDIqY1joC7/+/fjAZhYQynAuqWB5Vw9IBLXppgOm4ca+/ODkCJBzA
+	 oXxemN5eV6NvQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] nfc: nfcmrvl: fix IRQ setup ordering in spi probe
-Date: Fri, 11 Dec 2026 16:49:34 +0800
-Message-ID: <20261211084934.451383-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	"David S. Miller" <davem@davemloft.net>,
+	"John W. Linville" <linville@tuxdriver.com>,
+	Christophe Ricard <christophe.ricard@gmail.com>,
+	David Heidelberg <david@ixit.cz>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Ilan Elias <ilane@ti.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	netdev@vger.kernel.org,
+	oe-linux-nfc@lists.linux.dev,
+	Paolo Abeni <pabeni@redhat.com>,
+	Samuel Ortiz <sameo@linux.intel.com>,
+	Shikha Singh <shikha.singh@st.com>,
+	Simon Horman <horms@kernel.org>,
+	Thierry Escande <thierry.escande@linux.intel.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Yun Zhou <yun.zhou@windriver.com>
+Subject: [PATCH 00/10] nfc: Fix concurrency, bounds, and lifecycle issues
+Date: Fri, 11 Dec 2026 12:13:23 +0000
+Message-ID: <20261211121434.3632213-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -54,89 +71,54 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2644b26ff03a1kunm6ffb48fccdaab
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTR1JVkhKHUsdQhlMSh9DHlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=IMh9AuCBxETxRyoxKbjKvUEjN3lV7ordu/fPEMnGMbcdXxashi1WXjyeZ4nwLyy9Sk7LLew5QER7ieNL2P9fdOBT4reuwsQgD5ohMxouPBfw/Qd8Pnvj84A6FAAxpJ6k8inALKyIVZmaIkdFuDzPFVsPS+nkUVVayNeGQYWKDSE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=lxi62W9q1RsEIiFfud7St5iNcsAIVrUB11nvI7atZmU=;
-	h=date:mime-version:subject:message-id:from;
 
-nfcmrvl_spi_probe() requests the threaded IRQ before the state its
-handler needs is initialized.  The IRQ line is driven by the external
-NFC controller, so the thread can run as soon as the request returns:
-it then calls nci_spi_read() with drv_data->nci_spi still NULL and
-dereferences it in __nci_spi_read().  A send issued through the NCI
-device that nfcmrvl_nci_register_dev() registers before
-init_completion() can likewise make the thread complete() an
-uninitialized completion.
+These issues were reported by Sashiko.
 
-Initialize the completion before anything is published and request the
-IRQ last, after the NCI device and the NCI SPI transport are in place.
-Unregister the NCI device if the request fails, matching the existing
-transport-allocation error path.
+This series fixes ten concurrency, bounds-checking, DMA-buffer, and
+teardown lifecycle bugs across the NFC core and drivers.
 
-Fixes: caf6e49bf6d02e6bb94df680bbe3beaf680fdefa ("NFC: nfcmrvl: add spi driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: "John W. Linville" <linville@tuxdriver.com>
+Cc: Christophe Ricard <christophe.ricard@gmail.com>
+Cc: David Heidelberg <david@ixit.cz>
+Cc: Eric Dumazet <edumazet@kernel.org>
+Cc: Ilan Elias <ilane@ti.com>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: netdev@vger.kernel.org
+Cc: oe-linux-nfc@lists.linux.dev
+Cc: Paolo Abeni <pabeni@redhat.com>
+Cc: Samuel Ortiz <sameo@linux.intel.com>
+Cc: Shikha Singh <shikha.singh@st.com>
+Cc: Simon Horman <horms@kernel.org>
+Cc: Thierry Escande <thierry.escande@linux.intel.com>
+Cc: Willem de Bruijn <willemb@google.com>
+Cc: Yun Zhou <yun.zhou@windriver.com>
 
-Tested on v7.3 (c03c1a14507d, KASAN + lockdep + DEBUG_OBJECTS, x86_64
-QEMU, nfcmrvl stack built as out-of-tree modules from that tree, virtual
-SPI controller and a synthetic IRQ): with the probing CPU held for 3 s
-after request_threaded_irq(), the unmodified driver hit BUG: KASAN:
-null-ptr-deref in __nci_spi_read in 3 of 3 runs; with this change the
-same trigger produced no splat in 1 of 1 run.  Builds without new
-warnings (default and W=1) on v7.3 and checkpatch --strict is clean.
-Reproducer available on request.
+Lee Jones (10):
+  nfc: llcp: Protect local tx_queue walk in nfc_llcp_socket_purge()
+  nfc: llcp: Clone received skb before queueing to socket
+  nfc: st95hf: Bounds-check response buffer in
+    st95hf_spi_recv_response()
+  nfc: st95hf: Acquire exchange_lock before populating complete_cb_arg
+  nfc: st95hf: Validate response lengths before accessing payload
+  nfc: port100: Poison URBs and flush cmd_complete_work before
+    unregistering
+  nfc: port100: Synchronise out_urb before freeing req skb
+  nfc: port100: Allocate DMA-safe buffer for ACK frame
+  nfc: nci: Validate skb length in nci_core_conn_create_rsp_packet()
+  nfc: nci: Reject zero max_pkt_payload_len in nci_queue_tx_data_frags()
 
- drivers/nfc/nfcmrvl/spi.c | 22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ drivers/nfc/port100.c     |  23 ++++++--
+ drivers/nfc/st95hf/core.c | 112 ++++++++++++++++++++++++--------------
+ drivers/nfc/st95hf/spi.c  |  18 +++++-
+ drivers/nfc/st95hf/spi.h  |   2 +-
+ net/nfc/llcp_core.c       |  43 +++++++++------
+ net/nfc/nci/data.c        |  10 +++-
+ net/nfc/nci/rsp.c         |  13 ++++-
+ 7 files changed, 151 insertions(+), 70 deletions(-)
 
-diff --git a/drivers/nfc/nfcmrvl/spi.c b/drivers/nfc/nfcmrvl/spi.c
-index cbfcf54ecc60..65fad170c224 100644
---- a/drivers/nfc/nfcmrvl/spi.c
-+++ b/drivers/nfc/nfcmrvl/spi.c
-@@ -148,14 +148,8 @@ static int nfcmrvl_spi_probe(struct spi_device *spi)
- 	if (!pdata)
- 		return -EINVAL;
- 
--	ret = devm_request_threaded_irq(&drv_data->spi->dev, pdata->irq,
--					NULL, nfcmrvl_spi_int_irq_thread_fn,
--					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
--					"nfcmrvl_spi_int", drv_data);
--	if (ret < 0) {
--		nfc_err(&drv_data->spi->dev, "Unable to register IRQ handler");
--		return -ENODEV;
--	}
-+	/* Init completion for slave handshake */
-+	init_completion(&drv_data->handshake_completion);
- 
- 	drv_data->priv = nfcmrvl_nci_register_dev(NFCMRVL_PHY_SPI,
- 						  drv_data, &spi_ops,
-@@ -173,8 +167,16 @@ static int nfcmrvl_spi_probe(struct spi_device *spi)
- 		return -ENOMEM;
- 	}
- 
--	/* Init completion for slave handshake */
--	init_completion(&drv_data->handshake_completion);
-+	ret = devm_request_threaded_irq(&drv_data->spi->dev, pdata->irq,
-+					NULL, nfcmrvl_spi_int_irq_thread_fn,
-+					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
-+					"nfcmrvl_spi_int", drv_data);
-+	if (ret < 0) {
-+		nfc_err(&drv_data->spi->dev, "Unable to register IRQ handler");
-+		nfcmrvl_nci_unregister_dev(drv_data->priv);
-+		return -ENODEV;
-+	}
-+
- 	return 0;
- }
- 
 -- 
-2.43.0
+2.56.1.987.g2ec0ab4260-goog
 
