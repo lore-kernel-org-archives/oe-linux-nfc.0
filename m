@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797146249;
-	b=Cattwd19FI06z9AkbfP9uNMdI7x5pDY8KDY0bZwF4JNuGYKsex2U1bk32I2h7UePZimV
-	 wRZqdKrNjt2Txt05cGwLElfFZplBhnIWqD5HBRTrKWKYutqzNSjQCiRm10wK7eDD/MOdA
-	 6kZjw+fJqyCAm+4t3wMxoNA9XDEbuW57bpgEiCyZcb2hGvOXO0bA44dmcbGiNyD7usd7R
-	 WFJwEIR+9IW9bdKbssDYdiBbipgvWBx8avZiBng+aZvLKvRpnLrl00U7gPD/gdmc/IdHE
-	 PCOxqMQ2xk3k3yMpkuZ1bTZAzlOmGYdWLEr47K5MQm/ycZsxHXS5mXMjXkWQA6+0vVQ==
+	t=1797198917;
+	b=T5XQmk3wvAcDc9uiwZSdVyxvu8hz+CvHuuPo9HoZ5HKUzyvBurswpxInQOmQEeI7SXnp
+	 x+7PKvvnRgdc4p3JxcQCGxBIjO9zVKn5B2Biz5HrzaaNfWhxRBeU12Fcs3Bas+J6XciaX
+	 g1zoVEv3znrP0J0OE4WaPA98fPQNl8hyQr+9DEczqsCOr8SA9FxZbsoV0xuk1N9M3ZcQ3
+	 0ta12q40VfRlmk1cOHiaBu4msJsynPhMwtgOIJb5sUule1a36/GoslVuAbmthW8CNgKqj
+	 eI9D0v7RL3io99Y5iMXDx4sJnoJdLYdhusb8WjAiXa3DFVKMc+MVt6WYB0fU2M3Owvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797146249;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=NyYGzTMzEnRI6qf1lvkyo8WOlXYUu6YwSMv/cOtQfy8=;
-	b=o4JU0uE5bNZPEx4V/piKCqXdu49f7p2/DI0augQ2/H97Iu+tokmsqNb0iybsAeNAUp6U
-	 xGPerHgYJ6ZDBjlncPpY2dVhBo5HDnfzTgRx7gXyBY7ggOMnM45E1GLP20TUXx7T6u7fj
-	 Wqs0OjmfQRVohl9N6J0M0alZDNPmV2Qx1bOTM2mGnWpfLOj2ze/7L9jQd4NQO7tmI9ojb
-	 OtIzBHUeEwFfqbQ8jLPNU+SQHY088Dx/0ApnF2qlX1OBv7FhvmtZFMqXADp0+zwSuD9pX
-	 fAFd8ycFYhMd2sw1+STF1viytiPl+Z+2/ITeg0kOrVZPcTCCBI3/6qJ/7ZnZRuw+AJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198917;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=1n0qIzR+AwGnLuyXkVLlZJT7xRK4OnO6TnwTD4b5h5A=;
+	b=MvFQl+uVPWyY91LIjZ/VvXQRSMcnFnDt/vtzn9t+p7XLsCWbP94fwtt4M1RzVwwD8MEA
+	 oDkz+ZB5FE+19n/fUnUzHER/L45WXQm0pwcPIKRRdR5CX6Hdg2SQvB5a06qNdZ9rg7v+q
+	 7SuheFnALhxgNudIlnW2fLCawVcrR8EtDSxTzlBTKsRVXz20jSRqk1dt+od4meh8hDXyw
+	 ObzpmaGHrFCd+nEHTAxSv7K4lDSivKi0ujjqJ0bAC6xZat1kqgaCO6/8I9SjEH2zsSCM4
+	 RvDZM+4s30hvGyGJa7RWpXbtYTCidbhGhSaEuLJ+JEDn9c98GyiAe0OEZ+khR23EOUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lefteros.com;
-	spf=pass smtp.mailfrom=fe-bounces.lefteros.com;
-	dkim=pass header.d=lefteros.com header.i=@lefteros.com header.a=rsa-sha256 header.s=fe-e48e289c54 header.b=R4pBzOjB;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=SwwVWUM3;
-	arc=none smtp.remote-ip=149.28.215.223
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6c3J2R+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0E3E606A327
-	for <oe-linux-nfc@lists.linux.dev>; Sun, 13 Dec 2026 07:17:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0E3E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lefteros.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.lefteros.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6424606A327;
+	Sun, 13 Dec 2026 21:55:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lefteros.com header.i=@lefteros.com header.a=rsa-sha256 header.s=fe-e48e289c54 header.b=R4pBzOjB;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=SwwVWUM3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lefteros.com;
- h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
- To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-e48e289c54;
- t=1797146242; bh=NyYGzTMzEnRI6qf1lvkyo8WOlXYUu6YwSMv/cOtQfy8=;
- b=R4pBzOjBMmemXP5wybVg0VQ1lTuUPMcEXb3u7tQAGNhUQbBFt/WIPNQg723z4mSRiRE0HTnqs
- tttz3NOQeUa7TPV6xOKwwfNM6eZ/S4yCUfm4CSoc2zJt9twFHV1Cx+f96NMmcQfE2GP0dHnzFyD
- +E3xJy7+VgyQ6Chgr3ihMiY=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
- To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
- t=1797146242; bh=NyYGzTMzEnRI6qf1lvkyo8WOlXYUu6YwSMv/cOtQfy8=;
- b=SwwVWUM3o+NHW9r2oKqCLmWg88lOhqQzbwS4NiCjTjQhu3KchA52qHM/znv3etuTHJfUnXaEm
- I9v6IvINQbUrX18/Vo3nynbs49O6SZ1X3xMFisuyfhpHxb3l4QFIvnQtYWv2ig/pezkRuKjhE/O
- DgDvgsHJQev/Nr9sV80pWDY=
-CFBL-Feedback-ID: 6b1e467cacdf86e92e97d78a:8067529bd3725d78799ca7502c8fc3be
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b1e467cacdf86e92e97d78a
-X-Forward-Email-Sender: rfc822; me@lefteros.com, smtp.forwardemail.net,
- 149.28.215.223
-X-Forward-Email-Version: 2.19.52
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Lefteris Iliadis <me@lefteros.com>
-To: David Heidelberg <david@ixit.cz>
-Cc: oe-linux-nfc@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] nfc: nxp-nci: i2c: don't latch a fault for an IRQ in COLD mode
-Date: Sun, 13 Dec 2026 09:17:14 +0200
-Message-ID: <20261213071714.2125638-1-me@lefteros.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6c3J2R+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6EC81F00936;
+	Sun, 13 Dec 2026 21:55:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797198917;
+	bh=1n0qIzR+AwGnLuyXkVLlZJT7xRK4OnO6TnwTD4b5h5A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=i6c3J2R++4K15qtSXxQDMeVdmONOMbLWWmIS+qm//QTZ+pGnVuiOt7OaoeeYPhFGG
+	 sMX3TdlIkSd0DP7VbMicYUCP/vXRIdD9IfFqp98aRL/VWxEOXKa5tADYAM5hQteRgZ
+	 jT09dEkCHSBjZA1i6+1kjF86gLgK0CsJOlNGv9zUYlTCJUqzmoIYc5o4GrkyXzLhIv
+	 kwhp/5sxJevvWrmUAEkMNao5QH7TkIh1J9agQwK1t1kAdRFw58PEvv7WwRdfiUxc3N
+	 TM4eNX72kurF25Wi4J+663rZrXodsiMhzJXmfF6YjrfcAp6Lfuk7dgnrPIBU+XooCI
+	 bhuuL/Kyo7Jlw==
+Subject: Re: [PATCH net] nfc: nfcmrvl: test NCI_RUNNING in priv->flags
+From: netdev-bot+sashiko@kernel.org
+To: ahmetbilalyazicioglu@gmail.com
+Cc: netdev@vger.kernel.org, david@ixit.cz, oe-linux-nfc@lists.linux.dev,
+ kuba@kernel.org, krzk@kernel.org, johan@kernel.org, horms@kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sun, 13 Dec 2026 21:55:16 +0000
+Message-ID: <179719891632.3136.15374864600891617661@kernel.org>
+In-Reply-To: <20261209213840.37140-1-ahmetbilalyazicioglu@gmail.com>
+References: <20261209213840.37140-1-ahmetbilalyazicioglu@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -78,66 +62,182 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-When the controller is powered down (COLD mode) the IRQ thread treats
-any interrupt as a read failure: it sets r = -EREMOTEIO, stores it in
-phy->hard_fault and logs "Read failed with error -121". In COLD no
-transfer was attempted, so there is no fault to record.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-This matters at close(). nxp_nci_close() holds info_lock while
-set_mode(COLD) clears hard_fault and the mode is set to COLD. An
-interrupt that is handled after that, for example by an IRQ thread
-that was waiting for info_lock, runs with the mode already COLD and
-latches -EREMOTEIO. Nothing clears it before the next open(), so every
-nxp_nci_i2c_write() returns -EREMOTEIO and the NCI core times out. The
-failed open ends in close() again, and in my log the same -121
-followed each time, so the fault was latched again. Three power-ups in
-a row failed like this, and unbinding and binding the driver brought
-the adapter back.
+Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 0
 
-Treat an IRQ in COLD mode as handled without reading and without
-latching a fault.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-I saw this on a Pixel 8 Pro running an out-of-tree kernel. Its NFC
-chip is an ST54L, bound there with "nxp,nxp-nci-i2c" as fallback
-compatible, so it is driven by this driver, with some out-of-tree
-ST54L setup added in core.c. The IRQ thread and close() are the same
-as mainline.
+- [Medium] nfcmrvl_bulk_complete() (drivers/nfc/nfcmrvl/usb.c:64) now
+  dereferences drv_data->priv as its first action on every bulk-IN…
 
-Fixes: 6be88670fc59 ("NFC: nxp-nci_i2c: Add I2C support to NXP NCI driver")
-Signed-off-by: Lefteris Iliadis <me@lefteros.com>
----
-Tested on a 7.3-rc6 based kernel. On 12 December the unpatched driver
-wedged after cycle 5 of 8 adapter power cycles with nfctool: a -121
-right after the power-down, then every later power-up timed out with
-another -121. Today I could not trigger the race again on the
-unpatched driver (100 plain power cycles, 60 with RF polling running
-at power-down, 15 through neard: no -121). With this patch: 100 plain
-power cycles and 41 with polling (stopped there by a heat limit), no
-failures and no -121. So the fix follows from the code; the A/B did
-not reproduce the race.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but:
+  nfcmrvl_resume() (drivers/nfc/nfcmrvl/usb.c:409-424) tests NCI_RUNNING…
+- [Medium] This problem wasn't introduced by this patch, but: in
+  nfcmrvl_resume() (drivers/nfc/nfcmrvl/usb.c:412-417), when…
 
- drivers/nfc/nxp-nci/i2c.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+--
 
-diff --git a/drivers/nfc/nxp-nci/i2c.c b/drivers/nfc/nxp-nci/i2c.c
-index 9eec67c109..0b5c53a098 100644
---- a/drivers/nfc/nxp-nci/i2c.c
-+++ b/drivers/nfc/nxp-nci/i2c.c
-@@ -222,8 +222,8 @@ static irqreturn_t nxp_nci_i2c_irq_thread_fn(int irq, void *phy_id)
- 		r = nxp_nci_i2c_fw_read(phy, &skb);
- 		break;
- 	case NXP_NCI_MODE_COLD:
--		r = -EREMOTEIO;
--		break;
-+		/* Chip is powered down: nothing to read and no fault to latch */
-+		goto exit_irq_handled;
- 	}
- 
- 	if (r == -EREMOTEIO) {
+nfc: nfcmrvl: test NCI_RUNNING in priv->flags
 
-base-commit: a6e8af805b19d6301cb633ac8921d127c27797b8
+This patch changes nfcmrvl_bulk_complete() and nfcmrvl_resume() to test
+NFCMRVL_NCI_RUNNING in drv_data->priv->flags instead of drv_data->flags.
+In drv_data->flags that bit is actually NFCMRVL_USB_BULK_RUNNING. The
+stated goal is that deferred TX URBs get played on resume after an
+earlier bulk-IN submit failure.
+
+> diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
+> index c9a6b59606cf2..f29fa4ba6c3f3 100644
+> --- a/drivers/nfc/nfcmrvl/usb.c
+> +++ b/drivers/nfc/nfcmrvl/usb.c
+> @@ -61,7 +61,7 @@ static void nfcmrvl_bulk_complete(struct urb *urb)
+>  	dev_dbg(&drv_data->udev->dev, "urb %p status %d count %d\n",
+>  		urb, urb->status, urb->actual_length);
+>  
+> -	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
+> +	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
+>  		return;
+
+[Severity: Medium]
+Can drv_data->priv still be NULL when this runs?
+
+nfcmrvl_probe() only stores drv_data->priv after
+nfcmrvl_nci_register_dev() returns:
+
+	priv = nfcmrvl_nci_register_dev(NFCMRVL_PHY_USB, drv_data, &usb_ops,
+					&intf->dev, &config);
+	if (IS_ERR(priv))
+		return PTR_ERR(priv);
+
+	drv_data->priv = priv;
+
+By that point, nfcmrvl_nci_register_dev()->nci_register_device()->
+nfc_register_device() has already called device_add() and
+nfc_genl_device_added(). So NFC_CMD_DEV_UP can reach
+nfcmrvl_nci_open()->nfcmrvl_usb_nci_open() and submit bulk URBs with
+context drv_data while drv_data->priv is still NULL.
+
+Before this patch, the first check here only read drv_data->flags. Some
+completions returned without touching priv:
+
+  - completions with a non-zero urb->status (URB kill, bus error)
+  - completions that arrived before nfcmrvl_usb_nci_open() set
+    NFCMRVL_USB_BULK_RUNNING
+
+Now every completion dereferences priv first, in URB completion context.
+
+The commit message says:
+
+  "nfcmrvl_bulk_complete() already dereferences drv_data->priv for
+  received data"
+
+That is only true for status == 0 completions with BULK_RUNNING set.
+
+The i2c transport guards the same probe window in
+nfcmrvl_i2c_int_irq_thread_fn():
+
+	if (!drv_data->priv)
+		return IRQ_HANDLED;
+
+Would it make sense to NULL check priv here, using READ_ONCE() or
+smp_load_acquire() paired with smp_store_release() in probe? Another
+option is to only touch priv inside the !urb->status branch.
+
+>  
+>  	if (!urb->status) {
+> @@ -406,7 +406,7 @@ static int nfcmrvl_resume(struct usb_interface *intf)
+>  	if (--drv_data->suspend_count)
+>  		return 0;
+>  
+> -	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
+> +	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
+>  		goto done;
+>  
+>  	if (test_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags)) {
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but does RX ever recover
+after the resume-time bulk-IN failure described in the commit message?
+
+In nfcmrvl_resume():
+
+	if (test_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags)) {
+		err = nfcmrvl_submit_bulk_urb(drv_data, GFP_NOIO);
+		if (err) {
+			clear_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags);
+			goto failed;
+		}
+
+usb_resume_both() ignores the error, so the interface stays bound and
+the NCI device stays open. Only nfcmrvl_usb_nci_open() sets BULK_RUNNING
+again. Neither nfcmrvl_resume() nor nfcmrvl_bulk_complete() re-arms
+bulk-IN while the bit is clear.
+
+With this patch, the next resume skips the bulk-IN block and calls
+nfcmrvl_play_deferred(). The deferred NCI commands now reach the
+controller, but nothing reads their responses or notifications. Before
+the patch the session was just as stuck, with the commands left on the
+deferred anchor.
+
+Should a later resume re-arm the bulk-IN URBs, or is a full close and
+reopen the expected way to recover?
+
+[Severity: High]
+This is a pre-existing issue, but is nfcmrvl_resume() serialized
+against nfcmrvl_usb_nci_close()?
+
+nfcmrvl_resume() tests NCI_RUNNING and BULK_RUNNING without a lock, then
+allocates and submits bulk-IN URBs. nfcmrvl_usb_nci_close() does:
+
+	cancel_work_sync(&drv_data->waker);
+
+	clear_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags);
+
+	nfcmrvl_usb_stop_traffic(drv_data);
+	usb_kill_anchored_urbs(&drv_data->tx_anchor);
+	err = usb_autopm_get_interface(drv_data->intf);
+
+cancel_work_sync(&drv_data->waker) does not cover a remote-wakeup resume
+from hub_event. The usb_autopm_get_interface() call that would wait for
+that resume only comes after the kill:
+
+CPU1 (remote wakeup)                 CPU2 (dev_down)
+nfcmrvl_resume()
+  test_bit(BULK_RUNNING) is true
+  nfcmrvl_submit_bulk_urb()
+    usb_alloc_urb(GFP_NOIO) sleeps
+                                     nfcmrvl_usb_nci_close()
+                                       clear_bit(BULK_RUNNING)
+                                       usb_kill_anchored_urbs(&bulk_anchor)
+    usb_anchor_urb()
+    usb_submit_urb()
+
+The bulk URB now outlives close. Suppose the interface is then unbound
+while the device is still attached (sysfs unbind or rmmod), before the
+next autosuspend kills the URB:
+
+  - .soft_unbind = 1 makes usb_unbind_interface() skip
+    usb_disable_interface()
+  - nci_unregister_device()->nci_close_device() does not call ops->close
+    because NCI_UP is already clear
+  - nfcmrvl_disconnect() frees priv, and devres frees drv_data
+
+When the URB completes later, for example via usb_hcd_flush_endpoint()
+in usb_suspend_both(), nfcmrvl_bulk_complete() reads the freed drv_data.
+With this patch it also reads drv_data->priv->flags. After rmmod, the
+completion would also run freed module text.
+
+Here the flag test in nfcmrvl_resume() is doing the job of a lock. Would
+a real lock close this window? Another option is to do the kill after
+usb_autopm_get_interface() in nfcmrvl_usb_nci_close(), so that close is
+ordered after any in-flight resume.
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209213840.37140-1-ahmetbilalyazicioglu%40gmail.com
