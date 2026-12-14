@@ -1,50 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236954;
-	b=IMpiqMD082E6RaCt2nUOWlZcoHspe7JYOg6nhOtJLVgsetb8vu9P1p/QHi72t2pzNYR9
-	 WptNYWT+cAj0R9F9JZZBQ/Gt4Vo8c2IQl3XXpJTyVjQdygPcL1DZC/dX7hDsmMtGhMaDu
-	 peVObgQ9WGrcqpeygtXHaRLOuv+rPiaeb5fFtoBevE+QNpOiVtFLOFtgVX2bFeG7MNw5E
-	 qH/nBc5AvHM3Ps37jKo/URSZPt3OW2RKtZmslkV2V5cSH+M+SJykOELJZ1fyQjtjIz/UI
-	 n5HhJEhsjqZ4kEfUpZdfm0bb6ZqpKg2A3ZRC8apyLmCIbtzelCYy/OykyRJPP7uHxyw==
+	t=1797238532;
+	b=02LiXq0BIAG95x2CCoE1GJ7MnWCYE4rQub0jxznSSVyV+pi4oUl6HLoPsI+YPPIrARd5
+	 Y+THVXmsyazRssQvjuzBTHxjXIBS/2vV9mCVhhoFEMBWrivh80QUt+1ixwBLInUjVyHM2
+	 P2Pe4Teid64mcv6G2cSOkDq0jYpKDECzm2/rTHaSNGdDNH1J+i56+2DZCVNWvAXCMT712
+	 xcZm/FRKThGZPk97GiOrwaiUEvjCik5oKmcTHb1r0slM3JWUSWDe4tH3tmF3XsvGFi8Yz
+	 gnexjIBG9HYKKGYs1/nFKwIGLs+qO5G7/9t+RmaCNDBqrjgXMxoQHBUPxG+yCC/aPIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236954;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=tIaqQ2AJryabeCigXSzpAMdXg09Axyoyc5Na0nBKn9A=;
-	b=mxfrflIOXuodb4XsGbiv0y+iUzKiNjhcS58jsKEOF5gcreJZEj+NXLzEkAxzEDAs7p/U
-	 OHTw5egQ1Lg3QqoE3JTJ0zsENjpZpeLyyO8QfaZvJM+SNniVPGTIO/ZTN7mYIyyPUCAZv
-	 56cuMwWuOGqqDnL1clVodfWrbCyd1LF0FS5U79X2NC6N2mqB1Pq+/Fdwf0od0efwrfla6
-	 BLt9bAdhQTc8wtXWVC1rJ2DRxv/OapIG4bsV39Nc44AB5kMj4DIIAvJ2JnJRuDaV+UgaA
-	 hPs/scfoFLfa2z45agdoELkWbPLayJ7CJ2R8O8alJFboDjvdqgNxStEO1RVRPr/0dkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238532;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=gRbn3JoM7enrC+h8+TqVmfVGS4pBiPRxkjFiGKsYwAQ=;
+	b=w75CCoZ0JJ/52G8nE8SYd22Pa9fYRw+603UFKaaOgSiNx9XSkKHJ9W0MXlGbmoPNAQa2
+	 m4g/vu+IaUezIm9QZih9rKKd3YbG1pr915XAL4Z9UCoRkSxMsPOJ6DYpEHctBHZllnDJt
+	 n9n535QXaxyDwIXPH4CiS7TeKGxjnHTi2D2bNKS0xhTe1oox8crSVYvNVUqtTsBC1RhP+
+	 HpeHvLUyDNT9SUNo5f0I5UcP4KPyU4J6EUShyYlXDZkkFql/y8IviGBsSHk2fPfq7f//+
+	 L5zgiDqms9PDBzIUygZSjlt/6AIZJ3tlXQ5yQ9syQEtm3s7fdhi9SapMBM4Ub9WUcbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=FG1bs0kP;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mr7K8sSM;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4E2606A336
-	for <oe-linux-nfc@lists.linux.dev>; Mon, 14 Dec 2026 08:29:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F4E2606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8542B606A31D
+	for <oe-linux-nfc@lists.linux.dev>; Mon, 14 Dec 2026 08:55:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8542B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=FG1bs0kP
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70d38489e;
-	Mon, 14 Dec 2026 16:29:10 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: David Heidelberg <david@ixit.cz>,
-	oe-linux-nfc@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] nfc: st95hf: initialize the locks before requesting the IRQ
-Date: Mon, 14 Dec 2026 16:29:09 +0800
-Message-ID: <20261214082909.2497114-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mr7K8sSM
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so856331a12.3
+        for <oe-linux-nfc@lists.linux.dev>; Mon, 14 Dec 2026 00:55:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797238532; x=1797843332; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gRbn3JoM7enrC+h8+TqVmfVGS4pBiPRxkjFiGKsYwAQ=;
+        b=Mr7K8sSM9E7bYNzBnsr5zDxpjjLatKEfDaQBvRRQxJUMdj7UmdKL8rCpPBuaMmzKoi
+         ImDPl/99OR/Hwcf1GMiUpuusbpIAiVgUBUkQzw/sNZJL/OarKuvdHiZRefoLQFUWBIJJ
+         M2e7+DoIVUbnZuECAvA1hYAY/gaTqJ0D/Cpyk1rUdOduXwFsBxyiQcxxVS2JmeP90ULG
+         9tH3/Sij4Fk4WUF0UA672AGWPmR6Wq1X6Z8HJO4zj5Ds39f6ao05jdzaRfv4UD5QUFE9
+         4DZNwqFSW+008+Simpo9h9XRa8HbCKUyuwhDbxWCYeoMQw2QaQ+pgrMgUwP/MXTCQvoh
+         +lpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797238532; x=1797843332;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gRbn3JoM7enrC+h8+TqVmfVGS4pBiPRxkjFiGKsYwAQ=;
+        b=Pp5qImo/CCpYimSXgcjG/t9/lLCwyuEUltwROSBoKY0YHt2jqqBD8U9lmTafIGoicw
+         t1ewbVa1Ow6ziwiXVeyh2LS8X6ioRvjfmKOZy1bjAgOvpOzTazkvxgTv0OKtsPIPf8ip
+         bty/LwJapOmMyZ0WzdRXzfJ7VYjJl3R3AVGljYzyuy+p+gxEgk3gfPpbp1Ww+pM3ws9v
+         ICcg9BXNe67FzBeBulP71N0GTfAigO4BD3g+w20tGq4arJJgHQ1yV7mgngGHwO+MFXqq
+         GPWnrSyXYFK0hZXz6Hq06Dp4OkPurq36gSrrkM3QoEqYl+4dmfGnAoWwgdcQIFjiSOKF
+         SBKg==
+X-Forwarded-Encrypted: i=1; AL+hErE02M5Rhgf0hKIVq02VrqWN6Ltq7mJLZK3zEjSXUoUDdG/YdtPR91s11QvR/MkrM35rEm2ZalaYeTyp9es=@lists.linux.dev
+X-Gm-Message-State: AB4q+uErVTBGyMy1A+BMaghoEvwMrtASFYoxJ12p3eCVN9nc2Qe/L4VL
+	dEPJCwTKWHv1umIXf+Npvbk/biDatpKiu2KXZH7fWKewWH3pTudaLW7Y
+X-Gm-Gg: AZFdTZfVbtAlltYI+jfuGwWNG7X4lOWCXGzanPeN9D+Iq81g9Njp4Zf7TV7FIANZ1+g
+	rvDcybYHMcd1egD+nsHdx+mELnFxA5PG5HaJDgjqBNxuMzPm2wN41ks1kaC+bTm7WxZC/Vyu21H
+	09qJ81rCfBjKjrtN0yoftX8goarcHLbFL2sSAKek0R5e8sr5fo2g7ek+ZZ/4rWP4bHZZQP/H8Uw
+	fAzEahz9N9h2YiHmBoi09RVkZtvobOstPXAxOXnw1zytvp0B6PnzZOsLyAkM9mGvwbO8tekLQJj
+	6r91lXEJOxJBc7QTsOD+I6C+nZe9e63cCL+M1QTJFYWRkHnovPP4rMmGbd7t5O8WIjTV8dNdcWJ
+	5B5wJMYAy2GLkJAfDIid4R9VCEAC11Vd1NEU/Oc1wunSda0FGykAI0pDMWNCbuaBwruMvpxycvy
+	sRR5WBAE7ECWpN4NeFHpMkEi7wSG5/2WIXkDlOVKPjVy8X3BGJZn68y5ZdO37EmrUxSeNyLRIDO
+	/CvH5sAgcI7YxYBhXzaa4Wgq0/MD8VY492WJADnXEtT+aZZSyfs/4bRPRS4Nrbypa+LkXwLk/CN
+	bqJ3i1yplU51zZvFGkCk+aG1rLfjJxbbmINoVCAeowruM/6PyA6vpVoRwG0rsJnx7DWOqJa2GIm
+	M65+TOsy2uVgJMw==
+X-Received: by 2002:a17:90b:3f8f:b0:3ad:6090:a190 with SMTP id 98e67ed59e1d1-3b8ea0198a7mr4898592a91.41.1797238531826;
+        Mon, 14 Dec 2026 00:55:31 -0800 (PST)
+Received: from ping1137.eml (n058152022233.netvigator.com. [58.152.22.233])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf08f1f9sm16321385a91.14.2026.12.14.00.55.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 00:55:31 -0800 (PST)
+From: Yuqi Xu <xuyuqiabc@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: netdev@vger.kernel.org, oe-linux-nfc@lists.linux.dev,
+ Simon Horman <horms@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, stable@vger.kernel.org,
+ Vega <vega@nebusec.ai>, Ren Wei <weir@nebusec.ai>, xuyq21@lenovo.com
+Subject:
+ Re: [PATCH net 1/1] nfc: llcp: fix use-after-free when purging local tx_queue
+Date: Mon, 14 Dec 2026 16:54:52 +0800
+Message-ID: <20261214165452.342750-ping-xuyuqiabc@gmail.com>
+In-Reply-To: <1792999447.107874-1-xuyuqiabc@gmail.com>
+References: <cover.1791171477.git.xuyuqiabc@gmail.com>
+ <1792999447.107874-1-xuyuqiabc@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -54,64 +105,23 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa273ab84d203a1kunm115c12e7190236
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTB1IVh1CGR8fTx0YSRodSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=FG1bs0kPKWPCuMrmkgdZLaJmc8fK7w6l7BG0R1k1JDpG/L/2oO/iB+KqmsyyNo57fcopzPNhkt9YxY6Mib+t+v2VADifP26//jY3ZD5rDbKxP6UH0tUlvEJmSoxuQCv6H2AVWsaDPDMJbzAzkP5NjAaZobEpo/xPjbcmeDO3fUk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=tIaqQ2AJryabeCigXSzpAMdXg09Axyoyc5Na0nBKn9A=;
-	h=date:mime-version:subject:message-id:from;
 
-st95hf_probe() registers the threaded IRQ handler before it initializes
-exchange_lock and rm_lock.  A falling edge on IRQ_OUT in that window
-finds the zeroed semaphore with count 0, so down_trylock() returns 1
-(already held) and bypasses the !down_trylock() guard; the thread
-handler then locks the uninitialized rm_lock mutex and dereferences the
-NULL skb_resp.  Initialize both before the IRQ request; a stray edge
-then sees the semaphore initialized to 1 and takes the existing
-"unknown context" exit.
+Hi David,
 
-Fixes: cab47333f0f7 ("NFC: Add STMicroelectronics ST95HF driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
+A gentle ping on this one.
 
-Compile-tested on v7.3 (c03c1a14507d) with the default flags and with
-W=1, before and after the change: no new warnings.  The patch applies
-cleanly to v7.4-rc6 (292ac9b693fa); checkpatch.pl --strict is clean.
-No runtime test was possible.
+  [PATCH net 1/1] nfc: llcp: fix use-after-free when purging local tx_queue
+  https://lore.kernel.org/all/1792999447.107874-1-xuyuqiabc@gmail.com/
 
- drivers/nfc/st95hf/core.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It holds Reviewed-by from Simon, and the two AI reviews (Sashiko and
+Clashiko) came back without findings. Patchwork still shows it as
+"awaiting upstream", and it has not appeared in net.git or in the NFC
+tree, so I wanted to check whether it is in your queue or whether
+something is missing from my side.
 
-diff --git a/drivers/nfc/st95hf/core.c b/drivers/nfc/st95hf/core.c
-index dcc9e53..1aa4af4 100644
---- a/drivers/nfc/st95hf/core.c
-+++ b/drivers/nfc/st95hf/core.c
-@@ -1117,6 +1117,9 @@ static int st95hf_probe(struct spi_device *nfc_spi_dev)
- 	if (ret)
- 		goto err_disable_regulator;
- 
-+	sema_init(&st95context->exchange_lock, 1);
-+	mutex_init(&st95context->rm_lock);
-+
- 	if (nfc_spi_dev->irq > 0) {
- 		if (devm_request_threaded_irq(&nfc_spi_dev->dev,
- 					      nfc_spi_dev->irq,
-@@ -1177,9 +1180,6 @@ static int st95hf_probe(struct spi_device *nfc_spi_dev)
- 	/* store st95context in nfc device object */
- 	nfc_digital_set_drvdata(st95context->ddev, st95context);
- 
--	sema_init(&st95context->exchange_lock, 1);
--	mutex_init(&st95context->rm_lock);
--
- 	return ret;
- 
- err_free_digital_device:
--- 
-2.43.0
+If it needs a rebase or a different subject prefix for the NFC tree, say
+so and I will repost it.
+
+Thanks,
+Yuqi Xu
 
