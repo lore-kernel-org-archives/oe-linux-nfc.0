@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364563;
-	b=zeqdfCdq+kNevTeN8FZgS4ZrnB51p0rGFChN/YoxxwAPkzdGgOmmv7w/bUb7qHqig9Vi
-	 LC9nzxDHSar1DFt2ffBHkhT44NQduiaBEaczn5IjtMz8mBeZOdHVAPGoJ8NnmM+k4cBO7
-	 4+mTXp1DgYphTSKnqfiV1lGbUGVSBqaQeFNxLpOM+z9Xb4W9TpV7rWCtJPNV1wQwG6lkC
-	 rAtRZ5x1IKKJodTttt7lBU89COfDgcLiJmSDoEnKcsTXc/Zz/R/KiOB9jwrgZIsqfVAOo
-	 gc8uQz+tlv878WDhgoptQX66EKGPaa6eAlcJhS+Ilb2Uf42rNBy3jF4BHswhVP+LRgA==
+	t=1797365229;
+	b=JepahZTwfszpZF8mMryeyH8Tr7BsagqM71+5vOMbz7gDA0vdsVTbDtqmz+posjFPVuuw
+	 EkrED4jz5ZCbzndAm23Ne8/xNsuGRdIfzwRCnWR/mu+FFMIDSVAJvmhGLbXlJjvNGXP4M
+	 vei1HpcxSp29RoQrK+mX2kMDzJ+FL8EqQVc9K25jXLJIHWyn/4858yIwZaIDyfS8TGOvq
+	 4mkeUwzshl7VERGXOEg1OuSmE+ysLjqZX9U/r5UMZ1/5ooJtEzbDHydgCRGjQTA4rtYRb
+	 NbIA/qK0Ezw4n3cxHVFLmbcADeQgvaFsB5ILvJrqCenn1FV8KBRvsGiBLtlc38fc1rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365229;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0mAo+ICMWVwu5ijgV4tZz2sN9KFXF/28BSwjcDpxIQc=;
-	b=sa+WEYkMfZsqV3rlIpE7heCTPLQQ+UoOFxu02Bs9Zw/hYhDQzEcou0r6yIjeRf+aU/d5
-	 zcOVznMiNUQVdkMoeYnbKRPt2t9HWOIKDIWmDY5gw/6AYl6FGBpMnstuPD21eS5DySYfc
-	 wQmM1EbDVbZs55K/12zXYbXrsfNjb39WKITLWeWYt64WbRINxjM6357tfVt9VkZpIpn/v
-	 3bGkc94jv6+Jj69IIXECpdyA0mrqLxO6dCGEpqnfFwbazF1yn87TLsIdZsn/h4NsAlUay
-	 jvQlqcsqPjta1/ocOyt6MU26j/B+KMYjRn+6Kwuahkc4QDS+0gwWJosPxczoYgkjK9w==
+	bh=wxxWDiA0wyc+XiBo4UAnsSRKD5wxkdLrQ4EHGPfuxoU=;
+	b=GyxKxh2bLwkY3OSfHAKHmqMZ6AfvDIQxwBCeqU81ATc1+0eq2ljiiwyAKWvDhQlb/Bfv
+	 x5CVuzoIRBiUPmQP/tzxaBF5c0VGpCredF55g4S/eR6DqLKG59EZEEHMnRGCksjs/bI5r
+	 3Wvd5Fv7SvsA6kSyUa0VTvPz35erhCRRm9QGrdleyIoz72XBf9y4AecivrIn6hTnCNRw8
+	 ExQ77VobIr+/+ekptTQGal5xzrBg7dFBrqksq5ZC4Wf7iNNrCDPN1apn4gTlittJTIkUE
+	 7mqriQhEKNEi4IPoa3LSVNQaL1hLNz1Q9j2Rxb5ujuCvc8jWUdUT4nr7ZgcLhoRH8Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqLzaEEb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njQDBJJf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333FB606A31D;
-	Tue, 15 Dec 2026 19:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33760606A31D;
+	Tue, 15 Dec 2026 20:07:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqLzaEEb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3666C1F00936;
-	Tue, 15 Dec 2026 19:56:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njQDBJJf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 089C71F00936;
+	Tue, 15 Dec 2026 20:07:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797364563;
-	bh=0mAo+ICMWVwu5ijgV4tZz2sN9KFXF/28BSwjcDpxIQc=;
+	s=k20260515; t=1797365229;
+	bh=wxxWDiA0wyc+XiBo4UAnsSRKD5wxkdLrQ4EHGPfuxoU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TqLzaEEbIvshI74zsQhqtsc6OZ/LEHEUbwXvjSW7gDZynCmDuZafObrNypSWylIIs
-	 OvnFY9lTWojDgchvE+zYoQs6vk7oUm4CHfiyMZY22JBdFh5GOuXFwssAIBZ52EmN3w
-	 Z2dzIU/eSBRmwiaKaJH1ZQgkG/ZdJNsCrEcXgZBZQ11dwlveDf0n6ZCptaqXrHBmsy
-	 5Kq9cJrhbRpaTdt+kxPDxHUKpVZHC4uPLpkzhizVJxVZhHcajUpXrUY3sqQSMbf4dt
-	 sIJR1QBNFW10U2DYYeHoZa64bKsZnHvlb8Hbit5TKgbRYlhLkU27WveGIsbl+lRw9M
-	 CqSKNg5jeCn7Q==
-Date: Tue, 15 Dec 2026 19:55:59 +0000
+	b=njQDBJJfY9iAyccVoJCF4tG2n9sK9J+OZSdYgjTpaM0Snp2fBVUtIRAxIgryPZRzg
+	 WGbfN4FJ4iRpW1Px2oxkis/22M1TNc6BnLtgFTj2uzlrKmg2eyPWTsvv10snw99Uo+
+	 bdxVJt3CFMpDK5YVxXGSeoHiGWtPmgHuSUVx0bX4EA0/yeW4K3Y0qr3TBnplk7uojm
+	 6xr9EG/0daUeRViAGM71vTSPkJtVzVrdS7gwhP5++EAHEWVHlJSuUSCYVU7QTTfftn
+	 ewgEgLZFoOQKOQt1vICQZkf8wRib5oJd0jtdKGD8ejVh7yNXWfOCVKVF3uZABrxFf8
+	 9FQMzvYwwzUYw==
+Date: Tue, 15 Dec 2026 20:07:04 +0000
 From: Simon Horman <horms@kernel.org>
 To: Bin Luo <luob87709@gmail.com>
 Cc: David Heidelberg <david@ixit.cz>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v2] nfc: rawsock: serialize sock->state and dev read
- in rawsock_sendmsg()
-Message-ID: <20261215195559.GX192805@horms.kernel.org>
-References: <20261207065308.498-1-luob87709@gmail.com>
+	Krzysztof Kozlowski <krzk@kernel.org>, oe-linux-nfc@lists.linux.dev,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v4 0/3] nfc: fix LLCP, nfcsim, and digital teardown
+ ordering races
+Message-ID: <20261215200704.GY192805@horms.kernel.org>
+References: <20261207065302.474-1-luob87709@gmail.com>
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -63,48 +64,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207065308.498-1-luob87709@gmail.com>
+In-Reply-To: <20261207065302.474-1-luob87709@gmail.com>
 
-On Mon, Dec 07, 2026 at 02:53:08PM +0800, Bin Luo wrote:
-> From: Bin Luo <luob87709@gmail.com>
+On Mon, Dec 07, 2026 at 02:53:02PM +0800, Bin Luo wrote:
+> This 3-patch series fixes teardown ordering use-after-free and
+> work/timer re-arming bugs across NFC LLCP, nfcsim, and the NFC Digital
+> core:
 > 
-> rawsock_sendmsg() currently loads dev = nfc_rawsock(sk)->dev before
-> checking sock->state != SS_CONNECTED, without holding lock_sock(sk) or
-> using acquire/release ordering.
+> 1. Patch 1 reorders local_cleanup() in net/nfc/llcp_core.c using
+>    disable_work_sync() and timer_shutdown_sync() in producer-to-consumer
+>    order and purges tx_queue after tx_work is disabled.
+> 2. Patch 2 stops link_in and permanently disables send_work/recv_work in
+>    nfcsim_device_free() before nfc_digital_unregister_device() drains
+>    ddev->cmd_queue, keeps dev->up = false after unregister so in-flight
+>    commands are not silently dropped without cmd_cb(), and wakes
+>    nfcsim_link_recv_skb() on link->shutdown to prevent teardown stalls.
+> 3. Patch 3 reorders nfc_digital_unregister_device() to stop works and
+>    drain cmd_queue (freeing orphaned cmd->req/cmd->resp skbs) before
+>    nfc_remove_device() tears down LLCP.
 > 
-> Meanwhile, rawsock_connect() sets nfc_rawsock(sk)->dev and transitions
-> sock->state to SS_CONNECTED under lock_sock(sk).  If an unprivileged
-> SOCK_SEQPACKET socket invokes connect() and sendmsg() concurrently on
-> two threads, rawsock_sendmsg() can read dev == NULL, then observe
-> sock->state == SS_CONNECTED and pass NULL into nfc_alloc_send_skb(),
-> dereferencing dev->tx_headroom and crashing the kernel.
+> Changes in v4:
+> - Resend with 8bit transfer encoding; v3 was mangled by quoted-printable
+>   encoding ('==' turned into '=') causing NIPA apply failure. No code
+>   changes from v3.
+> - Discovery & testing note: found by static audit of teardown ordering;
+>   Patch 2 reproduced KASAN slab-use-after-free in
+>   digital_send_cmd_complete() live on unmodified v7.4-rc4 in QEMU KVM
+>   (nfcsim), and all 3 patches passed 200 active LLCP unload cycles plus
+>   nci_dev 8/8 with KASAN, LOCKDEP, and DEBUG_OBJECTS enabled.
 > 
-> Discovered during Sashiko AI review of a related rawsock patch series
-> and reproduced live in QEMU KVM on an unmodified kernel using
-> /dev/virtual_nci without delay injection:
+> Changes in v3:
+> - Address all Sashiko AI review comments: keep dev->up = false after
+>   nfc_digital_unregister_device() and wake nfcsim_link_recv_skb() on
+>   link->shutdown (Patch 2 Medium x2), free orphaned cmd->req and
+>   cmd->resp skbs in the digital drain loop (Patch 3 Medium), fix Fixes
+>   tags and commit descriptions (Low), and normalize From:/Signed-off-by:
+>   author metadata (Low).
 > 
->   KASAN: null-ptr-deref in range [0x0000000000000590-0x0000000000000597]
->   RIP: 0010:nfc_alloc_send_skb+0x35/0x1b0
->   Call Trace:
->    rawsock_sendmsg+0x15b/0x4d0
->    __sys_sendto+0x36f/0x3c0
-> 
-> Acquire lock_sock(sk) around the sock->state check and dev load in
-> rawsock_sendmsg() (matching llcp_sock_sendmsg()), releasing the socket
-> lock before calling nfc_alloc_send_skb().
-> 
-> Verified fixed in QEMU KVM (KASAN, LOCKDEP, DEBUG_OBJECTS) across 400
-> concurrent connect()/sendmsg() race iterations (0 Oops, 0 warnings) and
-> tools/testing/selftests/nci/nci_dev (8/8 passed).
-> 
-> Fixes: 23b7869c0fd0 ("NFC: add the NFC socket raw protocol")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
-> ---
-> Changes in v2:
-> - Resend with 8bit transfer encoding; v1 failed to apply because
->   quoted-printable mangled 'if (skb == NULL)' into 'if (skb = NULL)'.
->   No code changes from v1.
+> Bin Luo (3):
+>   nfc: llcp: fix work and timer teardown order in local_cleanup()
+>   nfc: nfcsim: stop link and works before unregistering digital device
+>   nfc: digital: stop works and drain commands before nfc_remove_device()
+
+For the series:
 
 Reviewed-by: Simon Horman <horms@kernel.org>
 
