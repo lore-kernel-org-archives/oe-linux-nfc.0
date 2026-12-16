@@ -1,101 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435101;
-	b=2EqrvFSXaKgmaX0VBptsrBXoG0LRIwJbsvGoi4aqHV4e0UclDCEoVuFKLCN4FJEKpH7B
-	 Lm1+LoUOoK01of60SObf4V73+J1t5t6df554rd/RhTou46lNZLkvg9ySYj53nne1Qn+F5
-	 KskzOnpeSMLJ1sA3dgt+CbXmAm8Nm7irK9mxZvJXcyYOhMKDCG0ltIAmZJkG+GEg7YN1z
-	 I1ejFa8mzjgMw8b6tE8qgpXlWA88Fppsy+hMRIhdHocIVGRt2VmBrooWp731U+QbcE1En
-	 iVY/o41RcXs0KN4VJgXoBWquNtn50OjtPFUZmzCxWXjC/0Oj/4IIVpIpE19WATZRhKg==
+	t=1797436437;
+	b=n5p1y9J9tOghf5y/xYqApKrbJg+wlEnP0MxnY5QValzn49j3Fp7DJae55C66WFVlptlb
+	 3CsOpUDBIrszAwtsPrBh+QmrcVDWvezmJWmTvaJdaIiFHr73WNPNilUcH3obsS9+fwnw1
+	 TcgbipGbZbI1euShXZh7BoHeoFr5LRDuf3ROSnizIpIbNvHb7QF46V6M6kofRTOPHlcz6
+	 Ub3YnDfeljJ8dEXoqk+tEQsu4MPCDTMX/z4gY5Hm2gtF/nONYHOtd7kFAC5h3LBzfMgx0
+	 zZQh3n4H840WgQPUSkz8ps4yAmQgk6ul43EU2zqr+FyEiXmUhXyD4UZPY75gXgxYMLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435101;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=g3OGgRzBDx2lf2d4A9AAM/sEmUTGiYNqMrDpHh3/MVs=;
-	b=QKn9+bCLNNxilctj+aQzwPb7TRooFqSJx4G4ZlakGO17j80JmWuEHGt4R6cWuJfra+bh
-	 3fUG2BMGOe5bEnqdOdLRWkm0k0CWvber+y1m7JLwRxZec57+GmQH6rtCw2XiWVVcifdui
-	 RUCvpG3xBerpCJ8yjqQwa/y919maanXcLn3MdhhTD3wOnALKws6ciFBliLzlcoWMmJty5
-	 12UvjpGaadLoyP/CX7Ok0zAoGIhKH89UJIu4BQ7z361B3DcKuwOFcmBqu37v4vJ8LbFfu
-	 4I6YNa2h7eXHOwDJEmktNfSEh0MpR8ST0NFfAgia4WyfF7wV+QLZN07soKAGrNdYLXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436437;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/BCtQi6C3PUnRcLyeUQJzllu+pDrDilBqMywZbE6y4A=;
+	b=DjXXwERdEgMlK5qcHIVGpr+W1Li4ZLxgKS9nnuYWMzOeF1dC3oDluJ6oobeoMfPb6G3A
+	 6gV2Iei2UFBi1qn9+uo9ZW+1NdLbHaBGEBfoA8WMhZ6x8KGliNbS0fLtezQRqYjHMeuCR
+	 iJkwlt35a7YBCPz4qceCZy7MHBKbot2tFZK1nsoMJlC06Ve43wVdIiIlmhqpT0xfubS9i
+	 KYJS0YT6DEogujEMCeNFSntJxvnH6BLDloNm8C5SxxpcaWB0ARA37iXGb2yyC7Tatu8Bc
+	 h+Owxaz8NSDPHDOs9oapKvhcXyN7tX24FFWJyuSm9Yayfk3r8Ej3pMvSX2yxUBCZ3eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vSGHD1ev;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAgnHZXL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EB3606A339
-	for <oe-linux-nfc@lists.linux.dev>; Wed, 16 Dec 2026 15:31:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EB3606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B876F606A320;
+	Wed, 16 Dec 2026 15:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vSGHD1ev
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48df4f7ccf4so218666f8f.1
-        for <oe-linux-nfc@lists.linux.dev>; Wed, 16 Dec 2026 07:31:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797435099; x=1798039899; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=g3OGgRzBDx2lf2d4A9AAM/sEmUTGiYNqMrDpHh3/MVs=;
-        b=vSGHD1evcPWHgfOHKTlHgIsQF0DGjuAguT1Ze/3bG0GaedecRKsCZ+yjn8Li7wziB2
-         ptetvyDXR5uJuRhQfwumHHU0aXanM1sjDOx5dxyd+5E6WpevmATfH3Xz5/SVtaS01Euo
-         /YhjVtWpa9SVaLdcUT6OncqJJTIqtFeVydbxIDbLqMLY+ROYbMppZwqhdmrSio47RdPu
-         zDpIqR8lQEuJw3o50IFECg9G0UISRDmPCHOmYeznu8KzjBNKLJASVU58FInRy/hlR7/D
-         uEX6L504QgLMR6uT0l13VsuDppue3N5n+rNkukEqLHe0sSmdX7sXb5ScNWLy2TIqirbP
-         wh1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797435099; x=1798039899;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=g3OGgRzBDx2lf2d4A9AAM/sEmUTGiYNqMrDpHh3/MVs=;
-        b=dAoACZMsdTrGPoqMIAq+GkekPj9zyOf15aU5i2Nxn8cHKDQRPz7bVHu7oJYxswe84Y
-         dIFvAdKk4Ak0W+RFVzeuoFb9graGs3n7LWgAAdBAwZyrUd2aQJ6oCIioqgMBDiR/dPoP
-         1Cnm2yFHhDGUSugHTZhmEnjPfbx7RGejGCBgEHNEkuDIF4sRwtIYnQEh6uwjidN7SRUg
-         38o7s+MlAquJ+WdfhSEs6aXD4+8UT1Zbv8YFHGlcNXOa5/5R4v56gtG/m3OEdgh1Jz4F
-         6xv0RSxo7TtwgjwFa3eKsLgzvX768fqhypE8XBymNjO7iHyMRsvaGEnzQRE39Ma5TIxx
-         SclQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnQp7n2XUMJ6snI4Oe+LfuXhpo7srNV3y783S1FsDUn3VrtSRU4wlUgeRgPP+e2HfFQaT5Aqto4VYPoJM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uH9V7ALECBSiW0oFun6B8o4Wh3hAVdNvHw6kLnwyBcEgZDX7vgq
-	2RyjALN1+6KOzOqYpQkn+ioevcSHl16kRpbEp6sxSyqHtbEAL4kdMgEk
-X-Gm-Gg: AZFdTZdldx5apyVpaaKMzTZBQSzdRj/RWZFd/klUPzm4S/2lidKDtMwuEE82XyfWt39
-	AJbHBjzXGpok7hAK1TYqJiDhyAp/i5ITsH8/LaST0uYqaOyPKC8kYk84Fp80vN3zCDBnKPVB4fO
-	HEoUePhzfF0dm7DYp9BedIqZ1I7KNmj/kg1Aow3L1CBbPNiM+VFkUBI0DzN/7nd0ErhtPwTRg2b
-	wgo14hl/CpiuZ0OfmTXJ5nLKUOOon2mFlxCazOZMEyYgoE628szpndUbhJVZTIbYR7P/oOGKZ8L
-	Ob9DsOMyv9xkBDljJMhevOEkvLFV4H7/yyulLgPu76CkuqAAY2x3/iIx6jQ3e52UWuh/BXfK4MK
-	vRoip43F4h+eCgxtXMUrAHUwkaYSYoImEU4mspj2nb7wRCD6oqqMzBWHhA+mbx4TN4Y0gzZqzp4
-	BadPnwxkPUNCZlsHERxF5P9gMVOqH/MasxqD4BspkV2vhHSojLiTegRB/BpbxS/w2GbrFLPd0jV
-	amWx8Dk/9GcyPM5ZjwN+zCTH5x8dYeRMU4jefZMwo8AUEBbihyfWwCoDCefq4pMB1Q0xNiMMytz
-	WbncPE9/ZWK310qjkmUajhxLAAz80iuFyFrs/vE+8jao+479HEkQ5G/sEutDXc38E8XbNvSwIS7
-	rpNsQDt4VJwPvGnOpOWSZ4hHM
-X-Received: by 2002:a05:600c:4f0e:b0:4bd:857f:c20e with SMTP id 5b1f17b1804b1-4bd92cffd46mr55020535e9.2.1797435099249;
-        Wed, 16 Dec 2026 07:31:39 -0800 (PST)
-Received: from localhost.localdomain ([2a02:e0:5b02:1800:21ce:a87c:f7a1:3d77])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm48385365e9.4.2026.12.16.07.31.38
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 07:31:39 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-To: netdev@vger.kernel.org
-Cc: david@ixit.cz,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAgnHZXL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 623C91F00936;
+	Wed, 16 Dec 2026 15:53:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797436437;
+	bh=/BCtQi6C3PUnRcLyeUQJzllu+pDrDilBqMywZbE6y4A=;
+	h=From:To:Cc:Subject:Date;
+	b=SAgnHZXLyeYZXp7YVN3a18oabDSVa0AgqHxilDFKb+efhEBBm3VWCzkQqm49fCzlk
+	 fixqqaHDS1LoTtSJuJ3vWnxEdujROcYgP4c0UX04gkErVF0nPfM0HIqlyP18AMrbOA
+	 DvZLKUoFQum79w3xbimeW59CLfHQJCHqgIr8Ich7oi/2uAQ5GfwbjlDx7QZ72XK+te
+	 VYTCKgNIVlmacx3QkIFKZl64U/nZBzeocGoCuZ7MIYq81VgAzUv6rS9MhyWHrS3/Ah
+	 rrKUBHzpTJFjyAIft6U/GYRG1uEGr87sFcMKqfn9EurGQiTKOFBVBklbcNM1u8eyF7
+	 EoMAgCLRQ46CA==
+From: Sasha Levin <sashal@kernel.org>
+To: David Heidelberg <david@ixit.cz>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
 	oe-linux-nfc@lists.linux.dev,
-	kuba@kernel.org,
-	krzk@kernel.org,
-	johan@kernel.org,
-	horms@kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-Subject: [PATCH net v3 2/2] nfc: nfcmrvl: test NCI_RUNNING in priv->flags
-Date: Wed, 16 Dec 2026 18:31:26 +0300
-Message-ID: <20261216153126.53277-3-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261216153126.53277-1-ahmetbilalyazicioglu@gmail.com>
-References: <20261216153126.53277-1-ahmetbilalyazicioglu@gmail.com>
+	netdev@vger.kernel.org
+Subject: [PATCH] nfc: hci: report driver failures to the NFC core from a work item
+Date: Wed, 16 Dec 2026 10:53:55 -0500
+Message-ID: <20261216155355.896552-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -105,57 +62,121 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both nfcmrvl_bulk_complete() and nfcmrvl_resume() check
-NFCMRVL_NCI_RUNNING in drv_data->flags instead of priv->flags.
-Since bit 1 in drv_data->flags is NFCMRVL_USB_BULK_RUNNING,
-these checks currently test the bulk URB state rather than
-the NCI device state.
+An HCI NFC device can hang for good when the chip or its link reports a
+failure while the device is in use. nfc_hci_failure() calls
+nfc_driver_failure() with msg_tx_mutex held, and nfc_driver_failure()
+ends in nfc_targets_found(), which takes the nfc device lock. The NFC
+core holds that device lock across its operations (dev up, start and
+stop poll, data exchange and the rest), and those take msg_tx_mutex to
+queue HCI messages in nfc_hci_hcp_message_tx(). The two paths take the
+locks in opposite order.
 
-Check NFCMRVL_NCI_RUNNING in drv_data->priv->flags, similar to
-how btusb checks HCI_RUNNING in hdev->flags. The previous patch
-initializes drv_data->priv before submitting any bulk URBs,
-and probe sets it before usb_set_intfdata().
+The failure side runs from msg_rx_work when an event from the chip
+fails: an unknown event, a TARGET_DISCOVERED event with a bad status,
+or a target discovery that fails, for example because the tag left the
+field. If another task holds the device lock at that moment and is
+about to send an HCI command, both tasks block. That task can be a
+netlink request, the core's periodic presence check of an active
+target, or the transmit work of an NFC raw socket. A command queued
+under the device lock but not yet sent also never goes out, because
+msg_tx_work then waits on msg_tx_mutex, so the caller waits forever in
+nfc_hci_execute_cmd().
 
-If bulk URB submission fails during resume, RX remains stopped
-until the device is reopened. This is a separate issue that
-also exists in btusb and is not addressed by this patch.
+On SHDLC links (pn544, microread and st21nfca over I2C) the failure
+also comes from llc_shdlc_sm_work() with the SHDLC state_mutex held,
+on an I2C read or write error or on an allocation failure while
+reassembling a received message. nfc_dev_up() and nfc_dev_down() hold
+the device lock and take state_mutex through nfc_llc_start() and
+nfc_llc_stop(), and nfc_dev_up() waits for that same work to bring the
+link up, so dropping msg_tx_mutex alone is not enough there. lockdep
+does not see any of this because device locks are not validated.
 
-Sashiko pointed out the incorrect flags checks while reviewing
-one of my earlier nfcmrvl patches.
+nfc_targets_found() documents that it must not be called from a context
+that blocks other NFC operations. Keep deciding under msg_tx_mutex
+whether a command is pending, and when none is, hand the notification
+to a work item that calls nfc_driver_failure() without any HCI or LLC
+lock held. Skip it once the device is shutting down, and cancel the
+work in nfc_hci_unregister_device() before the nfc device is
+unregistered.
 
-Compile-tested with W=1 and sparse. No hardware testing was done.
+Found with slockdep.
 
-Fixes: f26e30cc6b50 ("NFC: nfcmrvl: Initial commit for Marvell NFC driver")
-Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
+Fixes: 9eb334ac1709 ("NFC: nfc_driver_failure() implementation")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nfc/nfcmrvl/usb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ include/net/nfc/hci.h |  3 +++
+ net/nfc/hci/core.c    | 22 ++++++++++++++++------
+ 2 files changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
-index 42e878df0c1d..f847c9943fd9 100644
---- a/drivers/nfc/nfcmrvl/usb.c
-+++ b/drivers/nfc/nfcmrvl/usb.c
-@@ -61,7 +61,7 @@ static void nfcmrvl_bulk_complete(struct urb *urb)
- 	dev_dbg(&drv_data->udev->dev, "urb %p status %d count %d\n",
- 		urb, urb->status, urb->actual_length);
+diff --git a/include/net/nfc/hci.h b/include/net/nfc/hci.h
+index 86ed63e5d5334..76fa52bd67b3b 100644
+--- a/include/net/nfc/hci.h
++++ b/include/net/nfc/hci.h
+@@ -118,6 +118,9 @@ struct nfc_hci_dev {
  
--	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
-+	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
- 		return;
+ 	struct sk_buff_head msg_rx_queue;
  
- 	if (!urb->status) {
-@@ -408,7 +408,7 @@ static int nfcmrvl_resume(struct usb_interface *intf)
- 	if (--drv_data->suspend_count)
- 		return 0;
++	struct work_struct failure_work;
++	int failure_err;
++
+ 	const struct nfc_hci_ops *ops;
  
--	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
-+	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
- 		goto done;
+ 	struct nfc_llc *llc;
+diff --git a/net/nfc/hci/core.c b/net/nfc/hci/core.c
+index ba6f0310ffd7c..b1c22fa39b1e2 100644
+--- a/net/nfc/hci/core.c
++++ b/net/nfc/hci/core.c
+@@ -831,18 +831,25 @@ static int hci_se_io(struct nfc_dev *nfc_dev, u32 se_idx,
+ 	return 0;
+ }
  
- 	if (test_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags)) {
++static void nfc_hci_failure_work(struct work_struct *work)
++{
++	struct nfc_hci_dev *hdev = container_of(work, struct nfc_hci_dev,
++						failure_work);
++
++	nfc_driver_failure(hdev->ndev, READ_ONCE(hdev->failure_err));
++}
++
+ static void nfc_hci_failure(struct nfc_hci_dev *hdev, int err)
+ {
+ 	mutex_lock(&hdev->msg_tx_mutex);
+ 
+-	if (hdev->cmd_pending_msg == NULL) {
+-		nfc_driver_failure(hdev->ndev, err);
+-		goto exit;
++	if (hdev->cmd_pending_msg) {
++		__nfc_hci_cmd_completion(hdev, err, NULL);
++	} else if (!hdev->shutting_down) {
++		WRITE_ONCE(hdev->failure_err, err);
++		schedule_work(&hdev->failure_work);
+ 	}
+ 
+-	__nfc_hci_cmd_completion(hdev, err, NULL);
+-
+-exit:
+ 	mutex_unlock(&hdev->msg_tx_mutex);
+ }
+ 
+@@ -1033,6 +1040,8 @@ int nfc_hci_register_device(struct nfc_hci_dev *hdev)
+ 
+ 	skb_queue_head_init(&hdev->msg_rx_queue);
+ 
++	INIT_WORK(&hdev->failure_work, nfc_hci_failure_work);
++
+ 	return nfc_register_device(hdev->ndev);
+ }
+ EXPORT_SYMBOL(nfc_hci_register_device);
+@@ -1060,6 +1069,7 @@ void nfc_hci_unregister_device(struct nfc_hci_dev *hdev)
+ 	cancel_work_sync(&hdev->msg_tx_work);
+ 
+ 	cancel_work_sync(&hdev->msg_rx_work);
++	cancel_work_sync(&hdev->failure_work);
+ 
+ 	nfc_unregister_device(hdev->ndev);
+ 
 -- 
-2.56.0
+2.53.0
 
