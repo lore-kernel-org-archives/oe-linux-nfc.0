@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506199;
-	b=jCDiIry4gWq6s7e+agkM3yojk2HFih/WytAHDLzm6ixZHwUH5huJMQ6oMVey2fwL134D
-	 qk9Fj5nnfHBb/IP20YbpqX0Xfr+w2TaQKHy8HGqf2cfsf9H4Iw/vawYFbCU6c5JnUYWD9
-	 XyxIoRh4h2Zx15jDTVq3J1p0BSgp3PZl8ix2WQg2evFfPjZ/7Z15SjxumCTnoYWDan9SG
-	 Pa2Wxt5YsUvsClhxi273RkZVIHSxc1A8pSp7rYEH//YcAaQJ8IvDz+uberwu40U7TSYJT
-	 CvRLryza4mQOkJBoc3GQGO7yUwqnNUlWnTfAFao7FyRVyB6QRdGJhSgzr9MzXgNk/Dg==
+	t=1797523507;
+	b=EzTvXq+C6e9yYOOwFOR42GlYKebY9qU8ohrdookTUPVQrcRK/Gkp7wVlH9KkAPUECkFu
+	 muMnYTclzz6jo593Gp5BMPGf7VzesrX3/Ty5cCsFrX3oLGPlI8V6lnhOc879GiBhfEu+x
+	 ULYR9IvlvGlAOziadWThrUvehVKFC71n4wc7mLRovpdCzwQf43R9unVqkbBLUybymIQX8
+	 gKXfyJRV2Hh2dl+vB7CUrAUJgSwqqu/0FwwTo9RczBnHuUteVojSSl2C/Q+08uST4J+lW
+	 +8UFLouVfCqmj66G1QXb67r5ghiFhggKgd1Wc1UXBLzEO0hDlNUwPVYAPEDjOZUw1EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506199;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=mU+LoBakH6wSkxE5YGXG1wGhGjgU+5XmkzZl5nygrxs=;
-	b=OJaij8if3yaBVI8j1Qj2H1AoBAcM3nJM1Sbu807jn1ojUlyrtZ+abhXZGXxMq8l4iLkI
-	 Yeic3zezkJacThGcPHLNRM4+x9E1Atyi2fZU6vQol+tKByyeeEZrN4c/SY8/CRnWqFf96
-	 0gZ2dZlQAH9Zfo9yMp4LZ0d7crvD57OMX49TmC3GmVmHXLNnKU0kSiWXA3g7e/pmYVUok
-	 l6tBPJmY9vNZMAt0Arw3bVdw+DZSR9s9ftufcgXUYZnRa0/5Bu9niisCX07l5TqZVE+LL
-	 U8XqUAdIXnTB7bbWgY0BqNSQ+ojwOCXgjTpvaBidtQKw7W5lLtlWfdo9Laag2WDEAKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523507;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uyp0bzX6zTel3uLmYJN5sOF8eHUNyctP4+1tkEf6eNs=;
+	b=AHJm6jY8dQYesbi5gCvl2CoCXl24JjI1rToPlF/Dvqx9WxRoCcb9OGcFYybRamZQGTzA
+	 smHA8nzNri4PtSUumMDHxtsy2w/uZuSY8nDgwyztpNlHEr9f/J3vv/UVmWvgknkEGo3eB
+	 s08wMdhcRPZCHQZ7CUVR3BCGNx43EXlWY2dedW4jlJO4X8iz7wovteMmvvq3uxTLtkFaR
+	 dGWHqbdOTArlDKpNNlBHnvRRlrdv7oqYuelIB1TAsknVisaCSQDDdJVNkFVcKHQtPoMQn
+	 YDX0MIDdelN6vVWw+a5aZ83o29ZSqlCTjSgqGcaywkFXBxEwrAez2Vjx5WBtHjnK+dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaBVSqWb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RouL92KH;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C8C606A32C;
-	Thu, 17 Dec 2026 11:16:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DDFA606B7DD
+	for <oe-linux-nfc@lists.linux.dev>; Thu, 17 Dec 2026 16:05:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DDFA606B7DD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NaBVSqWb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2628C1F01569;
-	Thu, 17 Dec 2026 11:16:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797506199;
-	bh=mU+LoBakH6wSkxE5YGXG1wGhGjgU+5XmkzZl5nygrxs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NaBVSqWbp9o/Wu7vrgte8Ulfu2i3TfGvFgmAuQDC+cOz3HZCVGIWUMwWsIjdDRQbe
-	 7IevfwBRvD+GQvQr61bRF2RlQOXwWvV59cqxA3rj+cGNBiQKYhb/DLfLKViJJ15RI0
-	 nbiqveGZKOBQ/hnjbbtBZzIxaWU8GUE6q+hNoRK9vbwk5IMqeEpyOes9rtejzVHdNX
-	 +IyNmbbG+CxBuHwiN09I+dX0HhA/NPgtoZWAgsVSmMhCdei9Jrlko94D01eFwQaqFz
-	 YqJSqM8ZRy0J8seelWgKKFlndi1r2Uh0gr0HvpIL8vFWTEvCOdNnxrErE5tDMYsqjt
-	 3K69iEl3sULkQ==
-Date: Thu, 17 Dec 2026 11:16:36 +0000
-From: Simon Horman <horms@kernel.org>
-To: Bilal =?utf-8?B?WWF6xLFjxLFvxJ9sdQ==?= <ahmetbilalyazicioglu@gmail.com>
-Cc: netdev@vger.kernel.org, david@ixit.cz, oe-linux-nfc@lists.linux.dev,
-	kuba@kernel.org, krzk@kernel.org, johan@kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 2/2] nfc: nfcmrvl: drop tx_in_flight when URB
- submission fails
-Message-ID: <20261217111636.GM192805@horms.kernel.org>
-References: <20261210215701.55858-1-ahmetbilalyazicioglu@gmail.com>
- <20261210215701.55858-3-ahmetbilalyazicioglu@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RouL92KH
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c52759d62feso20859666b.0
+        for <oe-linux-nfc@lists.linux.dev>; Thu, 17 Dec 2026 08:05:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797523506; x=1798128306; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uyp0bzX6zTel3uLmYJN5sOF8eHUNyctP4+1tkEf6eNs=;
+        b=RouL92KHIvnASyNwwpNM7LyyZRIXAHk05v9tN1Zb4MpOl487M3/Ne3tLZH8mH7SK8P
+         /MbGtxCVI8Gj++DOoeQtbxT3X0jsg/Oc7hCwqjG48mI3+R5UR9Ziqj6jTX9UVVC9N7f0
+         /0WH1Tk9/epOE/c7f41r05B36yIwhgznZ8V/j4XbaQoDJwnpSJdR1fOQ1mk/R/400jAT
+         CoCoeLzYO1tfyQclIvDSYFOekXMgk9hbdfGxXAbHVUcY8SsxB68q9WiwNcGifUDKs08T
+         n4bePhX0rz66XKjj+JeMtwyu30VFx1IVUiRNElpI9mOmyw8hwbWCqVV8wyoDj92nVI1w
+         /j0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797523506; x=1798128306;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uyp0bzX6zTel3uLmYJN5sOF8eHUNyctP4+1tkEf6eNs=;
+        b=AsrwB6lvEZ4aZRlvqcTCDb1fc7CvgzzCozue53rXJJNqzHECPO5ZbjjbUtlDcPupRt
+         wiijbhcRvNmmdg6QIjuDIm2foCEZzprrOH14dDG+FOX2PIj/N1JY/4AgP/IekFx6USa7
+         /CgVQfVGVpsVNhcMxbWwg7mfxfS6zSTm0tXMoXNuIX8BdtKqNeuUn2dSYK18tzhpuPvl
+         14Ji/bwfNCWOeF6/BelkJEYa2JALPz+2gCLlvDLPX4uJVBcW4viUlTzuRXbW9RG1rAf2
+         GyVUlDnLhafbGAgpnVKkAf40UeX4vWZEby5BLB+YZeXhUJrdIkkZuLekgmxRRm8CJbAe
+         SlWA==
+X-Forwarded-Encrypted: i=1; AL+hErHFjgjEtMAfEZxHEQ6aqZN3/amkgmbd9wNDHoKQNJjPaoZVskbc5fVPUFm+p4b7zisRwRjXGJVgoEUP7EM=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFNL8knaNil4GHWtFHXAen3b2ScrThcSgzTO1QNGe0e6OWFjiFY
+	b/Nggokg92V2Jk1NU0lk4b86t77qowbppVPh6SsCmseTiuKOHsoxgGxh
+X-Gm-Gg: AZFdTZckO62T+fwu+34HjJMtbp5Hfjs13/2R+UepYhjSAaHuapan6DoIUOHma3L0d2q
+	ni5qVJBF40y2J8J2LN28fesbCQdyz7p7yxDDQCASWteaS03TjVvuWCixLmFlP4fr+81zeFe9pwo
+	3WbkaSxYgAjfh591W/g/htfJ1FWrn+IhWgDTP+chRa2/VFpr+KAkd8g8lvQ/FiTeMfRJG2JSWez
+	X1J5t4Sfzig6jHnSzFkPZL4wWrplmWa9X2vj8VsyOmcV6OjtVoyWhgLUb+9wKjrLADRUFnjSc0Z
+	WWBWBjlEJs/IKX0ifco9ZGi3GVCznVL7fGN13oN9d3SkygP3tAXGJ32bC1RQtfP9e6LhyXnu6aA
+	XqSi4/DpPFPqXBtG7M0h+9DytqMapLPpGFou36lKOYr2ZYlWhq2l8SwuLlDYX2SFIylfhTwKFcs
+	FZBtxeic8PBxoC3XNacEZ6PjGnSB5vDCmbTThNvm3VdkHbcoNtTdfvqyP14P9vYifPZoqC8os+W
+	fZyqVRKk89dMuUUkXxuc0LzQFsRXAp98j3OsZBG5PuO+pfPCAGelDwFuB3QbzgNkmdxDgwY07WW
+	fmpixPKRHKObSyD6R0/G32AEBLi97IHStjwDodH1b6ODlRJ4GYkjmMNOnrqe0TdiBlvAS5Lz35N
+	+LbETkf0XoJFlHI7twnWxCXCm
+X-Received: by 2002:a17:906:1dca:b0:c55:85f4:859c with SMTP id a640c23a62f3a-c56a35b7579mr166068566b.2.1797523505274;
+        Thu, 17 Dec 2026 08:05:05 -0800 (PST)
+Received: from localhost.localdomain ([2a02:e0:5b02:1800:9810:4a82:66e7:5b51])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e6asm14210046f8f.35.2026.12.17.08.05.04
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 17 Dec 2026 08:05:05 -0800 (PST)
+From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+To: netdev@vger.kernel.org
+Cc: david@ixit.cz,
+	oe-linux-nfc@lists.linux.dev,
+	kuba@kernel.org,
+	krzk@kernel.org,
+	johan@kernel.org,
+	horms@kernel.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+Subject: [PATCH net-next v2 0/2] nfc: nfcmrvl: fix error handling in nfcmrvl_usb_nci_send()
+Date: Thu, 17 Dec 2026 19:04:58 +0300
+Message-ID: <20261217160500.27476-1-ahmetbilalyazicioglu@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -60,33 +102,40 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261210215701.55858-3-ahmetbilalyazicioglu@gmail.com>
 
-On Fri, Dec 11, 2026 at 12:57:01AM +0300, Bilal Yazıcıoğlu wrote:
-> nfcmrvl_usb_nci_send() increments tx_in_flight through
-> nfcmrvl_inc_tx() before submitting the URB. Only nfcmrvl_tx_complete()
-> decrements it, and it never runs when usb_submit_urb() fails.
-> 
-> The counter then stays above zero until the device is disconnected,
-> since nothing else resets it. nfcmrvl_suspend() returns -EBUSY for
-> runtime suspend while tx_in_flight is not zero, so the device can no
-> longer autosuspend.
-> 
-> Decrement tx_in_flight under txlock on the submission error path, as
-> nfcmrvl_tx_complete() does.
-> 
-> Found by Sashiko while reviewing an earlier nfcmrvl patch. Compile
-> tested only, with W=1 and sparse.
-> 
-> Fixes: f26e30cc6b50 ("NFC: nfcmrvl: Initial commit for Marvell NFC driver")
-> Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
+nfcmrvl_usb_nci_send() does not clean up correctly when it fails.
+Patch 1 frees the skb on its three error paths. Patch 2 drops
+tx_in_flight when usb_submit_urb() fails, so the device can still
+autosuspend.
 
-As per my comment on patch 1/2, I think this is more appropriate
-for net-next rather than net.
+Both issues were found by Sashiko while reviewing an earlier nfcmrvl
+patch. Compile tested only, with W=1 and sparse.
 
-The patch itself looks good to me.
+This series is independent of the following two nfcmrvl patches.
+I checked that they apply cleanly both together and separately.
+Those patches target net, while this series targets net-next.
 
-Reviewed-by: Simon Horman <horms@kernel.org>
+https://lore.kernel.org/netdev/20261207082901.75050-1-ahmetbilalyazicioglu@gmail.com/
+https://lore.kernel.org/netdev/20261216153126.53277-1-ahmetbilalyazicioglu@gmail.com/
+
+Changes in v2:
+- Retargeted to net-next, as suggested by Simon.
+- 1/2: Reworked error handling to use goto unwind labels, as
+  suggested by Simon.
+- 2/2: Rebased on the updated patch 1/2. No functional changes,
+  kept Simon's Reviewed-by.
+
+v1: https://lore.kernel.org/netdev/20261210215701.55858-1-ahmetbilalyazicioglu@gmail.com/
+
+Bilal Yazıcıoğlu (2):
+  nfc: nfcmrvl: free skb on nfcmrvl_usb_nci_send() errors
+  nfc: nfcmrvl: drop tx_in_flight when URB submission fails
+
+ drivers/nfc/nfcmrvl/usb.c | 28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
+
+-- 
+2.56.0
+
