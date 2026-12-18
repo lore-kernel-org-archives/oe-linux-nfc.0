@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599833;
-	b=l4dAvoV6eEziUNEmS/2PIA/hSyEuondlIAPEjyiWwjAIzIEqM5vun3wHecRve0fi+j/T
-	 vg0VKScyTzGy/uxlOyR9y19E+2raH8Za5sFrfQ/X31YmYKXIjKdaL1/hS36hX2T34HLS7
-	 0/QwjezzZSuFj3dufi/aW+bmFjsjetli8/9e8TyX+kmGzGFJc/6/cRQScLxw2hng2bk5X
-	 Aoip7PMKJH6DkeB0FX9kDnrOmm1HR8urFvkVm4c2lTF/aR41gByH0PCYqkxt5DVWT8A8o
-	 DXvjqhHMXBhtI8TYnb3w7yCYAHiXe+5UzqME9Ff9o2q5DlseOLLsovv8WnoZzF4VKDg==
+	t=1797616303;
+	b=14VjSiDAFZcSLefqKWj0Rj9MgRHcziOwIsiDc8ytuMWI9W4wF+HHdpJyjIq4tsTsc8QX
+	 pzLFLL5TIMOgdTC1/3gnrpCgOge+P62j0luzgW1P1f4p+7gxP6QQzyu53fso3KwedKGG/
+	 /0UT3MVPcJltVX6DNmaQ18InehH4srNRQJzlfzuBeq7E4sDCPutl+NSUad4V9G21RXELX
+	 qza1BopMabeJbJP7M7htqueApXRMHTHiKlgsLa5XawpAPZHd4RkVYmG14yUsLacER+rKf
+	 NH1xo0wcj7CpKpsN/MzHxFkesENRYbqozqdp44OqSG5c9WIiTZ8WhJy4hdpNQeRgqow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599833;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=whwHEqeF3TN2o8R9VbN4dH0nH1IuMFc+U931NS3r5tE=;
-	b=4ybZpbyok5fAD29QYODDE0HJ/HVQ1FY4KMA1XHzCzQA33dUVYAvBrQG0EdCTivwoAvVY
-	 8n2CnnHVKGo+cMvQqG+IuRW2+SS+vpx3drAt28s0eLgP/7Z8RedEkIhU7BQksxebxxZci
-	 TPd0sS5aIsVjUiNI9vrZRzxyR8yr745YOhe5qMPx/nEcY3g7DSt4gZhNEXSuNJ1Sdf2Cf
-	 rUV9iOufzEEVN+M+YTBTjG3WPaeNOX2QfJB7Lqo21g/RoMbyB+6Hr2itJQBYBTTr0guAw
-	 Fjnyoy9MTYjczo5wVPCqPyDy36sN9cUvvrX+QAa8gPMOfOg7EGfLNSZ1GkwU+hyXbKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616303;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wQM4T8QRDh3pXaAO1qN28RJlT9JwYbgf9trzDmL0tQw=;
+	b=3sxm/duSCBPmhBKDobF7R2IQrx6Tq5alwIqKYDeJPGY2RhVre2SMKjrAd02qqQnEdCaU
+	 BD5zpK0cEtRIHBq8gcYqo5NH1SFQtldHvMwO8CTdWrPxiUxOObOcMwZxSIwsTpy8uqu07
+	 kqw0aK8bHozaUm1Hu/PhYY12v7VYioAJno07jyXkcZWNBDWcU1J+ProvDu89xucPN8xWM
+	 4owbg76u3+fQytk52a4+cjFwYD+75f7eelAlxkIlAlSf8BcMqIYBwTALy9Uz4Nib8tSLV
+	 NeZnN5M2rSqkR4cXTTqaO+5+cG/2hcRTeAt07NZjUyOtkzQp2fujb5xJx28gAiAmfCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5B1iaQw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOsdgQA2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B72606A32F;
-	Fri, 18 Dec 2026 13:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0259A606A336;
+	Fri, 18 Dec 2026 17:51:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5B1iaQw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C97AF1F000DD;
-	Fri, 18 Dec 2026 13:17:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOsdgQA2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A25771F000DA;
+	Fri, 18 Dec 2026 17:51:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599832;
-	bh=whwHEqeF3TN2o8R9VbN4dH0nH1IuMFc+U931NS3r5tE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z5B1iaQwE9YDtF+znNIs/jP+++nnsKQf8fSBk9YpCwKdSOm6hWGQACXO8O2V+V8Q1
-	 z/kkdbaPhDePVtyo+U24RwoD2Fu+7NPrf0uEcUym2ew7NUvixIszIz92lUSOasiOgv
-	 BnIa3Z2aYirFvL2IeOQKEawTmigzLRFvQJ0Y7jieslncEWzTjvF5VGYZKTiOE0GeBs
-	 akQ/jOjOJEcbhEO5K7pbN5Za5QEDAzUQi8ZdhV0U7LyxQTFwoDnzoI8BYklEadSEFA
-	 6fZoGcu3Q94ljDtmr8+cI+EWxTzN/eeB9Fznu+dYl1SuxCSx9PcgGUvp12ZSPTjhaP
-	 THqQAjN8Fzp0g==
-From: Sasha Levin <sashal@kernel.org>
-To: netdev-bot+sinfo@kernel.org
-Cc: David Heidelberg <david@ixit.cz>,
-	"David S. Miller" <davem@davemloft.net>,
+	s=k20260515; t=1797616302;
+	bh=wQM4T8QRDh3pXaAO1qN28RJlT9JwYbgf9trzDmL0tQw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oOsdgQA2RIZCMlrcTtv10T8zJQwj38smtPGvoIeg4YMEweZoIIEFWDJevDooKcl62
+	 C3kxpEosGMDzETYjlGmYgJeNsmPwaqHbq+507kfXkEdHAd/1Adf7aUKfSpJm6AW75M
+	 pQfArCiF12/txwwrDGfERpBV5/1dNetv/xLesEFQVFfpzt5gCjlWMUKoa87uI+KXTY
+	 +yUmFtpU5CB7h8xoPCvyS1KPpv0sACHGpu3G8/HI2APwJjpW2yVmqWq62nFh3X/kiJ
+	 uRE1tfIqh5yT/PGb+icwZs+Kqgv3kGVMsKvYsS4wlMQxWKVESbHg78EYqwVgQ1wcC/
+	 I5ojCnBONay6A==
+Date: Fri, 18 Dec 2026 09:51:42 -0800
+From: Kees Cook <kees@kernel.org>
+To: Christian Sagstetter <christian.sagstetter@gmail.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	oe-linux-nfc@lists.linux.dev,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH] nfc: hci: report driver failures to the NFC core from a work item
-Date: Fri, 18 Dec 2026 08:17:10 -0500
-Message-ID: <20261218131710.2916076-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179743666093.3294.674769071646320656@kernel.org>
-References: <20261216155355.896552-1-sashal@kernel.org> <179743666093.3294.674769071646320656@kernel.org>
+	Simon Horman <horms@kernel.org>, David Heidelberg <david@ixit.cz>,
+	oe-linux-nfc@lists.linux.dev, linux-hardening@vger.kernel.org
+Subject: Re: [RFC net-next 0/3] net: Typed access to linear skb data
+Message-ID: <1797527797.ba561d51f620b906@kernel.org>
+References: <20261217171114.1457818-1-christian.sagstetter@gmail.com>
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -65,16 +60,36 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217171114.1457818-1-christian.sagstetter@gmail.com>
 
-On Wed, Dec 16, 2026 at 03:57:40PM +0000, netdev-bot+sinfo@kernel.org wrote:
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime).
+On Thu, Dec 17, 2026 at 05:11:11PM +0000, Christian Sagstetter wrote:
+> Is the typed wrapper useful to netdev and NFC maintainers, or would
+> you prefer to see skb_pointer_if_linear(skb, 0, sizeof(*ntf)) at each
+> call site?
 
-It wasn't triggered at runtime. slockdep, a static lock-order checker,
-flagged the inversion between msg_tx_mutex and the nfc device lock.
-Lockdep can't report it since the device lock isn't validated.
+Thanks for picking this up! To me, the type is the point of it: nobody
+can check the size of one struct and then cast to another, and there's no
+pointer to use before the check.
+
+And people keep running into this. An LLM went through linux-next, and
+found 53 patches from the last year that add a missing length check ahead
+of a cast of skb->data: 29 in mt76, 14 in Bluetooth, 3 in NCI, and 7 in
+other wireless drivers. For example:
+
+  60ec1b9e43c9 ("wifi: mt76: mt7915: validate MCU response lengths")
+  23882b828c3c ("Bluetooth: RFCOMM: validate skb length in MCC handlers")
+  76dcee15afd0 ("nfc: nci: Validate skb length in nci_core_conn_create_rsp_packet()")
+
+Some 20 of them also pull the header, so could you add a typed
+skb_pull_data() as well? Bluetooth would be a good first user of that.
+
+Jakub liked the idea when it came up in 2022[1].
+
+-Kees
+
+[1] https://github.com/KSPP/linux/issues/140#issuecomment-1258853861
 
 -- 
-Thanks,
-Sasha
+Kees Cook
