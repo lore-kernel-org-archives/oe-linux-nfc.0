@@ -1,105 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625207;
-	b=uazwzoGEsU5tGHpGSQQQA2l/EqK/iOy7pnhoaSYhj7eDbKVfXs9KcvfIh2bKJaaDGb2p
-	 XK8kje/88EcLubiA65yoj6r645VWOeEN9iinKU3YcqJFcAtj9jzsTjd7djyhrGnHHMbvL
-	 sBP4yXm227bQyn7JZwMRnqgfJwDHqyedLFVafHG7gr82TJae5olQ1QQ0572ekEWrStAJN
-	 FURbA9P7go5HT+cjdtvB2yT+Pqy1R/AWHiXk70SPO7daM5Z0XD80q+1/pEav+QLi3k++B
-	 vtkdF6PWcuVxQpRA02mZeC6NUHXajR8N7TXpWb6TrDqaYQbU4TsyiHDGHX9fh9kqxOw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625207;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797627421;
+	b=HlIUfsF6Um5yXDM14GU9hTjAS6e4ehrLLW1tNKsdfGdoI2UWtz7eUvkCIn4kkYfTFD7a
+	 Ss/RjqO5oj9k327PUl556RoM1wszYK8gWfg+zfmoM9PWGc1B2AAinA71DLDLQcjlPQLR8
+	 8TdIyr3q4anwweY0a72v14D6pNShCNFgWbLypbqe3t6rbIEfAw0gYNKcDfF9tQ0IJ2X3N
+	 OWftm+rRrPV1/X1P2+tWab5D33v4/X5dgmszQRaK20ZoM1dutXh5yguYu7G09s+EtEw1m
+	 nRtM52cvBc3qslNn8K79e6jR1c9mTQJob3VrHeBdn+UkDrly4vVUk1aLqhH9jRvGiHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627421;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Nv7ZQNBK3Xm4vivkz7tbIr1WSSAKBmftSmlsTG1CuW0=;
-	b=FVG3XDaJLn2nlIPyseNKfEnzqtH45ztlLLzvMQKG1M5SRbkTwlBO932VGGD7YOOXNLOY
-	 L5+vnesFZ0YSbinAzOZqrA0qRbuOE3AWySMqeK37NW8GnrhWr4iAHAz6Vo9LHry+G0oiV
-	 VDeKvVQGw0B6XICMtRncDABAs71z1SwO351LMqJ+4IWZAQ6kORMpUwES+SFWQufASNFxw
-	 TIOV7wlVUL4FcOHM2lT/U1QOlw1weQS+AIJpdJ1LYVHVjrYZGczZZ+nI8uWAHXn9ZAhoQ
-	 jIZUBy3fvGBOI8rp/WMQjM9wkvfJoaAX01U51doln3IQuqk9imdw55soBqHrR+JINpg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=IMTfN8/Gz6BQQ9Hqb3acwl8r3kyGaIgGmhlT/Y2S+SA=;
+	b=KPKIfECGfIhhW67yXEdHiyLQPnjkCZ9vJFhsGhbgHLqnqFz9yG0Pob1Lhknxq3hF2r9r
+	 lHSCfrjQ/6ny1qG5vvulZ38kSsxj9bqFD16K2nm48PcOuScqpHAC9zeRdW2sjdC7IJ2iQ
+	 8LE/1i1R9/T/FHbVwGMqFAY7FBgfEeM8pWQC7yvBy64dhL63Um8wz0vU6tgqRpcAhPKpR
+	 NS3QJj/5WkGm1+LJXFr8ssPVk//nutFSyx3TEf/EHLU2cDXqdNVeVIiDDhUIxMwy18jSF
+	 kuAnEwJLe+4hPconokj66/wfXLXAj66lN+eLrwhjA/StztZP5wHg8NJUj3goZCpBVOw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="y/QRgJ17";
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VpTcc56+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E337606A332
-	for <oe-linux-nfc@lists.linux.dev>; Fri, 18 Dec 2026 20:20:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E337606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD79606A32F
+	for <oe-linux-nfc@lists.linux.dev>; Fri, 18 Dec 2026 20:57:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AD79606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y/QRgJ17
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1161622f8f.2
-        for <oe-linux-nfc@lists.linux.dev>; Fri, 18 Dec 2026 12:20:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VpTcc56+
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-680b930cf8aso2271114d50.1
+        for <oe-linux-nfc@lists.linux.dev>; Fri, 18 Dec 2026 12:57:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797627420; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nk/jSw6J69MPeAZZoac46OtEhz9yY4iMFK50lhMqcdC/feopoO/rbx4OarUw/bp6Ec
+         njGIw+zWdlIQsuZoqv1nNr+5UTTfol50PMR8AAc+A0zLiFD0dswHxNLjyDiQz2GYONsc
+         JB3bAMJmGPUSoCi3XQAGFZuMol8vx5WVEG66Dy4vRq4T0qDo1obRxycfLRbCrZ9sS7qs
+         86o6uqDxdTBZwg/woHdpZfGo0oQEKUTP1HxSuS5u/9zcoJW2ejxftAkwVZhwe7ePhrVb
+         xUnbAP/+VrDRWQ1eAy6kNj2AWLSmZ+IpO2h3Pa06EpXiFWldH3X3wNszCjctytPIJFyg
+         poNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=IMTfN8/Gz6BQQ9Hqb3acwl8r3kyGaIgGmhlT/Y2S+SA=;
+        fh=rCs32eiLO/va/KXyns2Dm+ClvO+/FBYfDn9oymaFXt8=;
+        b=XrdSV/3hsfrIxTGDBntdEh916irEpj41OFWsMBXIrAQ0Ridd/FvzXmaE1ZSuvsMG+V
+         M2LSD1iJlYb/qDjxmOZ7FuTcxlKwguPaqr7Lf/OYQtckeqPB9H+UyqQQmPxgmOV1Kr5p
+         5DhpebUOY0negJNE5mpE87o+zyKUlEhYWAvvlU1d/Xj9LzX4DVvDvsnnxVkKFuQIqhTE
+         ZbrVrvpjmX/cqFfGt5kNuUnuITlR4B/SbImgW9TAYKPYSnHq5Lx4sDKyy0LM2nDa1nuy
+         5kRABwcydajsK9yPo43NAGxkdi6NnTZ32OIvmdHmP5Yp4Ubpa6owpQcImaLnIzr611GG
+         +YdA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797625205; x=1798230005; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Nv7ZQNBK3Xm4vivkz7tbIr1WSSAKBmftSmlsTG1CuW0=;
-        b=y/QRgJ17PDYmYjPvH+lYXuzOalw2wzSmdvkX8QxdCgrH+1B1YxST9J9kh8ZQf7NWeX
-         CHfL/sDKjBJPVTa6XUScTtlGfzHwt+WE5DYKy+AWeHwmej8dExJEbBSMk+b/VZDbw98L
-         hvis0NcEKpgxXP8/grA96w7TNIbY1+hEm4Mz9rE5a2MMkkklDkG4xeJONyFiomxNqsb2
-         4qQc8iS+LLZgTJ1nw/fLbMnwihHRTy7M1peeNuJ1Nm692o8D0gLBTMJS/U8WZXdCafUD
-         1+RHMcGo4v3tu9Q+jbCTiPQzfFs/nr4qF3fsajzTKotybV0vIJWjnH/O6tnWDEq5yQwK
-         D3Xw==
+        d=gmail.com; s=20260707; t=1797627420; x=1798232220; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IMTfN8/Gz6BQQ9Hqb3acwl8r3kyGaIgGmhlT/Y2S+SA=;
+        b=VpTcc56+gEl5uBBTJjQXgCJ9TJIz1yQPL4kOJeNjtJtOe2Qb+9DmM2LXK4zMLHLZt2
+         geb5FR1WafQCfnIFTFZ70Wc9wmdnLW13dkW1awxBxTZFoYQm2n8JA0PKRz8B4Z8ghage
+         gk/AqvjGYdIFOq6F5TNr7V66SCvRdNX8dKf9VYcdLXcIwHpugD021ccy4Ok4evCP97D5
+         b9Xn3MDIID8MmyJ1fJXYmPQR/YCuNkxteZkTZE8PwzVsr4XSh+Tuce4DgVd9NzTHwTHb
+         xm8p/4kyv7avsMl6hfyrSuI0SZXfO6womSr2LEDt9WrVkij2AqLQ6sreCFGuADTMM/fa
+         shFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797625205; x=1798230005;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Nv7ZQNBK3Xm4vivkz7tbIr1WSSAKBmftSmlsTG1CuW0=;
-        b=qB/5tlVTwL77YuUNXq5yGS9R++X+hVBzosbkVvu4L4Gq+XjclXJcYEUvIXjRYF3HVL
-         9+vYQrVCkbAXOD3UEKuVHUpPNKAe/pmHS2JQ8/DEd2jpgaayGSoGeV0aBjTo8ykInv6k
-         ZqZtJ9CZmq1Lf2a0FmBtm1eeg0kWTrfsKDEMCGFAOm1uq7SIyaPXA291XhhorUgt1h3C
-         9SzfyaTLAuOL0wer66++hGyJPr3Y0Xy0wL1FyWHmraLZlS1NYVQYXkuYDs7pHWFKGn/L
-         EuTzHOlwFOBp1zQH5ugfeCanYZeV9pYaSrwNxtPF7OV9Cwb0hZW7y5pxx576WKcjOmmo
-         sFcg==
-X-Forwarded-Encrypted: i=1; AL+hErG++DDXgEiMyBGAgD2tk6FfI8YzNC0duyc0/15AqXETi9wE+4F5vToLCTfo20yGrnhVQtVloEajVeAyvxg=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGigCzKlIWuCh447iJzDYzLQm2h2N3ngVcpfDLAB5Pdaxg/tusJ
-	6bk+iTIYeREX3wcCyB5z9oQWk4ZBdDxD74SE4niF9X7vKeR+nL7+1tbf
-X-Gm-Gg: AZFdTZcAgfV4nTD9iozVxhCbP7oqf2TWmqaacqK05X/gcWQIThSzfg/Jl3+Li5zZYBR
-	cUeRdkn9WczuuRy4De1CIjAIXJpC4188WaFc2EOpfxyphqxERHQJTQPs8ZI3uermstjr4wQ94Nw
-	bBLgyPCTD1bH61t3MGgkcKrsUeuq7Q4FjoCzVdWvGRagVW3dcAGz4HXtXIC3Kol2/3qRYMA0Ubk
-	06Obh7HJkt5vVKJLKUVbJU3JXZkUusTZqm1YJc1YayEj6xQ18DgJ8Fcveqs6nWtuTRGoZr0AxoU
-	f2fnzCJbBnsQ6mGp3FTdcNmhlwoakV8gD0GJxIPd2k05iQ3p3DhQhGyOGXgXpXZA8NTcfrowOfJ
-	EgcMxcSk4yrbg3MwPgyaSlBAINCMrSKOg0bMtjDXMF7Ug+lbJ5T+pWWp5V5Fy3hgTAuTyHRtQnr
-	8VZY6q4jLNsu9q0+C+8N4WiWBBnYnA8ArzNDT/fbaLnI0g3LKpNiT/j3VWFQwb0qSdDDK5ZjEqF
-	dRCT0I7bs+tpxrRnSQUD6dW6RJhhWXJrzZLyYuWg3akbQt2rRn45x7J6jvJ2p5CLITVANdOsgSD
-	QNyo3lhzRrtanS23Ir5HDr1lGGkLB09Iev+nH0bxZE36s7SwH768Fr6By8Kximi1FICryKtsJq7
-	awncAtRNYKK8YBzy6
-X-Received: by 2002:a05:6000:310a:b0:4e1:934c:e029 with SMTP id ffacd0b85a97d-4ec1de5bea1mr12203232f8f.30.1797625204491;
-        Fri, 18 Dec 2026 12:20:04 -0800 (PST)
-Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb639015a1sm16844001f8f.25.2026.12.18.12.20.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 12:20:04 -0800 (PST)
-From: Christian Sagstetter <christian.sagstetter@gmail.com>
-To: netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	David Heidelberg <david@ixit.cz>,
-	oe-linux-nfc@lists.linux.dev,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	linux-bluetooth@vger.kernel.org,
-	Kees Cook <kees@kernel.org>,
-	linux-hardening@vger.kernel.org
-Subject: [RFC net-next v2 5/5] Bluetooth: hci_core: Use skb_pull_linear_obj() for data headers
-Date: Fri, 18 Dec 2026 20:19:27 +0000
-Message-ID: <20261218201927.1956829-6-christian.sagstetter@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218201927.1956829-1-christian.sagstetter@gmail.com>
-References: <20261218201927.1956829-1-christian.sagstetter@gmail.com>
+        d=1e100.net; s=20260707; t=1797627420; x=1798232220;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IMTfN8/Gz6BQQ9Hqb3acwl8r3kyGaIgGmhlT/Y2S+SA=;
+        b=gpUMF8StlAhFG9R355mPe/rshUEGurxG9NCwPFmhQEavcaIPYHS6L1lNsMElOKC5Kx
+         IaooBEAQuYddtz5UztXjCoPoR28dKZVCHqP8Gw9DNCjD96QKe0O3XS80Oo58F9KsVS9I
+         VHVJZN7jnKiRCB+x7q5Jbq4TYDvQnTPnWa/eQG5lZEcjobIi9PhTSCDYyWJNkP1DVuzG
+         XNa3+heiSjFsygT/ZaOQxMhNCs00ks9MlUJqdjuFkyvPzY02UmMgU7L9Z1PEWpO4EvdX
+         ZcGtSLim4m3VUiy6QHIKLbP7Dcs6S9iJwK0A+nJky8kNwCRCSYT/+31N9GwJRctPVWn+
+         g48g==
+X-Forwarded-Encrypted: i=1; AL+hErGAd5He8PruF+rqnETYHpXM/5Kzepx9EBeXRnSuCLfJWKDtDdPYtzHSpRyN+w2RXrfHsdOApWNCkkt15Bg=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEnT7mh2Gq4GtJDTat745HyvLH2KV5Ol0aYtBAyYWdPGyOy5pDU
+	j6GdMCTZZvg38JuB5+x/tMsV9J2k8IY9tZefVnpgjKNlVc9Q5l+BLkvAHZFFxL1uVwB2Oy5MgRA
+	DFVYvLO+FM3BeXb//nCrnV8KELRiOKRY=
+X-Gm-Gg: AZFdTZermkgcVHZM8vkXUrP59Jo7WRJ3Ic1d5HQ/6NlCpaCvBS2aTCRWIf+Vy4+MxSk
+	laZEwRj4OXPJvgb41InhETC4mZjItQ8vASkSV+XV1pe0vnJwokMZU3yLvgcjDUjKZK/gNrf7Wu+
+	wU4vv96kT++Dn2eTqJw6EL6KWAVKx51VYOg/rMcG6EDIHa1RXRLqISVTlaFZCBiLP6a8x7XR4ne
+	2t16iEhhMrVu7Wwc5W2lD4tqYqBubh/BHTcnC14tgQQjVtmZWlExxH4ZiPPm+kpq0e9XmiaTTDa
+	tjBKW5MNh1a47LYob6EExpoyvZ67Fn+Ngla59OjxqOO+2sbxt5JEXvIvz9ny7q04HA51yQRxJSp
+	GkEsWbzI0tjhgVPHl/yIFgvHalwSE4YRBZvh+v1KjHEgWVHWOc4gcyuhgeahqGQHi4TO/DjQr58
+	KbouShOiZ3zl0STfcjV6ie1hdtTxwgLShK6J0MMtDXzMJ8kwSuSCoSfX3hTme4Ay5vTxYXEQiBH
+	n2CEw==
+X-Received: by 2002:a05:690e:1189:b0:680:b867:8068 with SMTP id
+ 956f58d0204a3-680cfac53e7mr1941787d50.108.1797627419957; Fri, 18 Dec 2026
+ 12:56:59 -0800 (PST)
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -109,54 +106,105 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261218201927.1956829-1-christian.sagstetter@gmail.com>
+In-Reply-To: <20261218201927.1956829-1-christian.sagstetter@gmail.com>
+From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Date: Fri, 18 Dec 2026 15:56:48 -0500
+X-Gm-Features: Aa3M54rFxAz766GvZ-RbYlEb590jrftBMBrcfC8Nt6OR2sWs7p9f2DSSuOHxemo
+Message-ID: <CABBYNZKz5Y12O2TCSz0EfSTGV9qA0YixbpF+KGxNvL73GMvKeg@mail.gmail.com>
+Subject: Re: [RFC net-next v2 0/5] net: Typed peek and pull of linear skb headers
+To: Christian Sagstetter <christian.sagstetter@gmail.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, David Heidelberg <david@ixit.cz>, 
+	oe-linux-nfc@lists.linux.dev, Marcel Holtmann <marcel@holtmann.org>, 
+	linux-bluetooth@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The ACL, SCO and ISO receive handlers all pass sizeof(*hdr) to
-skb_pull_data() and assign the result to hdr. Use the typed helper
-to couple the size of the pull to the type of the returned pointer.
-Keep the existing handling of short packets in each path.
+Hi,
 
-OpenAI Codex selected these three Bluetooth callers and drafted the
-changes and changelog.
+On Fri, Dec 18, 2026 at 3:19=E2=80=AFPM Christian Sagstetter
+<christian.sagstetter@gmail.com> wrote:
+>
+> Kees suggested adding a typed pull alongside the peek, with Bluetooth
+> as the first user [1]. Both helpers derive the size and pointer type
+> from one expression, as proposed in KSPP #140 [2].
+>
+> The NCI receive path can inspect a notification header with
+>
+>         ntf =3D skb_peek_linear_obj(skb, *ntf);
+>
+> and the Bluetooth HCI receive path can consume a data header with
+>
+>         hdr =3D skb_pull_linear_obj(skb, *hdr);
+>
+> Both return NULL and leave the skb unchanged if the complete object
+> is unavailable in the linear head. A successful pull returns the
+> original address and advances skb->data by sizeof(*hdr).
+>
+> The existing skb_pull_data() takes a byte count and checks skb->len.
+> Patch 1 checks skb_headlen() there so that both the byte-count and
+> typed interfaces enforce the same bound. Is that the right place for
+> the check, and should that change go through net separately?
+>
+> Changes since v1 [4]
+>
+> - Add skb_pull_linear_obj() and use it for Bluetooth ACL, SCO and ISO
+>   headers, as suggested by Kees.
+> - Rename skb_peek_data() to skb_peek_linear_obj() to make the linear
+>   restriction explicit after feedback from Sashiko [3]. Document how
+>   callers can handle split headers.
+> - Check the linear length in skb_pull_data() and extend the KUnit case
+>   to cover the return value and skb state after a pull.
+> - Rebase on net-next db491aea7cb9.
+>
+> All 32 net_core KUnit tests and all eight virtual NCI selftests passed
+> on x86-64 User-Mode Linux. A virtual HCI controller exercised each
+> receive handler with a one-byte-short and an exact-size header. Each
+> handler rejected the short packet and decoded the expected handle
+> from the complete header.
+>
+> With GCC 16.2 on UML, the .text of hci_core.o matched the explicit
+> skb_pull_data(skb, sizeof(*hdr)) calls byte for byte. The same held
+> for ntf.o compared with explicit skb_pointer_if_linear() calls. The
+> comparison covers only the wrappers.
+>
+> The four affected objects built with W=3D1 on x86-64 under both
+> allmodconfig and allyesconfig.
+>
+> I asked OpenAI Codex to extend the KSPP #140 RFC following Kees's
+> review. It drafted the code, tests, documentation, changelogs and
+> cover letter and ran the checks above.
+>
+> [1] https://lore.kernel.org/netdev/1797527797.ba561d51f620b906@kernel.org=
+/
+> [2] https://github.com/KSPP/linux/issues/140
+> [3] https://sashiko.dev/#/patchset/20261217171114.1457818-1-christian.sag=
+stetter%40gmail.com
+> [4] https://lore.kernel.org/netdev/20261217171114.1457818-1-christian.sag=
+stetter@gmail.com/
+>
+> Christian Sagstetter (5):
+>   net: skbuff: Check the linear length in skb_pull_data()
+>   net: skbuff: Add typed helpers to peek and pull linear objects
+>   net: test: Check typed skb access at the linear data boundary
+>   NFC: nci: Use skb_peek_linear_obj() for notification headers
+>   Bluetooth: hci_core: Use skb_pull_linear_obj() for data headers
+>
+>  include/linux/skbuff.h   | 30 +++++++++++++++++++++++++
+>  net/bluetooth/hci_core.c |  6 ++---
+>  net/core/net_test.c      | 47 ++++++++++++++++++++++++++++++++++++++++
+>  net/core/skbuff.c        | 12 +++++-----
+>  net/nfc/nci/ntf.c        | 20 +++++++----------
+>  5 files changed, 94 insertions(+), 21 deletions(-)
+>
+> base-commit: db491aea7cb921dce7a66e8442d50840eca041c9
+> --
+> 2.53.0
 
-Suggested-by: Kees Cook <kees@kernel.org>
-Link: https://lore.kernel.org/netdev/1797527797.ba561d51f620b906@kernel.org/
-Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
----
- net/bluetooth/hci_core.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Looks like there is already something similar sent as an RFC.
 
-diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index 024960e9a..3c5516fdd 100644
---- a/net/bluetooth/hci_core.c
-+++ b/net/bluetooth/hci_core.c
-@@ -4086,7 +4086,7 @@ static void hci_acldata_packet(struct hci_dev *hdev, struct sk_buff *skb)
- 	__u16 handle, flags;
- 	int err;
- 
--	hdr = skb_pull_data(skb, sizeof(*hdr));
-+	hdr = skb_pull_linear_obj(skb, *hdr);
- 	if (!hdr) {
- 		bt_dev_err(hdev, "ACL packet too small");
- 		kfree_skb(skb);
-@@ -4118,7 +4118,7 @@ static void hci_scodata_packet(struct hci_dev *hdev, struct sk_buff *skb)
- 	__u16 handle, flags;
- 	int err;
- 
--	hdr = skb_pull_data(skb, sizeof(*hdr));
-+	hdr = skb_pull_linear_obj(skb, *hdr);
- 	if (!hdr) {
- 		bt_dev_err(hdev, "SCO packet too small");
- 		kfree_skb(skb);
-@@ -4151,7 +4151,7 @@ static void hci_isodata_packet(struct hci_dev *hdev, struct sk_buff *skb)
- 	__u16 handle, flags;
- 	int err;
- 
--	hdr = skb_pull_data(skb, sizeof(*hdr));
-+	hdr = skb_pull_linear_obj(skb, *hdr);
- 	if (!hdr) {
- 		bt_dev_err(hdev, "ISO packet too small");
- 		kfree_skb(skb);
--- 
-2.53.0
-
+--=20
+Luiz Augusto von Dentz
