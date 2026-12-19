@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797665847;
-	b=IkREX4ro7ynR5eo3SY1zOX/yD+5dNgi+IEB+Uhwwh5ROuG3u/YDCEU0aMxt7G0zsU+Ui
-	 C3c2enwtS6CdEvy9Y7yqCOuu4sSg8XKoRreEyNlc820D5YbEr1m+dFEWRsWcOJ5LK2Y14
-	 kPzO1XvJGBgsz7ohvDlVrKWndqa7y0W+Gzegtwt99Em17a5nVHcLSchCA1ghlhs3eTAf+
-	 Gah/up24H2lqVgzqWVNsp3x2nhXmhaM0dhbV/ARuEKdefPp1oJlHBs3PURmJbjSOvrs/Y
-	 snGWo1wb21IALhoAe3CYe2HBbSa4zjrBPyjjUOKXJOYGwuEyzjhVHzoV9p4wqI12xyg==
+	t=1797684969;
+	b=gvEuh/BWdJHpwiHzlpat4A0TmxGNzFWHGoDBoP25r5/YkQ826kLLwj7oGSlugRU5QwQU
+	 babZCI/4mCClCxdqe4SajHTEigbU+H88bnDk285d8O1zfATVkyvTJgBzdtDjQDjM7mny7
+	 a9sdrwIkZpOZG0iSh/zIMSs5lAFJxCuzZevQ6ZHMgldW6e3a5NF7ZEUykxKjBFlwZEErS
+	 IkRzV3wBgwL2KCRUYEDSlzwErOT1vh0P7kWiFuw3MBTsRZ1qMKMSXIHS8j/h0aKTRNiGP
+	 +hJBVkhrgaicua6c+X/n4FeZXml3cTVywm+n4OoIVK51voNMAVMnq/d4vZLTc0hdnVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797665847;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FAX5dYKeljy40XZHZG2TITgcroZa63ImP8t5wX62Ics=;
-	b=174QXsulyD1PujUUz83XsQG8x6Aw3k35jCHN7Rketdtff9lk/Pdtnxg3Sk2uY/XhCDGG
-	 ZQrIXm1aNhsz+bAk0EBVT/QCOasOG7is3rH159ATDWvvagb4DzhLpz14abLCOK52qi2vJ
-	 17jx0hNbSvPT9COTcoHvPF0rTLMebvcjDds++8nmajhqlDYpPGI3aGAxbvQ4laqyw6Yyn
-	 f6x2koHgoVq3C1Be/jIDZ9ltEZjLSIRtc9o31dWHKWzhFJkh7bbA4PkrSVavpsEAlbvzF
-	 7/WEo7k05KzsJej+NCm/VXODsKxKDmkoxI02KLu6YpDRweftjuzcO7tWwBmuZs5pq5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797684969;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=4Olt/Xd9rVdyX4Ox/5igD6hryr2LzdygpLy+b+ipZ9s=;
+	b=5g/tVz1yMxtKglqNMz86IF9nql8XmGlutW9OYtRMTuWv/gVMmt+JA0SrfmZzgAggus8B
+	 ZVHPR9lENYuiJ+5YruOwSsOYh4EzZ8xFEhxNFmuurf4EfpEU7346CYD2rNfgsXB3vxSxs
+	 TChtHswNbmOieMWers/CLJcRy42Zef2or/l16ySUh13Oj/wTViwhdDQMO86+0zAoLVm52
+	 KCNkcw47Nhz4FCexqIgDf+aLrAIXuMCr4RzQCIAdzdUVCGW4ECrvTMpoJEvMSQ+/8kqZ6
+	 3XpcBalput7z7FVpfWRvVXp9NROhb4RONfraGFjwey8b8lzbS7b8PT14KUnV6PjPWaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y6URpX4i;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="MMFQ/d12";
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6577E606A332
-	for <oe-linux-nfc@lists.linux.dev>; Sat, 19 Dec 2026 07:37:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6577E606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21A9606A32F
+	for <oe-linux-nfc@lists.linux.dev>; Sat, 19 Dec 2026 12:56:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D21A9606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y6URpX4i
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so20657395e9.0
-        for <oe-linux-nfc@lists.linux.dev>; Fri, 18 Dec 2026 23:37:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797665846; x=1798270646; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FAX5dYKeljy40XZHZG2TITgcroZa63ImP8t5wX62Ics=;
-        b=Y6URpX4iP6e36E/kMZM5ivcmM3X7IgM9WeiLn/RuobLvCC+cj2bj38hJ0gyV2gNZLq
-         dJDVX4D1ULob30S6uI93Ddilt+6nlhA9ITWnjSPK5hp2+E1MnAWq4hWYE0OhFEbyZMC4
-         qwcEywuk176NHdBSFpy6236C3bdasZReXujW4CdPxRvMMuk9Oh9jlX3HEoXMV2iFU8+H
-         WbjP1a3Vbz5sDeH5QNcCbN+4eIPRultlUsqIkRiIZ4Eb3DrzJM4OyzhTgPhIsXdH4VoP
-         kslpa0VBtIHhbG4wgSWKzGkyga5n/l8L0L/ToXJTi2ZzyEe1FNetwFbaiAUWZ3S/3acI
-         bsHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797665846; x=1798270646;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FAX5dYKeljy40XZHZG2TITgcroZa63ImP8t5wX62Ics=;
-        b=eWs0qpZY7v0wKBRxb1FmUdaXw28RMK5rjaluPG+WVqG55lkjLgB8Jx+KLstPFZxqd+
-         tPXoi8zTn8enk7HGRXKuNDVy9S2J4qwFuK5qHR3GCqWKlebqyCzxYertxmQ7zHsTF+xP
-         jvs/JXjLBY8vmzXB/oSHR4rHYQL5Nr/hzAqLxw06lQpYe2x+AKYCCTrL2ZcGbWYSytgi
-         8staqj3Q+doMSMDwZ6Qr4pyrChDCVCqpOnpeIVyA+yrFQ8jjmm2HlbLq3gjN/H0HKLqB
-         57A1+xBejMLFXuSa48HSkk6WkcXMwo6QoSuBw9/j2IaOAoCbFXi3L5rZ+YAIyLOZiR4q
-         Dzdw==
-X-Forwarded-Encrypted: i=1; AL+hErF7u9Pdj5S36+r+l0hNOtKloUUgPYv/ZUb0eX2Hrqg3Wz013rtCoL24zuG3ZIUJvUt18PvCrYi4MNNf+RQ=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEwHNWk3wB1wwsH216ys2ZfIecmKeJMs8s7DvlJeo0bWX8i6n5x
-	lGpqq9Mvcbijk4/nZ8UcPYys56Ktw4qZYGphywTIJM0/c/p26uncBU75
-X-Gm-Gg: AZFdTZd4T7RbG1Rkg20GaW9cWhGeJv+kI2ZnK3PeAXtmLLimTi86HVLlohch1coa/5L
-	IiX/ljxgr+FikoUD+T/3goEEk1l/cXgmgxd3cneOuDLqvgjz/LnxaePsDYOMYlHMzCUuwWVIf3r
-	LXTAK+8LHzW2dkTMOVNvHvB362sp4sehnRhYLWj/hge4zwV2AeGj080Fh23CF4Oz7POvFvD96VK
-	HOGpubj/m3LYBn+ByZ5Xl+TrDC9320U5865jyBGccFb+fFmHbkvpMMyd6JsxHarPgpmJj+XgcbM
-	qAZN/3Y3AaxhHKyH7zcB03QhV8/ChNH70a5mz2DZx7m/HaEjr1syROy3oO9O9LRUR9Krwg5gowf
-	iERzB0G3VFWP00oABfaEsFgzvz+RtIhH+knl5nNl0e5qWpnF+J3RmSa0coLrBvGR72NUqAeiLoU
-	0ZTWhQUQSM0772Edz7rmY5qCC12m37795HImvesbSyuGrOOiccLBf2p3XuElnKioyVkmQkuj0+l
-	lvdVyvbs2Pz+gsWDTz72p89GtM3OzZFBn6eflVkfeYU+pX2zOTfkjNPB4JlW1VO/vNGLtE5ogVi
-	hVtjUlLaGkrca5IUh4tRtJK/rttu8IJArP6tE/uYGXo6YP94Xsv7M0uE939i4plT+d+36y6EFCK
-	5xRZk5o9GdNW91age
-X-Received: by 2002:a05:600d:82f1:b0:4bb:6814:7391 with SMTP id 5b1f17b1804b1-4bdb28ca311mr9993945e9.25.1797665845596;
-        Fri, 18 Dec 2026 23:37:25 -0800 (PST)
-Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm49335465e9.13.2026.12.18.23.37.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 23:37:25 -0800 (PST)
-From: Christian Sagstetter <christian.sagstetter@gmail.com>
-To: netdev@vger.kernel.org
-Cc: linux-bluetooth@vger.kernel.org,
-	oe-linux-nfc@lists.linux.dev,
-	linux-hardening@vger.kernel.org
-Subject: Re: [RFC net-next v2 0/5] net: Typed peek and pull of linear skb headers
-Date: Sat, 19 Dec 2026 07:37:03 +0000
-Message-ID: <20261219073703.2066053-1-christian.sagstetter@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CABBYNZKz5Y12O2TCSz0EfSTGV9qA0YixbpF+KGxNvL73GMvKeg@mail.gmail.com>
-References: <20261218201927.1956829-1-christian.sagstetter@gmail.com> <CABBYNZKz5Y12O2TCSz0EfSTGV9qA0YixbpF+KGxNvL73GMvKeg@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=MMFQ/d12
+Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id A88D15340309;
+	Sat, 19 Dec 2026 13:56:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1797684960;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=4Olt/Xd9rVdyX4Ox/5igD6hryr2LzdygpLy+b+ipZ9s=;
+	b=MMFQ/d12vzafLFTvxDhHqqQeiylBC4tXCsrSTn6DWE41iTtSEhcXlNurflq4jkxxOV12W3
+	hzvq4C37bs2pxrkLQLC+9ahjCgsivGiY25b8az/7SgIO8p+JE9mFux0PZIj9cjoUuJx+bZ
+	c+gsKvmPMfgERol736/DjcE/biF9P+8=
+Message-ID: <814654ec-9c29-4023-9dd4-0415c2f8802c@ixit.cz>
+Date: Sat, 19 Dec 2026 13:56:00 +0100
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -100,31 +60,133 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 5/6] nfc: s3fwrn5: support the S3NRN4V variant
+To: Adil Tepe <tadilhusrev@gmail.com>,
+ Jorijn van der Graaf <jorijnvdgraaf@catcrafts.net>,
+ Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ netdev@vger.kernel.org, oe-linux-nfc@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20260811220135.472380-1-jorijnvdgraaf@catcrafts.net>
+ <20260811220135.472380-6-jorijnvdgraaf@catcrafts.net>
+ <20261116062542.275485-1-adil.tepe@basarsoft.com.tr>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261116062542.275485-1-adil.tepe@basarsoft.com.tr>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Resending to the lists in plain text. The original reply went to the
-individual recipients with an HTML part that the lists rejected.
+On 16/11/2026 07:25, Adil Tepe wrote:
+> From: Adil Hüsrev Tepe <tadilhusrev@gmail.com>
+> 
+> Hi Jorijn,
+> 
+> I tested this series on a Samsung Galaxy XCover5 (Exynos850), which has
+> an S3NRN4V wired to the same lines, so I could exercise the new variant
+> path with real hardware and a tag. Patches 1-4 are fine here (separate
+> mail). On this patch I hit a hardware-dependent problem with the fixed
+> clock-speed byte.
+> 
+>> +/* S3NRN4V single-byte FW_CFG payload; 0x11 selects the 19.2 MHz reference. */
+>> +#define NCI_PROP_FW_CFG_CLK_SPEED	0x11
+> [...]
+>> +int s3fwrn5_nci_clk_cfg(struct s3fwrn5_info *info)
+>> +{
+>> +	u8 clk_speed = NCI_PROP_FW_CFG_CLK_SPEED;
+>> +
+>> +	return nci_prop_cmd(info->ndev, NCI_PROP_FW_CFG, 1, &clk_speed);
+>> +}
+> 
+> The XCover5 feeds the S3NRN4V a 26 MHz reference (PMU CLKOUT0 -> TCXO),
+> not 19.2 MHz. With the byte hardcoded to 0x11 the chip ACKs FW_CFG with
+> status 0 -- there is no "failed to configure the reference clock" error --
+> but the RF front end is then off-frequency and the reader never sees a
+> tag. The failure is completely invisible to host-side polling; only a
+> physical tag exposes it.
+> 
+> A/B on the XCover5, same tag held on the antenna, 12 s initiator poll per
+> run (NFC_EVENT_TARGETS_FOUND over the netlink 'events' group):
+> 
+>    FW_CFG 0x11 (19.2 MHz, this patch as posted) : no target in 12 s
+>    FW_CFG 0x12 (26 MHz, only that byte changed)  : TARGETS_FOUND in ~0.1 s,
+>                                                    ISO14443-A, proto 0x10
+> 
+> So the single byte is purely board-dependent: 0x11 is correct for a
+> 19.2 MHz part like the FP6, 0x12 for a 26 MHz board like this one, and a
+> hardcoded value breaks whichever board it does not match.
+> 
+> The driver already holds the reference clock (phy->clk, "failed to get
+> clock" in this same patch), so the byte can be derived instead of fixed.
+> Something like:
+> 
+> 	unsigned long rate = info->phy ? clk_get_rate(phy->clk) : 0;
+> 	u8 clk_speed;
+> 
+> 	switch (rate) {
+> 	case 19200000: clk_speed = 0x11; break;
+> 	case 26000000: clk_speed = 0x12; break;
+> 	default:
+> 		/* keep the posted default when the rate is unknown */
+> 		clk_speed = 0x11;
+> 		break;
+> 	}
+> 
+> (exact plumbing of the clk handle into s3fwrn5_nci_clk_cfg() is yours to
+> decide; the point is the value must follow clk_get_rate(), not a #define).
+> 
+Hello Jorijn,
 
-On Fri, Dec 18, 2026 at 03:56:48PM -0500, Luiz Augusto von Dentz wrote:
-> Looks like there is already something similar sent as an RFC.
+Could you please incorporate these changes?
 
-Thanks, Luiz. I found Jishnav's RFC [1]. Both series check
-skb_headlen() in skb_pull_data() and convert the same ACL, SCO and
-ISO receive handlers.
+Won't make it into 7.5, but it would be nice to have time to test for 7.6.
 
-Jishnav, would you like to take the shared helpers and Bluetooth
-changes forward? I can follow up with the NFC conversions once we
-settle on the interface. Three of the four NCI handlers can use a
-const pointer directly. The interface error handler also writes the
-masked connection ID back into the packet.
-
-Both test patches use alloc_skb_with_frags_test_tail() as context.
-That function is missing from bluetooth-next. Moving my test after
-the IP tunnel flag tests and registering it before
-netmem_ref_test_page made my series apply to both trees.
-
-[1] https://lore.kernel.org/netdev/20261218180609.52-1-deepspace185@gmail.com/
-
-OpenAI Codex compared the series, checked patch application and
-drafted this reply.
+Thank you
+David
