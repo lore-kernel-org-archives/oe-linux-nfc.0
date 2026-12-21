@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797832281;
-	b=QIMx6REJXGOLCzuf5LuE1mcC/a0pDCQQsx6xmkmuCqu2Jn0m+0kNC5jGCDlTY68kHeX5
-	 xONLudH04Iz4T1t4qqH7CkE3ZTzjMOB6A2zFv07I+dRKpNTO/2VjSg2PD0JEAZ79g9M+z
-	 +TZM1N/48UMQDWCt19XQUl6Hbd3Fp80klI8C+0734LoIjZqfZJ2wvY8etKsbWxfkbShFs
-	 DNhcAAPm9uifb5f8MpgP33IHVpKnbUjorffz+Z3cVRACEKQWgYf+YGrYQm7H8Xj+kqtoU
-	 VoENiaVs9YkaPITS10B1OISJ1LdoTv7TQym0YcWTLGeCJNmThKnGdoVpDN2Sl8BXfYA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797832281;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=heQhgZZlZfkTpzSVyVdC8u4Y+uokqciYIQs8hpWtweU=;
-	b=xPovK/w4poYXb7TNOYw3c7RXhKLUHOsQsI99/4icVnKp3wECJKQ+GegQdzXqRTGhYbDE
-	 zLetTzQrxV3QYbJDWYpGmOEQVOz5lN1iom50wgC16boA58hq9gdqoYET6PtKzO56dYT/e
-	 av5A6PYQVF4cQe9SzbWPQ3zTCDkl9zjvxPyrApq6yeEs4ds1acq+vIyISmxuNVKcb197a
-	 NhE8NiwSIg290D7j5FoBmIt4mz71npCD/ubvhyzdbRjHQmHRsaMYcFske2WUO7/FGNTA5
-	 wji/Rx2wuJbaSnJhDCbgGzpr7KFmFEU2yIBdeHA4YucPClXbOKa70FfISDOyyCBKIFw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GnvQ7FtH;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797839412;
+	b=XfqPYJOLkin5PocEnPgDKiPbzdtxUF42CLWxGhJ7QKOPqZU9ujMPuTa/xnkdN2xio/IS
+	 Tnv80t+Iu3peRo8fF0spTjzW2o6F9xx1Z9HjxqHxYpGTrkdpZntSol4I75a1mj5JUct21
+	 oM1K07DyMP6w5o6AE9iSMPa0PPB0wbeNNL3EjbjC/sNFsaRPFt7UTaDZg9VIOThXfxDiG
+	 VH1qWssHEHHnhHBR/i2H+gG2F7nejTx6Myb8JATjIJAhsh+NHbGfgOWNMs3xnaDaL8aSO
+	 gkk74QJmtfUjBPMNmPMe2ui+by6wYksL8Gas9hHGsebcMsrhETx2AMGyJmul6bWKv0g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839412;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0PomlYCYSIsbY8FjkH8gzaOAu1v8Jo3gxzMDG8YKJt0=;
+	b=3DTsn7IdlGuzytwufMXHvyeH1QdNJ5yeOsR4vA2WbPfDz+IAGYIshe5UCeEDbAbix8F9
+	 YYnrmn0YG6rIeaxIqP9tsAO8NgXi2LNai4RbMtT3eosJUcCbNqnhuabKxFMXsQm1+v88h
+	 BULrA/AUUtR1LPpIlmGF7YEU+LveHTmOpsEak+9jSp9wY8rcEQPUTRrrXFFiPw6MMU4p+
+	 huucjog0419dHGWJ+fUHDILbF6HW8ryVtZ7KXvXf/4vQBYms4KFn1Huxm0gjZNu36EoM6
+	 4VjQJAVnesFE1htn8gKp10F97rEBiGF+RbY4drj0G+PjAo5s7jGb4A/7eXyBHMdueiA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVP2PklW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38CF5606A336;
+	Mon, 21 Dec 2026 07:50:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVP2PklW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797839411;
+	b=vOWn8x8lYM5V46HWzZbI9/yaRrfa9elzDfxJ/M+iQC8r+9g8SIWV3ceNbBgWctDRur4d
+	 Uh5ryG7G9UYpmXVYGj/Pav4ngd5jsaUvTCctIY3MFl2Ago7y3MqjbQ7Y4LWdbS68sEcHH
+	 r20oyXY22M4p8o45Y0FqwirDueo15JFm20NZlbMP993cpBHcq4K/6u8EZDDinPlaIk5q4
+	 Yk2q9cjD4J8De8NE3Y7q2lOZfGhg6O2ra5HFBgMaNXTYx3LqZ4+qJEwzx5GAHCBG85nel
+	 6kQ0lkLO4ukEOXOcYbbK2dan72k478loI2jiPEhigFfu1qEFJ+tlKRMiylQOn4S+64Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797839411;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=0PomlYCYSIsbY8FjkH8gzaOAu1v8Jo3gxzMDG8YKJt0=;
+	b=iFZt7BdeEBeOvIAKJKvrtE7ZHZpWm3fcuLC6Q8n96wN7uYotbEfh/+HIc5FFZv0ff9PY
+	 bmu8f4ASb5vWS2hCZU3teDVQ5ls70VZii6AajHNcXoJDQn+3NNg0NerzleiqEz/oDEHjX
+	 NiRq7inbCz/kaXkFWBsWAw18ID/uBWn96Bb8AJKfr/I6zpQU1WSIW2dn4nYOSfvSORYx1
+	 lIssoD+WZH6wVgiFE7ywzsdZHWOweIgJYdzYFtydJZrcOynFNPVc5IGxRtOivDZ3PLTbF
+	 pmGbNauUSPMM7b3jqa6lgxJPACFtMoIFubjb3pKVQxo0mL4dHGW0q0jPnNeMjl+pptA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0CE3606A335
-	for <oe-linux-nfc@lists.linux.dev>; Mon, 21 Dec 2026 05:51:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0CE3606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GnvQ7FtH
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso2778644b3a.0
-        for <oe-linux-nfc@lists.linux.dev>; Sun, 20 Dec 2026 21:51:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797832280; x=1798437080; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=heQhgZZlZfkTpzSVyVdC8u4Y+uokqciYIQs8hpWtweU=;
-        b=GnvQ7FtHUGAbxMh6Q3TohukZTkiVm86LvtJNraW0G0MgrhzW3k1iXG0cOYqkG8Xj8K
-         W/BpnJ1alnumCzMH78+LH1PxVMGnSFX/KEFNI/joUeklRwRU2HbcJPCEtVdw975p1Fxa
-         i3oY2czxR9ezruX9iSSsurPPUydKG/jIY5K0TTUIi44ZuhDkdlLGqbhZP0tgDwkC/wJ5
-         OZdl778ri/UQm/1W5/M10YxfSfUM1Di/GnZllRuRHxcyphk5FuITGFq8NuL/QC/jHsAc
-         +6o8a00LayOpeBcMTMTU54JWCV1w3ISYaBzQJC8YmmmKGksrWgfyngjBOcaxsMHspzEP
-         h35g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797832280; x=1798437080;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=heQhgZZlZfkTpzSVyVdC8u4Y+uokqciYIQs8hpWtweU=;
-        b=SkdMctbdK9YLTvqPpGvn+PzmWwerez/+ZCyGZ74EUcgRBh7cIxMqF1kbNYYNUnNyCa
-         N3/qydAC3wTAwjgGdVDb5DgZFpENRrQuOZDq9GJwwP8W5KOtBZ+8VF8+tB98V7UOb57g
-         tcr9fvjdXTcMJ4eR7MbtL4BHggnf8NZLNY/3tRd3jgMHTi6/LUyfP5lKSuxdIAPtUH+p
-         LvC5O8ZlTPPCnNtRIPJsSNHq6zqbMFxwIy7ZrN9pN/ON+JevkGl6etWiSqn5efCxDmL9
-         dfYZabEGgBNnu2Z+/wD+E1XD66ByYNIo7mCHZegwnEr6pbnretHONU5CMykNyNU+4WiR
-         x/AA==
-X-Forwarded-Encrypted: i=1; AL+hErGcLub8QNhigugxz3JZ0Qi0oF6LhBKgPagHlTgCvC1+3nza44nL1JbZXLW3JrnMXYGtvcdUsGpotFp1X3o=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFoU+KTVe+n6LgNAzS2jae29YdBuUoj026acya62ZT76hsFHRWx
-	VO42IGuP1+Sb2dFzGFyPvZhzzoMbEbU0XthfawTPd7T83RbtTmpu+yFu
-X-Gm-Gg: AZFdTZfUn2fllcu9KGSo2KPiTp7dfk9VnqqTxg1RBitcYdkFqxgYn5ujJcWOTKKqhQI
-	g7unTIc/Op6p1MQJy6ZR49nhHIncGcYWhieV4bmW57N+3HjUbU/lgZi4Hiuj9y78RUPPKIqyEzT
-	XI5mt4pcJ0wSjw5So3224ac1seoAtz8oZvSZx1+Zt3LcI1gH0eCXYnsRmWR90J9wSyYKv+u5kJ5
-	s8R5+P93IUPG4kmfS+3GRdauKEYKv0K4pB+e+gYhRlqDbhxEghQsLUkT1Ys+rvj97yYxuno11bn
-	YtzNoXmkpHyxnYdubMIcAlm2FWhz3JZkP1Pccl8298g97t0QDwQavWTGBTkofFfpCnbMFjDFilN
-	yCdgC7KWCxL6PAlsR1Cp04JK0OylvTKKyKaEPd3HChQMH/6LfII3EfBFArlYSuSIxtt1uh+2zIs
-	K7klQAjTKI1ZY2//vvqPhKaRG7FQHkDZrII9I1mfNVLEoja/ozQ/fO8RfeybUTJsmmBCilbeEcN
-	WdDXW9JJjU/V8KpsYGx57LQI5EpT7lDeWCEEWe57fVhNolYdNtytJ6rmiv7Qba7lZ92rZmmS6qV
-	ZPfwt00BmezDzRbAo77UIhwckoLluTelayx8zHVtlWdnkNOogcCw3S5EnWU=
-X-Received: by 2002:a17:90a:d2c7:b0:3b9:497c:9dc7 with SMTP id 98e67ed59e1d1-3b9b5ef8c1cmr4046418a91.0.1797832279500;
-        Sun, 20 Dec 2026 21:51:19 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm3997877a91.1.2026.12.20.21.51.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 21:51:19 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: David Heidelberg <david@ixit.cz>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Ilan Elias <ilane@ti.com>,
-	oe-linux-nfc@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH net] nfc: nci: avoid flushing rx_wq under device_lock() in nci_dev_down()
-Date: Mon, 21 Dec 2026 13:51:09 +0800
-Message-Id: <20261221055109.1866352-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 4FEEF1F000D9;
+	Mon, 21 Dec 2026 07:50:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797839411;
+	bh=0PomlYCYSIsbY8FjkH8gzaOAu1v8Jo3gxzMDG8YKJt0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=oVP2PklWoQEtjIabt+/RwiwDySc7P+WisAEAr8R1LvB9Z0hdl56HnXD0JthrRxfe6
+	 yT13vYGZ6HabawbQc1uvha2WvaEhpNjpG2SsFPYr3dTMVu+9HkGsLN0CfAtklgc9GV
+	 xnVrkHatst7lYSzg97hSPynwX0FkdV6vGYQRsw0/edOp5IF4NHDwO79Lshbglu6u68
+	 Py9FjQ+OUMnK4/j7RSZlF/dOwyNzKkjhduCfZl2wOBkDCA9c2LSFK9+QdyXECLQF2j
+	 5DaVS43CUHUmoCuXzz0U1qGmNetcjuyF5DWJgZKPktBOum+z5SFZILU0rdBkU6OwUt
+	 Cc5Q5NnJHERnA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D96825602C;
+	Mon, 21 Dec 2026 07:50:10 +0000 (UTC)
+From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
+Date: Mon, 21 Dec 2026 07:50:04 +0000
+Subject: [PATCH v2] nfc: nxp-nci: i2c: Don't treat an interrupt in cold
+ mode as a fault
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -104,102 +83,103 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-b4-nxp-nci-cold-fault-v2-1-017a4c58a2f1@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WPwQ6CMBBEf4X07KqthKIn/8NwaMtW1pCWtEAwh
+ H+3Re/e9m1mZ2dWFjEQRnYrVhZwpkjeJRCHgplOuScCtYmZOIuKcyFAl+CWAZwhML5vwaqpH0H
+ W1uJVSqlVxdLtENDSsvs+mi/HSb/QjNksK7SKCDooZ7q8ynhyuIzw+3TOoo7i6MN7TzfzbPYvy
+ MyBp7GVdWnkxVi8o0sVj+RZs23bBzZzTGrwAAAA
+X-Change-ID: 20261122-b4-nxp-nci-cold-fault-78ffe9777ba6
+To: David Heidelberg <david@ixit.cz>
+Cc: oe-linux-nfc@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Cl=C3=A9ment_Perrochaud?= <clement.perrochaud@nxp.com>, 
+ Samuel Ortiz <sameo@linux.intel.com>, Lefteris Iliadis <me@lefteros.com>, 
+ Erik Peterson <emcp@enser.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839410; l=2865;
+ i=emcp@enser.io; s=ultron; h=from:subject:message-id;
+ bh=9s6eV7K9mUBGYy3P00XyIvZ9ZB1C8ecIVKS/t6TPo3k=;
+ b=kGQ1YJjwRAgBqt1zqcz/WqN/a9+OpfUkDsV75bqnLJMeH168bEKssUtcFxvAZw2Nx4LqbiLt+
+ 6hAQziQtavQD0Mx23Y1BGbjJhhERGCr3ZWgo6p0rAf+8jn5gPd133mZ
+X-Developer-Key: i=emcp@enser.io; a=ed25519;
+ pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
+X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
+X-Original-From: Erik Peterson <emcp@enser.io>
+Reply-To: emcp@enser.io
+Content-Transfer-Encoding: 7bit
 
-Commit 4527025d440c ("nfc: nci: fix circular locking dependency in
-nci_close_device") moved flush_workqueue(ndev->rx_wq) outside
-ndev->req_lock in nci_close_device(), but nfc_dev_down() ->
-nci_dev_down() still calls nci_close_device() while holding
-device_lock(&dev->dev). Meanwhile, nci_rx_work() processes notification
-frames via nci_ntf_packet() -> nfc_targets_found() / nfc_tm_activated(),
-which acquire device_lock(&dev->dev), deadlocking with
-flush_workqueue(ndev->rx_wq). Because device->mutex uses
-lockdep_set_novalidate_class(), lockdep does not report it and both
-tasks hang in state D:
+From: Erik Peterson <emcp@enser.io>
 
-  sysrq: Show Blocked State
-  task:kworker/u8:3    state:D
-  Workqueue: nfc0_nci_rx_wq nci_rx_work [nci]
-   __mutex_lock+0x77b/0x1090
-   nfc_targets_found+0x4d/0xe0 [nfc]
-   nci_ntf_packet+0x763/0x11b0 [nci]
-   nci_rx_work+0xf1/0x140 [nci]
+On a OnePlus 6T (PN553) the NFC controller powers up once after boot
+and never again. Each power-down logs a read error, and every later
+power-up times out:
 
-  task:repro           state:D
-   __flush_workqueue+0x167/0x4d0
-   nci_close_device+0x19e/0x210 [nci]
-   nfc_dev_down+0x57/0x90 [nfc]
-   nfc_genl_dev_down+0x2b/0x50 [nfc]
+  nxp-nci_i2c 3-0028: NFC: Read failed with error -121
+  nci: __nci_request: wait_for_completion_interruptible_timeout failed 0
 
-Move flush_workqueue(ndev->rx_wq) from nci_close_device() to
-nci_unregister_device() (outside device_lock() and before destroying
-cmd_wq). In nci_close_device(), purge ndev->rx_q after clearing NCI_INIT
-so frames received during the reset phase are dropped instead of being
-processed after nci_close_device() returns, and guard nfc_tm_activated()
-with dev->dev_up and dev->shutting_down so any already-dequeued
-notification completing after nfc_dev_down() releases device_lock() is
-ignored.
+nxp_nci_close() holds info_lock while it drops EN and sets the mode to
+COLD, and the IRQ thread takes the same lock, so an interrupt raised as
+the controller goes into reset is handled after close() returns, in
+COLD mode. There the IRQ thread sets r = -EREMOTEIO and records it in
+hard_fault. set_mode() clears hard_fault only on the way into COLD,
+which has already happened, so the next power-up starts with the fault
+set: nxp_nci_i2c_write() returns it for CORE_RESET without touching the
+bus, and the request times out.
 
-Found by static analysis and reproduced on Linux 7.4-rc7 in QEMU with
-virtual_ncidev (not tested on physical NFC hardware).
+The controller has nothing to send while it is held in reset, so ignore
+an interrupt taken in COLD mode instead of recording a fault.
 
-Fixes: 6a2968aaf50c ("NFC: basic NCI protocol implementation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+Tested on the OnePlus 6T on v7.4-rc3: five NFC_CMD_DEV_UP and
+DEV_DOWN cycles over netlink all succeed, with no read errors. Without
+the patch, every power-up after the first times out.
+
+The code and this changelog were prepared with the help of an AI coding
+assistant. The submitter has reviewed both and takes responsibility for
+them.
+
+Fixes: 6be88670fc59 ("NFC: nxp-nci_i2c: Add I2C support to NXP NCI driver")
+Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
- net/nfc/core.c     | 5 +++++
- net/nfc/nci/core.c | 7 ++++---
- 2 files changed, 9 insertions(+), 3 deletions(-)
+Changes in v2:
+- Drop the set_mode() hunk: entering COLD already clears hard_fault and every path into
+  NCI or FW mode starts from COLD, so it changed nothing
+- New subject
+- Sent under my real name; v1 went out as EMCP333 (David)
+- Link to v1: https://lore.kernel.org/r/20261122-b4-nxp-nci-cold-fault-v1-1-fad784c73cfe@enser.io
 
-diff --git a/net/nfc/core.c b/net/nfc/core.c
-index f521669..cbc1b80 100644
---- a/net/nfc/core.c
-+++ b/net/nfc/core.c
-@@ -670,6 +670,11 @@ int nfc_tm_activated(struct nfc_dev *dev, u32 protocol, u8 comm_mode,
+Lefteris Iliadis posted the same change on 2026-12-13, after v1 of this
+patch: https://lore.kernel.org/r/20261213071714.2125638-1-me@lefteros.com
+Either version fixes the latched fault; I am happy with whichever the
+maintainers prefer.
+---
+ drivers/nfc/nxp-nci/i2c.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/nfc/nxp-nci/i2c.c b/drivers/nfc/nxp-nci/i2c.c
+index 9eec67c10934..2e6516004501 100644
+--- a/drivers/nfc/nxp-nci/i2c.c
++++ b/drivers/nfc/nxp-nci/i2c.c
+@@ -222,8 +222,11 @@ static irqreturn_t nxp_nci_i2c_irq_thread_fn(int irq, void *phy_id)
+ 		r = nxp_nci_i2c_fw_read(phy, &skb);
+ 		break;
+ 	case NXP_NCI_MODE_COLD:
+-		r = -EREMOTEIO;
+-		break;
++		/*
++		 * The controller is held in reset and has nothing to send.
++		 * Do not record the interrupt seen as EN drops as a fault.
++		 */
++		goto exit_irq_handled;
+ 	}
  
- 	device_lock(&dev->dev);
- 
-+	if (!dev->dev_up || dev->shutting_down) {
-+		rc = -ENODEV;
-+		goto out;
-+	}
-+
- 	dev->polling = false;
- 
- 	if (gb != NULL) {
-diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
-index 73e3a96..08eed90 100644
---- a/net/nfc/nci/core.c
-+++ b/net/nfc/nci/core.c
-@@ -596,6 +596,7 @@ static int nci_close_device(struct nci_dev *ndev)
- 	ndev->ops->close(ndev);
- 
- 	clear_bit(NCI_INIT, &ndev->flags);
-+	skb_queue_purge(&ndev->rx_q);
- 
- 	/* Flush cmd and tx wq */
- 	flush_workqueue(ndev->cmd_wq);
-@@ -612,9 +613,6 @@ static int nci_close_device(struct nci_dev *ndev)
- 
- 	mutex_unlock(&ndev->req_lock);
- 
--	/* rx_work may take req_lock via nci_deactivate_target */
--	flush_workqueue(ndev->rx_wq);
--
- 	return 0;
- }
- 
-@@ -1329,6 +1327,9 @@ void nci_unregister_device(struct nci_dev *ndev)
- 
- 	nci_close_device(ndev);
- 
-+	/* Flush rx_wq outside device_lock() and before destroying cmd_wq */
-+	flush_workqueue(ndev->rx_wq);
-+
- 	destroy_workqueue(ndev->cmd_wq);
- 	destroy_workqueue(ndev->rx_wq);
- 	destroy_workqueue(ndev->tx_wq);
--- 
-2.34.1
+ 	if (r == -EREMOTEIO) {
+
+---
+base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
+change-id: 20261122-b4-nxp-nci-cold-fault-78ffe9777ba6
+
+Best regards,
+--  
+Erik Peterson <emcp@enser.io>
 
 
