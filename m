@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797939210;
-	b=C7QH2gprx7h/iGzn7etP86dWuh186McdhjXKpW88fZx7lgiNldGPub35ehv76AYFaAYy
-	 rqguq3aDCC/VxoKGwve3hmdwexXHPWh+mzq5Vrj/0c1oXu88SuBb1w617CKzM8lfD2nTI
-	 DzHheaD+X4Cx0tb+jzVGsR+h4DQp2lAFAz42WOaaRvkLZNH+okdsty4biN7dL9qtmEhCa
-	 MZZTBf2RvcaNd3zGB/d4518c+KGxVmOngGRjqftb+P9LJwtJwvZXOSge00f3Ijy3iuQmE
-	 UozN4ra2j+HyPLPwag/SzglRxHmdj1uco/XSPAiSQixjwYYcAx7UbX86hPLs/dQZFVQ==
+	t=1798027734;
+	b=I0zqTAFKIQdsLaeGviQuO3Xb37fZvcuy93DAflbhiU7c3W28VIRjvnS2fYaL14N3EhhX
+	 brWZ2JKWL5OulpRLTsC03+QKxGd5mn2NF96ic/JlUTURUcMX54xVaOSMu+eD1m8N7OMAx
+	 PbU50YkX/+OVk/lX2+eyfYuDESibQZ8SkDT1AeL3EVcBrgrBcA/0v/PIHVx71/zAL8PiD
+	 VLocflXj/rWY6OVIeLw91UIxnqlKJWwaYhvYmLNByBUMW1Nz5ck1ddcT/01p5MNhUAz/N
+	 uqhOyE4FkGWQAV0uoh0ubQEY8DmHCZn2YPe47aY5os43lAGR+w7Ue+sJJkZ0Fdnn91A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939210;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MHfTMtK8iZlemNCKOgNdlISce8G6zhCcoohXdEty7B0=;
-	b=WxQGK2rFhrt63z7Ev32KhJa0YlSKi2+h8G/cK/gDZb/Oaa17pRDcrR+djFX96hVQMvRj
-	 bfDbNAmq5RtoP0AnxAtm7M2gWe0Sy50GKetUf/QdxDIqgcXr7pfLOSvXA8W6mrqNSFI3V
-	 B4L6GkwEn6Y3L4NUPTGEuCnhioUF7PiqYDotCLgBvKmLPSVPRuvRctIiLDyjzp2mCoBfm
-	 epZUymob+vW2baXCy/8VbQZ4ZokQEqIVYAIgy4VAudnSDhgUBjkjslkeEO8zNSTid4B+c
-	 1+l8vRzqwU1UQ29tPcOzl3TLPQgQuIC1CASSL0pRabfZHo97HOApkd2mPPrvOTBidbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027734;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=fpcCqkKQxQIS2RC/sH1OnGnn1TnQItbaYVa7or56wbU=;
+	b=xvr4zJZBI384KA/qu5VlOGutffHt+jtf7NyZDtERdzozDGds09QYo4nC4jGK9iRSrTBd
+	 RY/OMSwhqFkvT93WOU5O6KpObaz3rHESZt0/m3ufM3VjN34qlmlK+fm+ghfYxsgweVv6A
+	 0CpikwdAvZ9MWXRQa5MpWDaEXZ1tdyZKcBWXgfSPoSDO19wdvvXsySnrs2BNZKcDXesGm
+	 ZvZB1Lr1U9m6v7FtaL6UVf1K50d00Ekm3xFrcdNExMca4Cuf3oZLQAF2qPkb8DcPBMLVo
+	 j5bpoWLA+fk6W+CpQSmu50Ndaf30vGr5THkWeVShaHhY7laZKYYA2fy4PFsdFCJIESA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex.ru;
-	spf=pass smtp.mailfrom=yandex.ru;
-	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=gtnZBNn1;
-	arc=none smtp.remote-ip=93.77.172.86
-Received: from forward501e.mail.yandex.net (forward501e.mail.yandex.net [93.77.172.86])
+	dmarc=pass header.from=ilyasm.dev;
+	spf=pass smtp.mailfrom=ilyasm.dev;
+	dkim=pass header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=B0fr0OQ4;
+	arc=none smtp.remote-ip=198.54.127.132
+Received: from out-2z4y-a132.jellyfish.systems (out-2z4y-a132.jellyfish.systems [198.54.127.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B893606A336
-	for <oe-linux-nfc@lists.linux.dev>; Tue, 22 Dec 2026 11:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B893606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDCE606A31A
+	for <oe-linux-nfc@lists.linux.dev>; Wed, 23 Dec 2026 12:08:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FDCE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ilyasm.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ilyasm.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=gtnZBNn1
-Received: from mail-nwsmtp-smtp-production-main-78 (mail-nwsmtp-smtp-production-main-78.yp-c.yandex.net)
-	by forward501e.mail.yandex.net (postfix) with ESMTPS id D231AC00E6;
-	Tue, 22 Dec 2026 14:33:18 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-78 with ESMTPSA id CXdxq8weZqM0-t0RflXg7;
-	Tue, 22 Dec 2026 14:33:17 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
-	t=1797939197; bh=MHfTMtK8iZlemNCKOgNdlISce8G6zhCcoohXdEty7B0=;
-	h=From:In-Reply-To:Cc:Date:References:To:Subject:Message-ID;
-	b=gtnZBNn1k7DSYDtcg+KQFpCodLlHaSNlz8by8voCAl1rlu+LLh1VApoBCqTFtIvIt
-	 tZK+kHTjj1Wac6zm4IaYj+JtT1mMm4/ybQvyDsGI1BxXB0HD9k4s5lkQ+EuaBhS/2W
-	 2i9ypJ0miy1lwKT+1FKpA2XJPVMzjWw9MhB53Sv0=
-Authentication-Results: mail-nwsmtp-smtp-production-main-78; dkim=pass header.i=@yandex.ru
-Message-ID: <dd66f5f6-8fd5-4615-b53e-d356b4b1ef74@yandex.ru>
-Date: Tue, 22 Dec 2026 14:33:11 +0300
+	dkim=pass (2048-bit key) header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=B0fr0OQ4
+Received: from localhost.localdomain (unknown [178.226.34.52])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jvW483rTdz2x99;
+	Wed, 23 Dec 2026 12:08:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ilyasm.dev;
+	s=spacemail; t=1798027722;
+	bh=fpcCqkKQxQIS2RC/sH1OnGnn1TnQItbaYVa7or56wbU=;
+	h=From:To:Subject:Date:In-Reply-To:References:From;
+	b=B0fr0OQ4aLKV4Y47mhVpYrEnTBUPdc4uzYknknDHY3+Rm/zjeH+BDHtFMl0yO5BIZ
+	 8E1kWJJKEWysDQOF80hcj/uMOws2ia5cfxzbshI1Kvo6hghGETGqk4ji9MnrhlARUE
+	 liEaLsIXZ0TYZnrgw3EztNowxb2Z5/ETYyNG7TOZtagX2n1usq8H63YzoF1iD5rizH
+	 UGPIwUY+ACZ2pxt+71qT+GFVWTqneLs8hX1pgT4wTpS/yUQBAS1yhobEIojDBIALH2
+	 irj/6VVULXz7JjKeQWcv54KKwNmzEZ97ITF1CVHBnjwpB1p88e8+VBdJYorbjeKviI
+	 wrEtyRdYScpqQ==
+From: Ilyas Mallah <github@ilyasm.dev>
+To: David Heidelberg <david@ixit.cz>,
+	oe-linux-nfc@lists.linux.dev
+Subject: [PATCH 3/5] nfc: port100: check the length of TgCommRF responses
+Date: Wed, 23 Dec 2026 13:08:16 +0100
+Message-ID: <20261223120820.41792-4-github@ilyasm.dev>
+X-Mailer: git-send-email 2.46.0.windows.1
+In-Reply-To: <20261223120820.41792-1-github@ilyasm.dev>
+References: <20261223120820.41792-1-github@ilyasm.dev>
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -58,40 +67,41 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RESEND PATCH v2] nfc: nfcmrvl: fix skb leak in
- nfcmrvl_usb_nci_send()
-To: =?UTF-8?B?QmlsYWwgWWF6xLFjxLFvxJ9sdQ==?= <ahmetbilalyazicioglu@gmail.com>
-Cc: David Heidelberg <david@ixit.cz>,
- Jinning Zhang <25031212117@stu.xidian.edu.cn>, Bin Yu <byu@xidian.edu.cn>,
- Haoli Zhang <26031212468@stu.xidian.edu.cn>, oe-linux-nfc@lists.linux.dev,
- lvc-project@linuxtesting.org, linux-usb@vger.kernel.org,
- netdev@vger.kernel.org, syzbot+6ff33f5523299c56d363@syzkaller.appspotmail.com
-References: <20261221135756.427301-1-dmantipov@yandex.ru>
- <20261222102806.95399-1-ahmetbilalyazicioglu@gmail.com>
-Content-Language: en-US
-From: Dmitry Antipov <dmantipov@yandex.ru>
-In-Reply-To: <20261222102806.95399-1-ahmetbilalyazicioglu@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Envelope-From: github@ilyasm.dev
 
-On 12/22/26 1:28 PM, Bilal Yazıcıoğlu wrote:
+port100_tg_comm_rf_complete() reads the status and the target_activated
+byte from the response header without checking that the response holds
+them. If the status bytes past the data happen to read as success,
+skb_pull() will not remove a header longer than the data, and the short
+response is passed to the digital layer as received data.
 
-> Both issues have already been addressed by the following commits in
-> net-next:
-> 
-> bf93be237fda ("nfc: nfcmrvl: free skb on nfcmrvl_usb_nci_send() errors")
-> 301cd3d24c24 ("nfc: nfcmrvl: drop tx_in_flight when URB submission fails")
-> 
-> Your patch therefore no longer applies on top of net-next.
-> 
-> Could you check whether these commits also fix the issue reported
-> by syzbot using its reproducer?
+Complete the command with -EIO when the response is shorter than the
+header.
 
-Yes, these two fixes this leak as well.
+Fixes: 7227c0216d2f ("NFC: port100: Add target mode support")
+Signed-off-by: Ilyas Mallah <github@ilyasm.dev>
+---
+ drivers/nfc/port100.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-BTW get_maintainer.pl seems says nothing about netdev while
-looking at patch that touches anything under drivers/nfc.
-
-Dmitry
+diff --git a/drivers/nfc/port100.c b/drivers/nfc/port100.c
+index d1873d7af3a..eba7cffbdb8 100644
+--- a/drivers/nfc/port100.c
++++ b/drivers/nfc/port100.c
+@@ -1347,6 +1347,12 @@ static void port100_tg_comm_rf_complete(struct port100 *dev, void *arg,
+ 	if (IS_ERR(resp))
+ 		goto exit;
+ 
++	if (resp->len < sizeof(*hdr)) {
++		kfree_skb(resp);
++		resp = ERR_PTR(-EIO);
++		goto exit;
++	}
++
+ 	hdr = (struct port100_tg_comm_rf_res *)resp->data;
+ 
+ 	status = le32_to_cpu(hdr->status);
+-- 
+2.53.0
 
