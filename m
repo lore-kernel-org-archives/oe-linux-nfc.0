@@ -1,68 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798027735;
-	b=vgSPJbGbz3WYh2KWN4sGaWWBzIpSy90nw25TpZyEupShw8Gk21S+73XB3epdavIlVuad
-	 qJcfW+pwLlsgfnpuWv/Zj8bH7GxWnQYgtExoANx7DrOEior1wpnrigQKGlVFjjz2n/OiR
-	 JYEseXIwmdvfZT4/1YkQysK5r8PHSUKaPwr1r/i7fri69ng3o4C9rNByHUkNvUmf9Q+D1
-	 /g7Pp9xVR9QliMy4meNNQwO/Lyua6hTBQID45vmtkNaPQX1QnVpDaYE9hoHfUdMjC5a/G
-	 ldv6hsZiFD2zPoh2SOVIPvM1GpFIwKbZ8qBzv8QlE7QqGqru5lXc3cF0YXzfSADSGbw==
+	b=HmxCK6gicZnvKbcQ3u3rNbhVxtasUaxizpW4I0MkOujP2QvdKe+7viErZul8rI3mnf7U
+	 pKbG/Oija+89CRoqAy2r9MkiIC2wHo3AqYVJABFy2I74yBkB078+YQyHI3j5kCQpxJy/8
+	 9jk6iIXcX+xuYObosdL+aQWAKzQgC0uB/nbi64ab6UrmCO1eqZLyjrBBgubDhY4XB2Xec
+	 +jYrcarP8wmE0bYQuL2njZIMqP9ow1erFZwZRb07lRGpapuv7biWPuXmBIVte3N/NaSV3
+	 +6oN3nCgI1Qv0ZMS7/BKEnqhbUzhhb9Q6TBcgFAuZc6xtc5fQCMBTvIEcXmcvw09LCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798027735;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=b/Tryie4LeQAFltvxuqC+fnWhEWJnB6Ozz3DHt2opbc=;
-	b=qyppMSNFfg4Jn4kOBOo2esHFLKlxIiiSuJ8HkBErEfbYJlUkxylbF44IWMlknAwfCkOn
-	 /K1shXVzLmHXxSVw8aCaqnqyQo2uLDOcbomDxRswoINtYs2FHNUU3/7B/j6vGuw62rpIc
-	 M0Y23Q7EfO1GRA4aRNBucQfUADwefaGzpHk0mcfy1CwIQsoLtx0O/dnlpriV6UKua2dnO
-	 Tp7GvWfwi3l92vND+yMwgo65IEXCsyKhDeUyfWSgYy2xDRTfmVzzNSjwSh4KETOlUTUhg
-	 /a4VFrpu7mQLO4AYZBKnSDw0YkFxbnZ4U6EdOL9r/kigeQg83dapE5l5yKeavZFbFTw==
+	bh=amtBASwkIxwRurQ7ZCpnQJfgLzbQwfdGIfIa/wLnawc=;
+	b=Wk8/45KrXg13Df1sFL0lGvmt1tX4ZiDBYK0hxDvAmjX1usyrgwrlHOzz2h9uEqzF7p56
+	 tPiTU3Rn9ogaK+X/y+eU0dLn+mN9+zkpENWp5cMr0/BFe79nO0V8j5pCDeoC7WuL24wq9
+	 f4y6Et1teqqLd0T566WVw61pA18H75FXRLLxitsNTh39UXkDgQBJHGrlOIV8lz5axFNMQ
+	 O8l93M0F5fmluoyFBQ1TK9cz0X+U7nYN/mwFd79XHOat348LiEI2Wx//Dutd2jxPzhkWY
+	 0w9d1/a5PzD31SbCfDXBwJzRBrx7gIop7G3KCB+A/LcMeadvqP4LXRWqgJKc5x5ElVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ilyasm.dev;
 	spf=pass smtp.mailfrom=ilyasm.dev;
-	dkim=pass header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=CR+90XeN;
-	arc=none smtp.remote-ip=198.54.127.144
-Received: from out-2z4y-a144.jellyfish.systems (out-2z4y-a144.jellyfish.systems [198.54.127.144])
+	dkim=pass header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=AXtFoVbj;
+	arc=none smtp.remote-ip=198.54.127.131
+Received: from out-2z4y-a131.jellyfish.systems (out-2z4y-a131.jellyfish.systems [198.54.127.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2B1606A333
-	for <oe-linux-nfc@lists.linux.dev>; Wed, 23 Dec 2026 12:08:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D2B1606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FA1606A33A
+	for <oe-linux-nfc@lists.linux.dev>; Wed, 23 Dec 2026 12:08:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67FA1606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ilyasm.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ilyasm.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=CR+90XeN
+	dkim=pass (2048-bit key) header.d=ilyasm.dev header.i=@ilyasm.dev header.a=rsa-sha256 header.s=spacemail header.b=AXtFoVbj
 Received: from localhost.localdomain (unknown [178.226.34.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jvW4B6fV1z2x99;
-	Wed, 23 Dec 2026 12:08:42 +0000 (UTC)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jvW431sxtz2x9B;
+	Wed, 23 Dec 2026 12:08:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ilyasm.dev;
-	s=spacemail; t=1798027725;
-	bh=b/Tryie4LeQAFltvxuqC+fnWhEWJnB6Ozz3DHt2opbc=;
+	s=spacemail; t=1798027717;
+	bh=amtBASwkIxwRurQ7ZCpnQJfgLzbQwfdGIfIa/wLnawc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=CR+90XeNKW9Xxb0L6HjKFC82ML7T1eJEMvEHk3c3pZjBbSi8bOMob5nRRRO90B0ZP
-	 1fxwGfZZFUeMyl0NVS1ELWn8nJd4NBYqro1KZ0+hDrnHaD2HzQlpsmQHoIA9yFjhwT
-	 witBfOodfO5gZV+22+OFf8uWFyp4AwxCpG2e1BegyaPVNbhpkrNCUAe2dYJP2tSi+v
-	 s1XeVNaCma/4ZCDekzN/IuuZNF8pZS3LPvEUAP0C4//iqwlT654LvNCoyyQQOcIWgK
-	 bBKAgn8dpNnkdYlsOKU03ZxFvYYnRfnv9StwIRTAov8cCtbl3idI+rh3tJ71O2/pqb
-	 tKjnUlNfwk/DA==
+	b=AXtFoVbjVYhW6d1uMxE8Ud1+tX/3oFf7PsIIgeV4rx1bZsdnaOWu4NUdDLZP6VKFx
+	 FLV3oKl/fr0EwMbzcKMWr4/v3w3epY5yo9Jwl2jOACVrrcUsnqiZHqiP5tQHGqb8pS
+	 kUPhtW6cPMrStuM+Ojou7iWVQG5KEp4O9hZqK/cs4ISTGmncbTpyYGbu7Sm6F3iVLo
+	 4B2MdzM0wD8uUScwiu+L6cJJ5Uui4bsgSpVgQg2oskxl8IZqlclhg6X5OVPGadfUh+
+	 4m/LaCS076jyIe28ihveiSeWlyJ7DDLmmZqzi19n04afXLywbYQw7BKTKwYdX+kith
+	 9nJuoovpJ8aJw==
 From: Ilyas Mallah <github@ilyasm.dev>
 To: David Heidelberg <david@ixit.cz>,
 	oe-linux-nfc@lists.linux.dev
-Cc: netdev@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	christophe.ricard@gmail.com
-Subject: [PATCH 4/5] nfc: nci: hci: check the length of the create pipe response
-Date: Wed, 23 Dec 2026 13:08:17 +0100
-Message-ID: <20261223120820.41792-5-github@ilyasm.dev>
+Cc: christophe.ricard@gmail.com
+Subject: [PATCH 1/5] nfc: st21nfca: check NFC-DEP frame length before reading it
+Date: Wed, 23 Dec 2026 13:08:14 +0100
+Message-ID: <20261223120820.41792-2-github@ilyasm.dev>
 X-Mailer: git-send-email 2.46.0.windows.1
 In-Reply-To: <20261223120820.41792-1-github@ilyasm.dev>
 References: <20261223120820.41792-1-github@ilyasm.dev>
@@ -78,38 +71,60 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Envelope-From: github@ilyasm.dev
 
-nci_hci_create_pipe() takes the pipe identifier from the fifth byte of
-the response without checking that the response has it. When a
-controller or secure element answers with fewer parameters, whatever
-follows the data is used as the pipe identifier.
+st21nfca_im_recv_dep_res_cb() lets a 3 byte DEP_RES through and then
+reads the PFB byte, which such a frame does not have. Its length tests
+also leave no room for the status byte that is trimmed afterwards.
+st21nfca_tm_event_send_data() reads bytes 1 and 2 of an event frame
+without any length test.
 
-Return -EPROTO for a short response.
+Drop a DEP_RES that cannot hold its header and the status byte, and an
+event frame shorter than 3 bytes.
 
-Discovered by an AI code review agent.
-
-Fixes: a1b0b9415817 ("NFC: nci: Create pipe on specific gate in nci_hci_connect_gate")
+Fixes: 1892bf844ea0 ("NFC: st21nfca: Adding P2P support to st21nfca in Initiator & Target mode")
 Signed-off-by: Ilyas Mallah <github@ilyasm.dev>
 ---
- net/nfc/nci/hci.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/nfc/st21nfca/dep.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/net/nfc/nci/hci.c b/net/nfc/nci/hci.c
-index c03e8a0bd3b..8826f7e324d 100644
---- a/net/nfc/nci/hci.c
-+++ b/net/nfc/nci/hci.c
-@@ -546,6 +546,12 @@ static u8 nci_hci_create_pipe(struct nci_dev *ndev, u8 dest_host,
- 	if (*result < 0)
- 		return NCI_HCI_INVALID_PIPE;
+diff --git a/drivers/nfc/st21nfca/dep.c b/drivers/nfc/st21nfca/dep.c
+index a5fab4fd512..2e7b9c2b0c8 100644
+--- a/drivers/nfc/st21nfca/dep.c
++++ b/drivers/nfc/st21nfca/dep.c
+@@ -352,6 +352,12 @@ static int st21nfca_tm_event_send_data(struct nfc_hci_dev *hdev,
+ 	u8 cmd0, cmd1;
+ 	int r;
  
-+	if (skb->len < sizeof(*resp)) {
++	/* cmd0 and cmd1 follow the length byte */
++	if (skb->len < 3) {
 +		kfree_skb(skb);
-+		*result = -EPROTO;
-+		return NCI_HCI_INVALID_PIPE;
++		return 0;
 +	}
 +
- 	resp = (struct nci_hci_create_pipe_resp *)skb->data;
- 	pipe = resp->pipe;
- 	kfree_skb(skb);
+ 	cmd0 = skb->data[1];
+ 	switch (cmd0) {
+ 	case ST21NFCA_NFCIP1_REQ:
+@@ -571,8 +577,9 @@ static void st21nfca_im_recv_dep_res_cb(void *context, struct sk_buff *skb,
+ 	case ST21NFCA_CB_TYPE_READER_F:
+ 		dep_res = (struct st21nfca_dep_req_res *)skb->data;
+ 
++		/* size does not count the length byte or the trailing status byte */
+ 		size = 3;
+-		if (skb->len < size)
++		if (skb->len < size + 2)
+ 			goto exit;
+ 
+ 		if (ST21NFCA_NFC_DEP_DID_BIT_SET(dep_res->pfb))
+@@ -580,7 +587,7 @@ static void st21nfca_im_recv_dep_res_cb(void *context, struct sk_buff *skb,
+ 		if (ST21NFCA_NFC_DEP_NAD_BIT_SET(dep_res->pfb))
+ 			size++;
+ 
+-		if (skb->len < size)
++		if (skb->len < size + 2)
+ 			goto exit;
+ 
+ 		skb_trim(skb, skb->len - 1);
+
+base-commit: 5899836fd02784ca8a42e80c40f371c18aa60194
 -- 
 2.53.0
 
