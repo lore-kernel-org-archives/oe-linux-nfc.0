@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798121158;
-	b=lZwskbJYB6Edv5btZJMdtulGa97Su2yaXp1gxkV2Z+HE/enb4EMLZIwTeFmgo4v+Ko0U
-	 YbKasOwKGwmU2xeSafL/9DoWSZwaEhyGCWiMNuJCAG9KgW1FlIEZuu0IMJp7cSXBYWLZu
-	 gbftpXxX6zsclNLMabGfFyTXZseoS8SKVvrpN3BMjgOwaJV6n9GmgLb3iXg38qBYCTk62
-	 KUVfKk5Xyg2SG8C0I8tL7owqtLn4Fkmn5sT3wyRUJcbq1kcWRN+YSkjAVAI4Dqq7gFkaD
-	 hulMPpzSmkgwTc3b958F8GqlOqh15/SBWQ5UYpKCjGhoCcM6zNHnJJFreBt5a6s+BGA==
+	t=1798121161;
+	b=yg6edD7cpRjrDUnTJf1/wrbU7uviz0CxaWFQhhsMroHemAIgzuvsXWt0fvpE9NP7RkY7
+	 D7Yl/HGjOEic0lgoJF24hSR1xoax9v9+mshTVFFXUhzXrfFMT4ZhD0RhmjqJ1z2lwFxS6
+	 XsQQ1oBFtwpbQ2TbIqWO7zRCSbehvZryEEIce/MYVMWRQcpF9ufVG6U8DNZkH8kgpv0F3
+	 +LxV8ueDUNe/hivjp8MoeY9h7XPAwR+rK1hKtiDgFI3yLjV0dMGdxXeZmySp9dKTEuazM
+	 8Z/yljybZyczIjF5tCoqAuO9baNI0lTItubiEO5hzdu9iJYIYXgpLyKXs1qmJ4o2NfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798121158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798121161;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=U8Ygfive8pwQuL6TAaIPab14VuqZbwypOlOzo8j2O9E=;
-	b=AEUiT64t2fuvWX4Qa9VqRwl58/VG2eQXYHj+zkYB8VxlLXDmJztOoYxbP5lx9jS+BY2z
-	 6ifXUVzXsi08JejJZGxsdw5TINMQM8PsEXtdhQQsqO0s3wZCPmQO3Ym84z+SRgggp02u8
-	 PuSNHMAGNVAOkanqdMxcJklw5xe6sbSRrWNfwoeYHrNG2Dg6BuNLikBEMXT7RQ+uPJene
-	 zFBXVV9NKkozuATyepZQJJUJKOllzS+eEa2LIoadH6xy1kRKafTICU7QhJSU92UlvYjjX
-	 Bup5UKM9745I5sSeZXSMDwvRv/W5sVVUGtjgUH2m9shskyENrFVhojuBiyt/+1xC87A==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=N1vVx5RcZfFMeSyZRRVKGA/dCz8BYT9Y4PgVHuYz3s4=;
+	b=MR7I2+hO2cgLB3gV8P181+lPcZ8Bmo/nLKnA+7Vx3+EvzrSBYNRXVQICIffy97ugbsdX
+	 B/ASOhZY9be5+GfOnQqW8M0n66MBzRhe6xv5kc+BPXhMxDtkmQ1MCDjRRaNlPk2j1k9Eo
+	 489IMQhqFzPOwCuw3hCDghIappadxDupXQT3+jafW6Hflbufn+n8orIy6E+t0YFA3EwYG
+	 dku5zfHZlezWkzUSx+K0Np78/JdoNUEXfDPMJK0SvqAo834D1PWp2yU24kIzfhzuZ94lJ
+	 85KD7/NfNLQytSPRxTFZiDCGXjl/cuumkajbMeFaHX+m8fhgKdDkIqMxVhkWPSBBrlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="s/14Tzuo";
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OGwE7CRr;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FBC606A31F
-	for <oe-linux-nfc@lists.linux.dev>; Thu, 24 Dec 2026 14:05:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2FBC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAD0F606A321
+	for <oe-linux-nfc@lists.linux.dev>; Thu, 24 Dec 2026 14:06:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD0F606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s/14Tzuo
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1bbf8d5afe9so1859010c88.0
-        for <oe-linux-nfc@lists.linux.dev>; Thu, 24 Dec 2026 06:05:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OGwE7CRr
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so4002524c88.1
+        for <oe-linux-nfc@lists.linux.dev>; Thu, 24 Dec 2026 06:06:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798121157; x=1798725957; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U8Ygfive8pwQuL6TAaIPab14VuqZbwypOlOzo8j2O9E=;
-        b=s/14Tzuom8soLdiEKC9PVIyPPfMzGVw4m9HYH/OZ3DTycJI3nf8zUGrWpS1nQboIDB
-         eFU31R4ocBbIwZuEuQXVIQiDEOw23aFCY4N9vxMqMMkUVjhi77GxcQmR3R4zpn9U8eGv
-         /lHQNyJW77jvL+I+p1j1EK73Boil44Rjq1vo7d8xOiBGgIyPuwZGLbTtpHAH/2Mz37vB
-         vXSPzMBGOMttH9yLESN7XFF+UPCBwojOtuzgfADMchtBLHcxWg8sNvW/mqprg4UsZUWx
-         vk8Hu7ucux4ZigSGntZqR56VQrrDGwvAvpDPKhi0KO0bBziHHNQTH++YgiY0YrzKKz1k
-         TBqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798121157; x=1798725957;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798121160; x=1798725960; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=U8Ygfive8pwQuL6TAaIPab14VuqZbwypOlOzo8j2O9E=;
-        b=kU08vRKoSzHw7LWKMqaCUl7ks8ytupI2eDPfE9/N2v7vvkrItZPeP0fSPQarjxGkHT
-         f5/yt0nmt1YKjUKIFfRdyVI0wWQXAnzR02fXNtAv2EnsrVdaJ6MqNXDr52G5ID2lT//Z
-         K6A1yVnwyloqKOBvxvARPQ8IpXJO9yvDIyRImvAPoBsVZOMI9iGj/3i0sD1PM/ggm9Am
-         CgXvImb9Agh8IAzcrry4xQM5TdtS6LlAYAcoFTpCF0YIR5PkrPsmXDfyg3NaBXeFiP3z
-         R/UWi3OQeqGX/loubJUCZ5veO1WN2oAPrcJTRDu3bdc66QWrnHEyyioOOM6Y9neFcoYV
-         X3gw==
-X-Forwarded-Encrypted: i=1; AL+hErFO9eWa22kqEk+Yfs0NCOQIonzaYQ69gdK6ms2I2orfkCZTm0qWr7Mgu0pR6qLsqRJWzYsMsU6ZAUsOpiQ=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHE0b2Be3hP2wou0dGp1+/r1nd2/f68YzW6kHI5mp0+fMRSYG5z
-	cK1A5T+AxIcZMyzLSRcg4o4cNCuRgxtADx1TaAe/AtLAsV/PCQtjVNiRelnFaw==
-X-Gm-Gg: AZFdTZfeMy2FqeWNNJ0yeuzvgprJLXrI1B0uHNkmRXAFNfPEJRWn+fJVqsX+qBXLS1z
-	y4VmXkzkwM6/Uw/655TunOtJ2i7kbNMogrHNTfASkLM1X6ELqstbq6Ma5TPg0F9agIOOcxjTxyr
-	Cm3Fq9P0x8RTJ5HdGJlpP5NTU8byWhFH1K9XWC1G+7fEVX2CbRIqtz+QDpVVji5dn+S5u+mJNqF
-	Vu3NeFQgVfbSNPq3XdmnhWnnvqxJvc9jxzVwoS4v5BssdnmIR8HH+6upOV1vwnOn2ga232jxtXl
-	2Y5+gWX6HprLm+tvSnhkVKP9FKn359fgiW2NiEOwtrGCletCOtJlyvvJU4UBy8eSBeyKqTI8WtJ
-	7zjgVRvZb1cFIZEdCtOrDXfQHRttaGR05K0Tkh7iRSRvZtfuUJzVt+QnEIjKThIt7G5hr8TlTMi
-	hLNCAiUFmqF15CiSgmyQj3jjnqefKStJUv4NHV9PXVSoBO66OTvzZkumkKgOQ21+ZKg3kqkaFou
-	AHzKZdNlW6cctbLLQiIpQNnkB87WGZ8wukrtHlz0jf2HkWr+HDkDSvP+9KkpGEqv7lOVCAetM/q
-	so5940AmXX3QkS5yrBlm+82OyLjwRVlyKTxYPEu4bj9MuQ==
-X-Received: by 2002:a05:7022:b183:20b0:1c5:b555:1310 with SMTP id a92af1059eb24-1c9b837630dmr7538455c88.6.1798121156766;
-        Thu, 24 Dec 2026 06:05:56 -0800 (PST)
+        bh=N1vVx5RcZfFMeSyZRRVKGA/dCz8BYT9Y4PgVHuYz3s4=;
+        b=OGwE7CRrTbYDnq1BubOG3uOieuERAZv3Uh5XFXC58WVJAuGO8RsBq6nljuZ8/QXRuF
+         7Aj+ajlFlsfn7ZvuVjnm7SCinhCiipDIGJJ1spi4MOELfBA1Rjlnrm5x1zYLRvj65YBK
+         BdLHk09k7NqEJiyIEMkD8uPDnlA1iXM7kt4U1JsEg5W5b2bHh+WwxMIp3HIIXGRpbmIm
+         AtoRq/WygUl4v83qphyZ9qiOuswQXmaJeL4eSJ5wJE+jIdNhTGZHMgO3JlK0oGNnSMUz
+         kUs3kSCV5T5pffjEyYE9xXXjffLmUtsPSJtncC9TxxC607CamiTBDPQLFkigK0WxaPTh
+         MvmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798121160; x=1798725960;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=N1vVx5RcZfFMeSyZRRVKGA/dCz8BYT9Y4PgVHuYz3s4=;
+        b=WeAVICzuqv9m6yW5VBu+wMKWx6TgJuzDOq9vndQmW4Jq59EPrxuyuR7wx6FzonK18f
+         zxaA8alw4FKAFh+TmCmQMlSd2Qh1BIt13OKa2qEuNVCQqOR/5ugPVw3GjQt7FNsGR+XC
+         kwWAZ3mJ1rOVsswKma7a4q6vhUWyBY/CHBouhp2MhNEeIBRc+6NgpS9NpCaODkQj8Hlf
+         8y9QE7mKeNAhVpkNIUTAXtBR38drqkvLX1aNrKZv5hysiMvlQSFQrB0l/qcwpTgM7ito
+         ZX/e33vL8VcvERPRSEbPC9xnTyjLYiR1cipBjZmhjL9D4tJMgqYoXm5uMK5wFCZUjzTp
+         5d0A==
+X-Forwarded-Encrypted: i=1; AL+hErHBYYDwXmzmjcF6zqZ9XVyLMdu8mD6obaTxh+jeaVdlBqelmjIw1ZKtg6jVo7uHshv56J+Y1X82CNVosy8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEQ7H/2yLNMCOB7zuNzbCp+vSodjCT3+o4fJabvw6MxvZwTRGuX
+	2MI4Jv3iEKqjl/oxTBniuybaXKoqgTd8cLvoe3JE/G9jEHrdFUgnCasr
+X-Gm-Gg: AZFdTZfCKAR31NXmwldz4uFGRoNk6Tv//MS/7t6u0GVW0L3El3k6apRtUwWX0+KOkso
+	t+IK6W6uC8loM7nDQT12L41UHrU3/b01CWZEXt/MrVRfykGEPT7yk90eYar8cVIsSEqQlrccugN
+	dRa4uKMMrVxVGkLf7Beme+/SvDbVai1o+AZ6+BSiKJIUSr+3c4J3Llg0saovgQQVg7ACj1s7bMI
+	XEbzgwjcaLCTR3LkpmJ1/1hFlbF3BRtDAWxpPaZHf2VLw5GGr0nihuOxKZGiahPxDG3TN6nmTHf
+	74uqpWnR0IjA61rgL21lrEU8qSvRebBs0G1Y68T2pOm6Uuv9PDD6gbCwRagz6qvYKRp9DaQwRkk
+	0m+wGUQUgwEvBwsdupPdNO6lsgHHsSYRv/tiLaNiaM3vc1HzGfHLup+pu7TCAzffFdmyaQIxfrz
+	BC5b297yQtfIWNsqUazIOO5PKbPbuo7X+8J8908Z0zI3p3eE5l/wjeFReIaOY3gCvaS88i7M0Kt
+	VGj3tMkbU5R44aqkOExosrxARLkT6AXGg1jpwbqM/I9dNrdj3cE0wyCESqwJb+SkcNvYxxb5fm0
+	inpr/l2dkm6/aBxdn4Sp/vDfhbboeVsqE5RnSIc6urNilw==
+X-Received: by 2002:a05:7301:4195:b0:38a:3cd6:10ee with SMTP id 5a478bee46e88-38b148103e0mr13562024eec.4.1798121159757;
+        Thu, 24 Dec 2026 06:05:59 -0800 (PST)
 Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm40435283c88.2.2026.12.24.06.05.54
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm40435283c88.2.2026.12.24.06.05.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 06:05:56 -0800 (PST)
+        Thu, 24 Dec 2026 06:05:59 -0800 (PST)
 From: Cong Nguyen <congnt264@gmail.com>
 To: David Heidelberg <david@ixit.cz>,
 	"David S . Miller" <davem@davemloft.net>,
@@ -87,10 +88,12 @@ Cc: Simon Horman <horms@kernel.org>,
 	oe-linux-nfc@lists.linux.dev,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net 1/2] nfc: llcp: free the SDRES TLV list if the netlink message allocation fails
-Date: Thu, 24 Dec 2026 21:05:49 +0700
-Message-Id: <20261224140550.1456835-1-congnt264@gmail.com>
+Subject: [PATCH net 2/2] nfc: llcp: free the SDRES TLV list if the SNL skb allocation fails
+Date: Thu, 24 Dec 2026 21:05:50 +0700
+Message-Id: <20261224140550.1456835-2-congnt264@gmail.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261224140550.1456835-1-congnt264@gmail.com>
+References: <20261224140550.1456835-1-congnt264@gmail.com>
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -102,40 +105,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nfc_genl_llc_send_sdres() owns the SDRES TLV list it is given: on
-success it unlinks and frees each entry, and on the nla_put_failure and
-free_msg paths it calls nfc_llcp_free_sdp_tlv_list(). The nlmsg_new()
-failure path returns -ENOMEM without freeing the list.
+nfc_llcp_send_snl_sdres() consumes the TLV list it is given: it copies
+each entry into the SNL PDU, unlinks it and frees it. The exception is
+the nfc_llcp_allocate_snl() failure path, which returns the error with
+the list untouched.
 
-Both callers, nfc_llcp_sdreq_timeout_work() and nfc_llcp_recv_snl(),
-ignore the return value and pass an on-stack list of entries they have
-already unlinked, so the entries and their ->tlv buffers are leaked.
+Its only caller, nfc_llcp_recv_snl(), ignores the return value and
+passes an on-stack list, so every entry built while parsing the received
+SNL PDU is leaked, together with its ->tlv buffer.
 
-Free the list on that path as well, like the other error exits of the
-function.
+Free the list on that path as well, matching nfc_genl_llc_send_sdres().
+nfc_llcp_send_snl_sdreq() is left alone: on success it moves its entries
+to local->pending_sdreqs, so the list stays owned by its caller.
 
-Fixes: d9b8d8e19b07 ("NFC: llcp: Service Name Lookup netlink interface")
+Fixes: e0ae7bac06cc ("NFC: llcp: Service Name Lookup SDRES aggregation")
 Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
- net/nfc/netlink.c | 4 +++-
+ net/nfc/llcp_commands.c | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/net/nfc/netlink.c b/net/nfc/netlink.c
-index 224bdfa2dd0d..8ee7da80eb7f 100644
---- a/net/nfc/netlink.c
-+++ b/net/nfc/netlink.c
-@@ -371,8 +371,10 @@ int nfc_genl_llc_send_sdres(struct nfc_dev *dev, struct hlist_head *sdres_list)
- 	int i;
+diff --git a/net/nfc/llcp_commands.c b/net/nfc/llcp_commands.c
+index 80a00938c869..972deef4515b 100644
+--- a/net/nfc/llcp_commands.c
++++ b/net/nfc/llcp_commands.c
+@@ -574,8 +574,10 @@ int nfc_llcp_send_snl_sdres(struct nfc_llcp_local *local,
+ 	struct sk_buff *skb;
  
- 	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
--	if (!msg)
-+	if (!msg) {
-+		nfc_llcp_free_sdp_tlv_list(sdres_list);
- 		return -ENOMEM;
+ 	skb = nfc_llcp_allocate_snl(local, tlvs_len);
+-	if (IS_ERR(skb))
++	if (IS_ERR(skb)) {
++		nfc_llcp_free_sdp_tlv_list(tlv_list);
+ 		return PTR_ERR(skb);
 +	}
  
- 	hdr = genlmsg_put(msg, 0, 0, &nfc_genl_family, 0,
- 			  NFC_EVENT_LLC_SDRES);
+ 	hlist_for_each_entry_safe(sdp, n, tlv_list, node) {
+ 		skb_put_data(skb, sdp->tlv, sdp->tlv_len);
 -- 
 2.25.1
 
