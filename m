@@ -1,60 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798091656;
-	b=Qm9NMqa1prFpUAbwWDXK3RGxGOGsM1kHh+ETGoWynmL8a1FfxUTjksd4/QWnB7LenxPg
-	 59B0SB5C2dy6SBrTbQobgr6rrJ6i872yyzFoIx/RZ/huCyXpkxUkaojU/7KTKGjg0f9BR
-	 /GQrO6CXB3bL1vbfnBi7yvbDRVMK6rpvHDX0OwcKK4MeBUyUklHzht081ewDe4skE9WBF
-	 n/UIIkLSGOuqSvRwviB7hFzjYRc+CX3XcfQ5P3HaEjTaav4/CyO2Q0pRwUgDDADDeSITE
-	 qNl18r8tqVWPaGuTFEmDlDKc2U8RmZWf+bX5MR85kDhzfog9nQaGgBUqLL25Z1Ggt6w==
+	t=1798121158;
+	b=lZwskbJYB6Edv5btZJMdtulGa97Su2yaXp1gxkV2Z+HE/enb4EMLZIwTeFmgo4v+Ko0U
+	 YbKasOwKGwmU2xeSafL/9DoWSZwaEhyGCWiMNuJCAG9KgW1FlIEZuu0IMJp7cSXBYWLZu
+	 gbftpXxX6zsclNLMabGfFyTXZseoS8SKVvrpN3BMjgOwaJV6n9GmgLb3iXg38qBYCTk62
+	 KUVfKk5Xyg2SG8C0I8tL7owqtLn4Fkmn5sT3wyRUJcbq1kcWRN+YSkjAVAI4Dqq7gFkaD
+	 hulMPpzSmkgwTc3b958F8GqlOqh15/SBWQ5UYpKCjGhoCcM6zNHnJJFreBt5a6s+BGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798091656;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=xSkZw0cKlQ1FQn/awri7+nlSUeK78Dc4hXpPEjdZWzE=;
-	b=YCr7Wa1nf++gP2l26ioYWy5/yupImaDR2wnsvfIxBiYGsw+z8Ug5Z1+gU6YMi2lGeO4O
-	 mCe/hmwQPjXj2oQp8qKPWz6PoAbivYk5GqZu3KJP6Wbx2ao9yf2v66yZ0k5EL1UkBULEn
-	 e+HB/87uj46Ztfall86D3NbCGT5RKOTvLalREk2I9QVhLLTUjX8bIIO/5QBY1ltDQr8jU
-	 KUwvblCXsrgQTTNeGlS112go6ecnscfgXbsUubTHFTFnfe41pF7r/qST6UGxYFzb/92sn
-	 MaQOXKqTuW3ntNB+8T0tw4hYqE4sSsUNZODovJ9c3tQbOEs8/j5yToLHfHfPYes1fvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798121158;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=U8Ygfive8pwQuL6TAaIPab14VuqZbwypOlOzo8j2O9E=;
+	b=AEUiT64t2fuvWX4Qa9VqRwl58/VG2eQXYHj+zkYB8VxlLXDmJztOoYxbP5lx9jS+BY2z
+	 6ifXUVzXsi08JejJZGxsdw5TINMQM8PsEXtdhQQsqO0s3wZCPmQO3Ym84z+SRgggp02u8
+	 PuSNHMAGNVAOkanqdMxcJklw5xe6sbSRrWNfwoeYHrNG2Dg6BuNLikBEMXT7RQ+uPJene
+	 zFBXVV9NKkozuATyepZQJJUJKOllzS+eEa2LIoadH6xy1kRKafTICU7QhJSU92UlvYjjX
+	 Bup5UKM9745I5sSeZXSMDwvRv/W5sVVUGtjgUH2m9shskyENrFVhojuBiyt/+1xC87A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DekaV05i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="s/14Tzuo";
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088EE606A31A;
-	Thu, 24 Dec 2026 05:54:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FBC606A31F
+	for <oe-linux-nfc@lists.linux.dev>; Thu, 24 Dec 2026 14:05:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2FBC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DekaV05i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E94EF1F000D9;
-	Thu, 24 Dec 2026 05:54:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798091655;
-	bh=xSkZw0cKlQ1FQn/awri7+nlSUeK78Dc4hXpPEjdZWzE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DekaV05ioRr/MjEeEiL/xmv/v7iBfHtxLfb3AUpex2gkIlvCefyyct6Tm90O7g8Ul
-	 TubfpO/KgtLo+/h/JfacHYZXnhfrsuoYYEo/sctspByKJEb1pguFy+z3YAEWzakQPS
-	 bOzcNRcxxvRPeJ34S6HKiu62VWNCfCj6cI/D9BOoiFBwutzp18uQe36VrI+UyJ8r/+
-	 AJ4gV1BAabMepq+H4tcwy8HFf8szfcQ6trtK44DUC29ZW3Tl7FOgxWJh5UTNr9AC2Y
-	 Cmw/54/CzkPCJpgWaUJvd6m2fx8T6AoU4amnLBLh9LaOMIKBm1OWMMh9excbKjSHpT
-	 4lXfoeEO1WH/A==
-Subject: Re: [PATCH net] nfc: nci: avoid flushing rx_wq under device_lock() in
- nci_dev_down()
-From: netdev-bot+sashiko@kernel.org
-To: xyangxi5@gmail.com
-Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, ilane@ti.com,
- oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 24 Dec 2026 05:54:14 +0000
-Message-ID: <179809165445.179043.3107073366192024501@kernel.org>
-In-Reply-To: <20261221055109.1866352-1-xyangxi5@gmail.com>
-References: <20261221055109.1866352-1-xyangxi5@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s/14Tzuo
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1bbf8d5afe9so1859010c88.0
+        for <oe-linux-nfc@lists.linux.dev>; Thu, 24 Dec 2026 06:05:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798121157; x=1798725957; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U8Ygfive8pwQuL6TAaIPab14VuqZbwypOlOzo8j2O9E=;
+        b=s/14Tzuom8soLdiEKC9PVIyPPfMzGVw4m9HYH/OZ3DTycJI3nf8zUGrWpS1nQboIDB
+         eFU31R4ocBbIwZuEuQXVIQiDEOw23aFCY4N9vxMqMMkUVjhi77GxcQmR3R4zpn9U8eGv
+         /lHQNyJW77jvL+I+p1j1EK73Boil44Rjq1vo7d8xOiBGgIyPuwZGLbTtpHAH/2Mz37vB
+         vXSPzMBGOMttH9yLESN7XFF+UPCBwojOtuzgfADMchtBLHcxWg8sNvW/mqprg4UsZUWx
+         vk8Hu7ucux4ZigSGntZqR56VQrrDGwvAvpDPKhi0KO0bBziHHNQTH++YgiY0YrzKKz1k
+         TBqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798121157; x=1798725957;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U8Ygfive8pwQuL6TAaIPab14VuqZbwypOlOzo8j2O9E=;
+        b=kU08vRKoSzHw7LWKMqaCUl7ks8ytupI2eDPfE9/N2v7vvkrItZPeP0fSPQarjxGkHT
+         f5/yt0nmt1YKjUKIFfRdyVI0wWQXAnzR02fXNtAv2EnsrVdaJ6MqNXDr52G5ID2lT//Z
+         K6A1yVnwyloqKOBvxvARPQ8IpXJO9yvDIyRImvAPoBsVZOMI9iGj/3i0sD1PM/ggm9Am
+         CgXvImb9Agh8IAzcrry4xQM5TdtS6LlAYAcoFTpCF0YIR5PkrPsmXDfyg3NaBXeFiP3z
+         R/UWi3OQeqGX/loubJUCZ5veO1WN2oAPrcJTRDu3bdc66QWrnHEyyioOOM6Y9neFcoYV
+         X3gw==
+X-Forwarded-Encrypted: i=1; AL+hErFO9eWa22kqEk+Yfs0NCOQIonzaYQ69gdK6ms2I2orfkCZTm0qWr7Mgu0pR6qLsqRJWzYsMsU6ZAUsOpiQ=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHE0b2Be3hP2wou0dGp1+/r1nd2/f68YzW6kHI5mp0+fMRSYG5z
+	cK1A5T+AxIcZMyzLSRcg4o4cNCuRgxtADx1TaAe/AtLAsV/PCQtjVNiRelnFaw==
+X-Gm-Gg: AZFdTZfeMy2FqeWNNJ0yeuzvgprJLXrI1B0uHNkmRXAFNfPEJRWn+fJVqsX+qBXLS1z
+	y4VmXkzkwM6/Uw/655TunOtJ2i7kbNMogrHNTfASkLM1X6ELqstbq6Ma5TPg0F9agIOOcxjTxyr
+	Cm3Fq9P0x8RTJ5HdGJlpP5NTU8byWhFH1K9XWC1G+7fEVX2CbRIqtz+QDpVVji5dn+S5u+mJNqF
+	Vu3NeFQgVfbSNPq3XdmnhWnnvqxJvc9jxzVwoS4v5BssdnmIR8HH+6upOV1vwnOn2ga232jxtXl
+	2Y5+gWX6HprLm+tvSnhkVKP9FKn359fgiW2NiEOwtrGCletCOtJlyvvJU4UBy8eSBeyKqTI8WtJ
+	7zjgVRvZb1cFIZEdCtOrDXfQHRttaGR05K0Tkh7iRSRvZtfuUJzVt+QnEIjKThIt7G5hr8TlTMi
+	hLNCAiUFmqF15CiSgmyQj3jjnqefKStJUv4NHV9PXVSoBO66OTvzZkumkKgOQ21+ZKg3kqkaFou
+	AHzKZdNlW6cctbLLQiIpQNnkB87WGZ8wukrtHlz0jf2HkWr+HDkDSvP+9KkpGEqv7lOVCAetM/q
+	so5940AmXX3QkS5yrBlm+82OyLjwRVlyKTxYPEu4bj9MuQ==
+X-Received: by 2002:a05:7022:b183:20b0:1c5:b555:1310 with SMTP id a92af1059eb24-1c9b837630dmr7538455c88.6.1798121156766;
+        Thu, 24 Dec 2026 06:05:56 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm40435283c88.2.2026.12.24.06.05.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 06:05:56 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: David Heidelberg <david@ixit.cz>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>,
+	oe-linux-nfc@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net 1/2] nfc: llcp: free the SDRES TLV list if the netlink message allocation fails
+Date: Thu, 24 Dec 2026 21:05:49 +0700
+Message-Id: <20261224140550.1456835-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -64,321 +100,42 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 3 · Low: 3
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch removes flush_workqueue(ndev->rx_wq) from
-  nci_close_device() and adds no replacement on the nfc_dev_down() ->…
-- [Medium] The patch fixes the unbounded hang, but the same circular wait
-  remains in nci_close_device(), now bounded only by a timeout.
-- [Medium] nfc: hci: nfc_tm_activated() -ENODEV triggers
-  nfc_hci_driver_failure()
-- [Low] After this patch, two comments in nci_close_device() no longer
-  match the code.
-- [Low] The commit message says the new skb_queue_purge(&ndev->rx_q)
-  after clear_bit(NCI_INIT) means frames received during the reset phase…
-- [Low] nfc: Fixes tag cites 6a2968aaf50c instead of d4ccb132801a
-
---
-
-nfc: nci: avoid flushing rx_wq under device_lock() in nci_dev_down()
-
-This patch moves flush_workqueue(ndev->rx_wq) out of nci_close_device()
-and into nci_unregister_device(). The goal is to avoid a deadlock between
-nfc_dev_down() holding device_lock() and rx_work blocking on device_lock()
-in nfc_targets_found() or nfc_tm_activated(). It also purges rx_q after
-clearing NCI_INIT and adds a dev_up/shutting_down check to
-nfc_tm_activated().
-
-> diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
-> index 73e3a96470ace..08eed90dbf07d 100644
-> --- a/net/nfc/nci/core.c
-> +++ b/net/nfc/nci/core.c
-> @@ -596,6 +596,7 @@ static int nci_close_device(struct nci_dev *ndev)
->  	ndev->ops->close(ndev);
->  
->  	clear_bit(NCI_INIT, &ndev->flags);
-> +	skb_queue_purge(&ndev->rx_q);
-
-[Severity: Low]
-
-The commit message says this purge means frames received during the reset
-phase "are dropped instead of being processed after nci_close_device()
-returns". Is that guaranteed?
-
-nci_recv_frame() tests the flags and then enqueues, without taking a lock:
-
-net/nfc/nci/core.c:nci_recv_frame() {
-    ...
-	if (!ndev || (!test_bit(NCI_UP, &ndev->flags) &&
-	    !test_bit(NCI_INIT, &ndev->flags))) {
-		kfree_skb(skb);
-		return -ENXIO;
-	}
-
-	/* Queue frame for rx worker thread */
-	skb_queue_tail(&ndev->rx_q, skb);
-	queue_work(ndev->rx_wq, &ndev->rx_work);
-    ...
-}
-
-A driver receive call can pass the NCI_INIT test just before
-clear_bit(NCI_INIT) and then enqueue its skb after this purge.
-
-ops->close() does not always synchronize with the driver's receive path
-either. virtual_nci_close() only sets vdev->running = false under
-vdev->mtx. virtual_ncidev_write() calls nci_recv_frame() without taking
-mtx or checking running. nxp_nci_close() only switches the PHY to cold
-mode under info_lock.
-
-With the rx_wq flush gone, could rx_work process such a frame after
-nci_close_device() returns, possibly during the next nci_open_device()?
-
-The window is narrow. A similar but slightly smaller window existed
-before, because the old flush only waited for work queued before it.
-
-[Severity: Medium]
-
-Does the same circular wait still exist here, now bounded only by
-NCI_RESET_TIMEOUT?
-
-Take the scenario from the commit message. rx_work has dequeued an
-RF_DISCOVER_NTF or RF_INTF_ACTIVATED_NTF and is blocked on device_lock()
-in nfc_targets_found() or nfc_tm_activated(). Meanwhile nfc_dev_down()
-holds device_lock(). Earlier in nci_close_device():
-
-	set_bit(NCI_INIT, &ndev->flags);
-	__nci_request(ndev, nci_reset_req, (void *)0,
-		      msecs_to_jiffies(NCI_RESET_TIMEOUT));
-
-cmd_work sends CORE_RESET_CMD. nci_recv_frame() then queues the
-CORE_RESET_RSP (and the CORE_RESET_NTF on NCI 2.x) to rx_q. However,
-nci_register_device() creates rx_wq with create_singlethread_workqueue().
-Its only worker is still blocked on device_lock(), so nothing processes
-the response.
-
-Wouldn't wait_for_completion_interruptible_timeout() then always run the
-full 5 seconds and return -ETIMEDOUT? nci_close_device() ignores that
-return value.
-
-After that, the new skb_queue_purge() drops the unprocessed reset
-response. ops->close() then shuts down the transport without the reset
-ever being confirmed. Both device_lock and req_lock are held for those 5
-seconds, so every other nfc operation on the device blocks.
-
-The 5 second reset wait under device_lock was already there before this
-patch. The underlying dependency is unchanged, though: NTF upcalls in
-rx_work take device_lock while a device_lock holder waits for rx_work.
-
-Would it make sense to let rx_work make progress during close? One option
-is to mark the device as shutting down before the reset so the blocked
-upcall bails out. Another is to keep device_lock out of the NTF upcalls.
-
->  
->  	/* Flush cmd and tx wq */
->  	flush_workqueue(ndev->cmd_wq);
-> @@ -612,9 +613,6 @@ static int nci_close_device(struct nci_dev *ndev)
->  
->  	mutex_unlock(&ndev->req_lock);
->  
-> -	/* rx_work may take req_lock via nci_deactivate_target */
-> -	flush_workqueue(ndev->rx_wq);
-> -
-
-[Severity: Low]
-The Fixes tag points at 6a2968aaf50c ("NFC: basic NCI protocol
-implementation"). That commit added the rx_wq flush in
-nci_close_device(), but was the deadlock possible at that point?
-
-In 6a2968aaf50c, nfc_targets_found() took spin_lock_bh() on
-dev->targets_lock rather than device_lock(&dev->dev).
-nfc_tm_activated() did not exist yet. It was added by fc40a8c1a06a
-and wired into NCI by a99903ec4566. So nci_rx_work() could not block
-on device_lock() while nfc_dev_down() flushed rx_wq.
-
-The device_lock() dependency in rx_work came with d4ccb132801a
-("NFC: Specify usage for targets found and target lost events").
-That commit switched nfc_targets_found() over to device_lock().
-Should the Fixes tag point at d4ccb132801a instead?
-
-Both commits predate every maintained stable branch, so in practice
-this only affects the accuracy of the metadata.
-
-[Severity: Medium]
-
-With this flush removed, does anything on the nfc_dev_down() ->
-nci_dev_down() -> nci_close_device() path still wait for rx_work?
-
-Before this patch, no rx_work was running when nfc_dev_down() returned.
-Now nci_rx_work() can still be handling a frame it dequeued before the
-purge. skb_queue_purge() cannot reclaim that skb, and nci_rx_work() never
-tests NCI_UP. That stale processing can overlap the next nfc_dev_up() ->
-nci_open_device().
-
-The commit message says the new check in nfc_tm_activated() means "any
-already-dequeued notification completing after nfc_dev_down() releases
-device_lock() is ignored". Does that hold for the other paths?
-
-1) nci_rf_intf_activated_ntf_packet() makes its NCI-level changes before
-it calls nfc_tm_activated():
-
-		atomic_set(&ndev->state, NCI_LISTEN_ACTIVE);
-		if (err == NCI_STATUS_OK &&
-		    ntf.rf_protocol == NCI_RF_PROTOCOL_NFC_DEP) {
-			err = nfc_tm_activated(ndev->nfc_dev,
-
-None of these changes is undone:
-
-  - the ndev->state writes (NCI_LISTEN_ACTIVE / NCI_POLL_ACTIVE)
-  - the conn_info credit resets
-  - the remote_gb/ATS stores
-  - nci_req_complete() in the W4_HOST_SELECT branch
-
-nci_rf_discover_ntf_packet() also runs nci_add_new_target() and sets the
-state to NCI_W4_HOST_SELECT.
-
-2) Other upcalls from rx_work that take device_lock have no such check.
-The st-nci and st21nfca SE event handlers call nfc_se_transaction() and
-nfc_se_connectivity(). Both still send genl SE events after the device is
-down:
-
-net/nfc/core.c:nfc_se_connectivity() {
-    ...
-	device_lock(&dev->dev);
-	rc = nfc_genl_se_connectivity(dev, se_idx);
-	device_unlock(&dev->dev);
-    ...
-}
-
-nfc_targets_found() is only ignored incidentally, because dev->polling is
-false.
-
-3) Handlers that don't take device_lock have no session check at all.
-nci_core_reset_rsp_packet() and nci_core_reset_ntf_packet() call
-nci_req_complete(). nci_rsp_packet() sets cmd_cnt to 1 and queues
-cmd_work.
-
-Suppose such a frame was dequeued just before the purge and is still
-being processed when a new nci_open_device() sets req_status to
-NCI_REQ_PEND. Can it complete the new session's reset or init request
-with a stale status and stale nci_ver/manufact data?
-
-4) In the commit message's scenario, rx_work is blocked on device_lock in
-nfc_targets_found() or nfc_tm_activated(). After nfc_dev_down() releases
-device_lock, nfc_dev_up() may take it first. nci_open_device() then
-calls:
-
-		rc = __nci_request(ndev, nci_reset_req, (void *)0,
-				   msecs_to_jiffies(NCI_RESET_TIMEOUT));
-
-rx_wq's only worker is stuck on that lock. Won't this fail with
--ETIMEDOUT after 5 seconds?
-
-The same lock ordering seems to stop a stale TM activation from being
-delivered after a successful down/up cycle, since the open times out
-instead. The other effects above still look possible.
-
-[Severity: Low]
-
-This isn't a bug, but two comments earlier in nci_close_device() no
-longer match the code after this change.
-
-The first one refers to the RX wq flush removed here:
-
-	/* Flush TX wq, RX wq flush can't be under the lock */
-	flush_workqueue(ndev->tx_wq);
-
-The second one says rx_work checks NCI_UP:
-
-	/* After this point our queues are empty
-	 * rx work may be running but will see that NCI_UP was cleared
-	 */
-
-nci_rx_work() dispatches to nci_rsp_packet(), nci_ntf_packet() and
-nci_rx_data_packet() without testing NCI_UP. On the RX side, NCI_UP is
-only checked in nci_recv_frame() before a frame is queued.
-
-Since rx_work can now really run after close returns, should these
-comments be updated?
-
->  	return 0;
->  }
-
-[ ... ]
-
-> diff --git a/net/nfc/core.c b/net/nfc/core.c
-> --- a/net/nfc/core.c
-> +++ b/net/nfc/core.c
-> @@ -670,6 +670,11 @@ int nfc_tm_activated(struct nfc_dev *dev, u32 protocol, u8 comm_mode,
->  
->  	device_lock(&dev->dev);
->  
-> +	if (!dev->dev_up || dev->shutting_down) {
-> +		rc = -ENODEV;
-> +		goto out;
-> +	}
-> +
->  	dev->polling = false;
->  
->  	if (gb != NULL) {
-
-[Severity: Medium]
-Does the new -ENODEV return change behaviour for the HCI drivers?
-
-microread_event_received(), pn544_hci_event_received() and
-st21nfca_tm_recv_atr_req() pass the nfc_tm_activated() result
-straight out of hdev->ops->event_received(). For st21nfca it goes
-through st21nfca_tm_event_send_data() and
-st21nfca_dep_event_received(). nfc_hci_event_received() treats any
-non-zero value as a driver failure:
-
-net/nfc/hci/core.c:nfc_hci_event_received() {
-    ...
-exit_noskb:
-	if (r)
-		nfc_hci_driver_failure(hdev, r);
-}
-
-Before this patch, nfc_tm_activated() went ahead when it raced with
-nfc_dev_down() and normally returned 0.
-
-hci_dev_down() does not cancel hdev->msg_rx_work or purge
-hdev->msg_rx_queue. nfc_hci_msg_rx_work() can therefore still be
-handling a P2P target activation event after nfc_dev_down() clears
-dev_up.
-
-nfc_tm_activated() drops device_lock() before it returns, so an
-immediate nfc_dev_up() can run before nfc_hci_failure().
-nfc_hci_failure() takes hdev->msg_tx_mutex, and then one of these
-happens:
-
-  - If hdev->cmd_pending_msg is set, it is completed with -ENODEV
-    via __nfc_hci_cmd_completion(). If that command was sent by the
-    new hci_dev_up(), won't nfc_dev_up() fail?
-  - If no command is pending, nfc_driver_failure() calls
-    nfc_targets_found(), which takes device_lock() while
-    msg_tx_mutex is held. nfc_dev_up() takes the locks in the
-    other order: it holds device_lock() and takes msg_tx_mutex in
-    hci_dev_up() -> nfc_hci_send_cmd() ->
-    nfc_hci_hcp_message_tx(). Isn't that an ABBA deadlock?
-  - If a new poll was started in between,
-    nfc_targets_found(dev, NULL, 0) cancels it.
-
-Triggering this needs CAP_NET_ADMIN for the down/up cycle and a peer
-activation racing with it, so the window is narrow.
-
-Would it be safer to keep returning 0 when the device is down? Or
-should the HCI callers stop treating -ENODEV from nfc_tm_activated()
-as a driver failure?
-
+Content-Transfer-Encoding: 8bit
+
+nfc_genl_llc_send_sdres() owns the SDRES TLV list it is given: on
+success it unlinks and frees each entry, and on the nla_put_failure and
+free_msg paths it calls nfc_llcp_free_sdp_tlv_list(). The nlmsg_new()
+failure path returns -ENOMEM without freeing the list.
+
+Both callers, nfc_llcp_sdreq_timeout_work() and nfc_llcp_recv_snl(),
+ignore the return value and pass an on-stack list of entries they have
+already unlinked, so the entries and their ->tlv buffers are leaked.
+
+Free the list on that path as well, like the other error exits of the
+function.
+
+Fixes: d9b8d8e19b07 ("NFC: llcp: Service Name Lookup netlink interface")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ net/nfc/netlink.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/net/nfc/netlink.c b/net/nfc/netlink.c
+index 224bdfa2dd0d..8ee7da80eb7f 100644
+--- a/net/nfc/netlink.c
++++ b/net/nfc/netlink.c
+@@ -371,8 +371,10 @@ int nfc_genl_llc_send_sdres(struct nfc_dev *dev, struct hlist_head *sdres_list)
+ 	int i;
+ 
+ 	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
+-	if (!msg)
++	if (!msg) {
++		nfc_llcp_free_sdp_tlv_list(sdres_list);
+ 		return -ENOMEM;
++	}
+ 
+ 	hdr = genlmsg_put(msg, 0, 0, &nfc_genl_family, 0,
+ 			  NFC_EVENT_LLC_SDRES);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221055109.1866352-1-xyangxi5%40gmail.com
+2.25.1
+
