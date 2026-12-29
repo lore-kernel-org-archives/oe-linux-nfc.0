@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798574650;
-	b=l3SURQmZXmROBIQjYAJoxpB4C01wo3PmtrneOJ80S2hRUxQS9ekv8zNebPa74SrPpK4U
-	 vq2//iGbV/mpnFW46jAaWfY1d0u+lrEmxPcDvTd4Ba92hMG4y7DsBoMMbvpw0AkktbG5l
-	 wCY6sW1p0iNMjvhDAPDskSmJBa3yQPdpy16wSib8MLcs0x/Sv0TuMoTpHOEZQnmopFCIS
-	 I47p397/Fdrj4k5T4eSMWJlDzFqvVY6Rps7F3nMlFAdl2wA2Yu7y/kwPlN9dqaq680BiN
-	 HaBR1wd0EzlPoaPON3aOu+xWtkwj5EikK/DIB315zB20tIU5OKCZ2YlnRg36q03fhvA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798574650;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=s+XCYFFoVOQwXv7PysVcnjb2XVhZnuUvzMJ0O6Hj4/U=;
-	b=Y9IZyLVelkouID2IprCm3hMEuXgKPxg0lDwh5nVcsHDZ8gq4Qg7mctng0Ue2WUWb6n8V
-	 5qDPmiCuhvD+MV+y7gaVicJPsnrhwoLOeH5MfwD2LQuiPaDryh5X2BdKU742gkzOdjoiX
-	 9E1Aa/AqKbzd/lR64l+UcFX07osYrQiQVKjoLWNl4HzB30SV/XQSwbmL9DSoWW6tPWdQK
-	 AmOC+OEYZ8ZNrRLODUvtlCGONtFGTRSuDRYlYxx8IFiNTkxy5knlcCsO4XrOr2cRd+Onv
-	 8J09IK6BKSqYNwrkBLGFym5a6VCKVu8z3mVonQGM2owm23lE7XqOeI4eAlohUlGmGTQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="AfbHW/2s";
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798580082;
+	b=j6MFhpJOedvI1kmCdszX8rdKzAIhMmvQPt6h2okYgxrwNzR7jIU9QHRkIpOVwdqwZ4ue
+	 FRLrMwayl58O3kXKiv09GVlv59Z74HAu8KXgCPQXU3YrFzVvaIVYTYcPHnVqpTdy+aaE3
+	 ApZlIRPHY8Hqfs9psMysDkgnRyugbDpjvA57tCw0dP7LCmEW3uP87u4azcdN1vl8ujKkd
+	 BnMv+yIN21FMUv71sgVLx3wEaoQGeEcj7FOLlLep2y960BLgS11zYNuV9Mj5X/5Z08AlP
+	 NpJOB2uEmKZ5f7TbthWbgsNfZzXrIsbCQpgFEzlQAZYiOi8uxT68qWze5dlLx5EJnhQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798580082;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=oPraAFl1IvkeT4XKkRdD4uhD/vnRQD2sWxB8MI/RUeg=;
+	b=RhjDcvtpVGeRfToUAZhNa6Art6Iqr1OOnMJO49mT5aTB8CPf+1mFFPjlT0wxoFooAjw/
+	 3eQ12bQxFrWvFftrzE/7s/mfEle0yhJtWTW1tZZf60Y6fHj0U3LH84HA4h6bJ5As6rMU7
+	 AcigI2z5DP4n6KZxvuqIR0B3sWJgZ4cX1hrtb86ltkwELyFCYIZYvFx0siN5Qgjx04aTz
+	 IMbhwbnLhPXO3+o8S3b3Slk31GXW7EqnGSQdB5G/i/9xPwhzrJnfJ0/BdupKgDlZfuMqD
+	 QdzPzZdAiGj+mzeH+6eejIDB8LqWFSscuLfxIH/9B48fIVIboLQv1uWXYAYWe6G7Gag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsEwMH7Z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B97606A31F;
+	Tue, 29 Dec 2026 21:34:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsEwMH7Z
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798580081;
+	b=OTpCm/7EmUFIpztaPxkoUxjWhQrE14gqyrjryZzxOAvtb4hG5jyC863lLok6ACGfuCy8
+	 7h5YH/izXVFIfEJa9jNc19EM7EAdAktFQLfTmftSIE0h8KBWOAQ4NFqcGZDNuj2/AWoes
+	 dCeU4RDrCjnFre5ErBkjFtj0OzeCoU6hEO4We4U1fojeDAZ3NhUVe8Uf0NDIOVYRtFbKt
+	 r2roETk/byY3djfC6UcYOuoZIhyntkDz07ZGEGF68jxsThkzVDdtVcRtrYLJYfrsw+MJ2
+	 49nhrmmMHwJ6JFzO7wtJpW5QnQW6QnFIvuQRhppxHx/ntT4oMeLmeVjVr1wFrzLgsQw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798580081;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=oPraAFl1IvkeT4XKkRdD4uhD/vnRQD2sWxB8MI/RUeg=;
+	b=xpsQoQ+LdZ+7SmIRKIHfT6Bimf90kkQZ9WgcAGF7KFgEUUOo6PixPORs2JqeCqYePP+t
+	 rxgVFl7wIrDNRfHrP6WUOjoqmv9BsP4ozH5ObimaypaaeEOvXGaZU/aYR5vMeU1V2tlJz
+	 mFrw9vtTk+l57dEfQCJ7w/zTGaFxkaPw/J9ZirNBQs4t2L8f8KSINfuldnymeFOO/9R8V
+	 n68Wa5Sa7jJ8/+6HeFn0KzNEsXMBrXEWNe2KnHWJlnCe+TkPde9ihbWC3OX7wNqdBAcCr
+	 XJefoenmg1+fKNQrZUaHuERSbZ0h0GymACXthhcUKco2RabjN0HGRQs/g4D2TBC0lRw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C840E606A31F
-	for <oe-linux-nfc@lists.linux.dev>; Tue, 29 Dec 2026 20:04:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C840E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=AfbHW/2s
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 4113553403B0;
-	Tue, 29 Dec 2026 21:04:05 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1798574645;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=s+XCYFFoVOQwXv7PysVcnjb2XVhZnuUvzMJ0O6Hj4/U=;
-	b=AfbHW/2sOYDjBrN5uxc3FWbsvqECVKlnHpZ+/1SdUqPDlcAu4tuWgTvcZrccGuwyKhG3i4
-	5sDE/wfFPc+LvHnZzW66/GbXvkNLP1U0ZJZxhF+la6CoPsFZNyrTc7mdf0iAsU+X8ob3ks
-	7HkvmvFvqUGrTXwx6eOUeETqlxi/nMY=
-Message-ID: <60121d7a-8ccf-4d19-944f-2757b7ebc039@ixit.cz>
-Date: Tue, 29 Dec 2026 21:04:04 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id F20651F000D9;
+	Tue, 29 Dec 2026 21:34:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798580081;
+	bh=oPraAFl1IvkeT4XKkRdD4uhD/vnRQD2sWxB8MI/RUeg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=hsEwMH7ZN2gZTQTBP6RaKcvea+bBW2gqhrcGe49G7Iuc33yu6+1qPtlJ9YzPf2X3t
+	 hhPvZuq5Huo5VHpyVPcqujW8c1zPfy8xd/9YUOYjKXEp8sRGeDiv/pQMR9X9TD2Dqw
+	 68g5C0IUmVIga/UJ+8xNN4iNHm7VCKBu3b3SDlWVGKHdgvR/thIvB8cMlqo6A9cJx2
+	 xqoliCJ+aNE1ShgOXcfd91WqjpCUustemkFuTms3dRypitSnYITdqjyuFhieKI7NCe
+	 AZ4VdSaLEL6y2x2PjUZ8izogVDSlPJojexkyPSdFT/tG28JuxYxHovNpSEHGdG5Dh7
+	 PlVuygjNLQKEw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 55DE1588D7;
+	Tue, 29 Dec 2026 21:34:40 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Tue, 29 Dec 2026 22:34:36 +0100
+Subject: [PATCH] nfc: port100: don't wait forever for a sync command to
+ complete
 X-Mailing-List: oe-linux-nfc@lists.linux.dev
 List-Id: <oe-linux-nfc.lists.linux.dev>
 List-Post: <mailto:oe-linux-nfc@lists.linux.dev>
@@ -60,207 +83,161 @@ List-Unsubscribe: <mailto:oe-linux-nfc+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] nfc: pn533: fix slab-out-of-bounds read in
- pn533_recv_frame()
-To: Chandradhar Kumar <chandradhar.2003@gmail.com>
-Cc: Samuel Ortiz <sameo@linux.intel.com>,
- Michael Thalmeier <michael.thalmeier@hale.at>,
- syzbot+93f169a8e7d66864f800@syzkaller.appspotmail.com,
- oe-linux-nfc@lists.linux.dev, linux-kernel@vger.kernel.org,
- Simon Horman <horms@kernel.org>, Jakub Kicinski <kuba@kernel.org>
-References: <20261014083239.144506-1-chandradhar.2003@gmail.com>
- <avKx-tpX2nBgp57i@TheRealOne>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <avKx-tpX2nBgp57i@TheRealOne>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261229-port100-sync-cmd-timeout-v1-1-40896b8137d6@ixit.cz>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBA0auUWTuQDEWNVxEXbTrREZqUTCKW0
+ rsbdfkW/2+gnIUVLt0GmV+ikmKDPXTgH0O8M8rUDGToaIkcLikXawzqGj36ecIiM6daMLjzSCd
+ HJlAPLV8yB3n/1tfb31rHJ/vy/cG+fwDM63JufAAAAA==
+X-Change-ID: 20261229-port100-sync-cmd-timeout-f98b27920f24
+To: Thierry Escande <thierry.escande@linux.intel.com>, 
+ Samuel Ortiz <sameo@linux.intel.com>
+Cc: oe-linux-nfc@lists.linux.dev, 
+ Palla Raghunath <raghunathpalla.0209@gmail.com>, 
+ syzbot+3decf7252f8521fa80ff@syzkaller.appspotmail.com, 
+ stable@vger.kernel.org, David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4211; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=IKfKx5T2MN/sxTyhHDPOjOd+7TH1s4XA3FeagXkAeB4=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrNCdvOPHcX39desaFqYl4ZCcVfYkGtEZv3oyXf
+ Wq5HOVMscmJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCazQnbwAKCRBgAj/E00kg
+ ckCUEACMZfVloPrDOO5RMAq+MhGbOuIJtmoaTZ4xejdqLkpVyeyIKsnMUYxh8OXol/Vc+mTE48/
+ m58XH9wn2CTXuGCqSsHuH2WSfb7GbL+sw3HpNNbRswplRsBsQelG6grP9oQmDOWwACaECFgYH0z
+ R845fJkIHQ07OSl/tzbo2uL87RL/kUYeBhKMCAk5UrgSqhh43QXrY/f8FKVNqD9PsssdJjQoGHA
+ TiyhgS91+q0Hv/6PF8ThERQtgFFh71xKSjCFRvgobQKvvuaGCdzDvcDwwb6d1tk/noU4cpjHJFM
+ qAkwlfxloAPUUeaYLUyZkostVTulmcsjHCcDCb7qOP/oli9gvliauAwh025t9SnWyy92jHN/Q1X
+ oFYNoiAuEJw0ETvRO+I39S/Id75fi6OKFQTNFnMBVrkOLTldFZ/zCT+R5XG5Joq+kjVLH+KGjWZ
+ bRk56hnOElch4xNtVnv5WYvkBVVsPVUo1ntGgykuiLpYWZwHXbKqs5ImeU54krBOPD/FYxoum7E
+ SrleRdohcje7luU+CUO9Bct5ftBd5GbjYbd7e93GQiVYP5hZIOxCYouN25GxiL5kLXN4AgqOHGj
+ z3mONv2o6655qsXgQG/urXFIwhFd3J7HWDmEwWzb32hqVAkEkI8oCSvIURiVcepm1FYw1eYwDTd
+ Rv/WjPNj/TwY17A==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
 
-On 10/11/2026 07:09, Chandradhar Kumar wrote:
-> On Wed, Oct 14, 2026 at 02:02:36PM +0530, Chandradhar Kumar wrote:
->> pn533_recv_frame() accesses skb->data to check for ACK frames, dump
->> the received frame via print_hex_dump_debug(), and validate the frame
->> without first verifying that skb->len contains enough bytes for the
->> frame header and payload. When a short or truncated USB packet is
->> received, this results in a slab-out-of-bounds read in
->> hex_dump_to_buffer() or during frame validation.
->>
->> Fix this by verifying that skb->len is at least PN533_STD_FRAME_ACK_SIZE
->> before checking for an ACK frame, passing skb->len instead of the
->> unvalidated rx_frame_size() to print_hex_dump_debug(), and validating
->> that skb->len is large enough to hold the frame header and complete
->> frame before calling rx_is_frame_valid().
->>
->> Fixes: 9815c7cf22da ("NFC: pn533: Separate physical layer from the core implementation")
->> Reported-by: syzbot+93f169a8e7d66864f800@syzkaller.appspotmail.com
->> Closes: https://syzkaller.appspot.com/bug?extid=93f169a8e7d66864f800
-> Hey the correspondig syzbot bug is opened for about a month would you
-> like to look into the patch if it is applicable or tell me if anything
-> is wrong in the patch or there are others way to fix the bug.
+From: Palla Raghunath <raghunathpalla.0209@gmail.com>
 
-Hello Chandradhar,
+port100_send_cmd_sync() sends a command and then sleeps in
+wait_for_completion() until the device answers. There is no timeout,
+so if the device never sends anything back, the caller sleeps forever.
 
-sorry for slow response, in general the patch looks good, thou there is few nits 
-found by Sashiko (below the line), could you check it and try to address it?
+syzbot hit this in probe, with a fake RC-S380 that enumerates fine and
+then never answers GET_COMMAND_TYPE:
 
-Thanks so much!
-David
+  INFO: task kworker/0:1:10 blocked for more than 143 seconds.
+  Workqueue: usb_hub_wq hub_event
+   wait_for_completion+0x2ca/0x5e0
+   port100_send_cmd_sync drivers/nfc/port100.c:933 [inline]
+   port100_get_command_type_mask+0x1df/0x3a0 drivers/nfc/port100.c:1018
+   port100_probe+0x694/0xba0 drivers/nfc/port100.c:1549
+   usb_probe_interface+0x788/0xe50 drivers/usb/core/driver.c:399
+
+Probe runs from hub_event() with the USB device lock held, so it's not
+only this device that gets stuck. The hub worker is stuck too, and so
+is anything else that needs that lock. In the syzbot case the process
+behind the fake device is itself waiting for that lock in
+usbdev_open(), so it can never answer, and the two wait on each other
+for good.
+
+Use wait_for_completion_timeout() instead. On timeout, stop out_urb
+first under out_urb_lock (unless a cancel ACK owns it via cmd_cancel)
+so the USB host controller cannot still reference req->data when
+port100_send_async_complete() frees the request skb, then kill in_urb
+so the command finishes with an error via cmd_complete_work. Wait for
+that completion before returning since the completion handler still
+writes to arg on the stack.
+
+Fixes: 0347a6ab300a ("NFC: port100: Commands mechanism implementation")
+Reported-by: syzbot+3decf7252f8521fa80ff@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=3decf7252f8521fa80ff
+Cc: stable@vger.kernel.org
+Signed-off-by: Palla Raghunath <raghunathpalla.0209@gmail.com>
+Co-developed-by: David Heidelberg <david@ixit.cz>
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+ drivers/nfc/port100.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/nfc/port100.c b/drivers/nfc/port100.c
+index 993cd2db74721..c521c55d1d525 100644
+--- a/drivers/nfc/port100.c
++++ b/drivers/nfc/port100.c
+@@ -1,16 +1,17 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Sony NFC Port-100 Series driver
+  * Copyright (c) 2013, Intel Corporation.
+  *
+  * Partly based/Inspired by Stephen Tiedemann's nfcpy
+  */
+ 
++#include <linux/jiffies.h>
+ #include <linux/module.h>
+ #include <linux/usb.h>
+ #include <net/nfc/digital.h>
+ 
+ #define VERSION "0.1"
+ 
+ #define SONY_VENDOR_ID		0x054c
+ #define RCS380S_PRODUCT_ID	0x06c1
+@@ -81,16 +82,18 @@ static const u8 ack_frame[PORT100_FRAME_ACK_SIZE] = {
+ #define PORT100_CMD_TYPE_IS_SUPPORTED(mask, cmd_type) \
+ 	((mask) & (0x01 << (cmd_type)))
+ #define PORT100_CMD_TYPE_0	0
+ #define PORT100_CMD_TYPE_1	1
+ 
+ #define PORT100_CMD_STATUS_OK      0x00
+ #define PORT100_CMD_STATUS_TIMEOUT 0x80
+ 
++#define PORT100_SYNC_CMD_TIMEOUT 5000
++
+ #define PORT100_MDAA_TGT_HAS_BEEN_ACTIVATED_MASK 0x01
+ #define PORT100_MDAA_TGT_WAS_ACTIVATED_MASK      0x02
+ 
+ struct port100;
+ 
+ typedef void (*port100_send_async_complete_t)(struct port100 *dev, void *arg,
+ 					      struct sk_buff *resp);
+ 
+@@ -931,17 +934,27 @@ static struct sk_buff *port100_send_cmd_sync(struct port100 *dev, u8 cmd_code,
+ 
+ 	rc = port100_send_cmd_async(dev, cmd_code, req,
+ 				    port100_send_sync_complete, &arg);
+ 	if (rc) {
+ 		dev_kfree_skb(req);
+ 		return ERR_PTR(rc);
+ 	}
+ 
+-	wait_for_completion(&arg.done);
++	if (!wait_for_completion_timeout(&arg.done,
++					 msecs_to_jiffies(PORT100_SYNC_CMD_TIMEOUT))) {
++		/* Kill out_urb first (unless a cancel ACK owns it). */
++		mutex_lock(&dev->out_urb_lock);
++		if (!dev->cmd_cancel)
++			usb_kill_urb(dev->out_urb);
++		mutex_unlock(&dev->out_urb_lock);
++
++		usb_kill_urb(dev->in_urb);
++		wait_for_completion(&arg.done);
++	}
+ 
+ 	return arg.resp;
+ }
+ 
+ static void port100_send_complete(struct urb *urb)
+ {
+ 	struct port100 *dev = urb->context;
+ 
 
 ---
+base-commit: 853aea2671a074ebb7fa8c4412f571cfbe96d7ad
+change-id: 20261229-port100-sync-cmd-timeout-f98b27920f24
 
-commit 21d753ff6071bb1a45cfb87264591e653a6d345b
-Author: Chandradhar Kumar <chandradhar.2003@gmail.com>
+Best regards,
+--  
+David Heidelberg <david@ixit.cz>
 
-nfc: pn533: fix slab-out-of-bounds read in pn533_recv_frame()
-
-This commit adds length checks in pn533_recv_frame() before accessing
-skb->data to ensure the packet is large enough for the frame header and
-payload. This prevents out-of-bounds memory reads when processing truncated
-or short USB packets.
-
-Link: https://syzkaller.appspot.com/bug?extid=93f169a8e7d66864f800
-
- > diff --git a/drivers/nfc/pn533/pn533.c b/drivers/nfc/pn533/pn533.c
- > --- a/drivers/nfc/pn533/pn533.c
- > +++ b/drivers/nfc/pn533/pn533.c
-
-[ ... ]
-
- > @@ -2200,9 +2207,12 @@ void pn533_recv_frame(struct pn533 *dev, struct 
-sk_buff *skb, int status)
- >  	}
- >
- >  	print_hex_dump_debug("PN533 RX: ", DUMP_PREFIX_NONE, 16, 1, skb->data,
- > -			     dev->ops->rx_frame_size(skb->data), false);
- > +			     skb->len, false);
- >
- > -	if (!dev->ops->rx_is_frame_valid(skb->data, dev)) {
- > +	if (skb->len < PN533_STD_FRAME_HEADER_LEN + PN533_STD_FRAME_TAIL_LEN ||
- > +	    skb->len < dev->ops->rx_header_len ||
-
-Does this new check rely on stale state that will drop valid frames?
-
-The dev->ops->rx_header_len value is dynamically updated inside
-pn533_std_rx_frame_is_valid() based on whether the received frame is standard
-or extended.
-
-If the device previously received an extended frame, rx_header_len would be
-updated to 10. If the next frame received is a standard frame with zero
-payload (total length of 9 bytes), this new check evaluates 9 < 10 and
-incorrectly drops the valid standard frame before rx_is_frame_valid() has a
-chance to reset the header length back to 7.
-
-Additionally, can reading dev->ops->rx_header_len here cause race conditions
-between multiple NFC devices?
-
-The dev->ops pointer references a globally shared static structure for all
-standard PN533 devices, as assigned during initialization:
-
-drivers/nfc/pn533/pn533.c:pn53x_common_init() {
-     ...
-     priv->ops = &pn533_std_frame_ops;
-     ...
-}
-
-Because pn533_std_rx_frame_is_valid() mutates this global structure,
-evaluating dev->ops->rx_header_len before frame validation reads a global
-variable that could be concurrently modified by another device instance
-processing an extended frame, potentially corrupting frame processing across
-all connected devices.
-
- > +	    skb->len < dev->ops->rx_frame_size(skb->data) ||
- > +	    !dev->ops->rx_is_frame_valid(skb->data, dev)) {
- >  		nfc_err(dev->dev, "Received an invalid frame\n");
- >  		dev->cmd->status = -EIO;
- >  	} else if (!pn533_rx_frame_is_cmd_response(dev, skb->data)) {
-
-
-
-> 
-> Thanks.
->> Signed-off-by: Chandradhar Kumar <chandradhar.2003@gmail.com>
->> ---
->>   drivers/nfc/pn533/pn533.c | 14 ++++++++++++--
->>   1 file changed, 12 insertions(+), 2 deletions(-)
->>
->> diff --git a/drivers/nfc/pn533/pn533.c b/drivers/nfc/pn533/pn533.c
->> index b0133e51dce9..c730a84f1c62 100644
->> --- a/drivers/nfc/pn533/pn533.c
->> +++ b/drivers/nfc/pn533/pn533.c
->> @@ -2193,6 +2193,13 @@ void pn533_recv_frame(struct pn533 *dev, struct sk_buff *skb, int status)
->>   		goto sched_wq;
->>   	}
->>   
->> +	if (skb->len < PN533_STD_FRAME_ACK_SIZE) {
->> +		nfc_err(dev->dev, "Received a too short frame\n");
->> +		dev->cmd->status = -EIO;
->> +		dev_kfree_skb(skb);
->> +		goto sched_wq;
->> +	}
->> +
->>   	if (pn533_rx_frame_is_ack(skb->data)) {
->>   		dev_dbg(dev->dev, "%s: Received ACK frame\n", __func__);
->>   		dev_kfree_skb(skb);
->> @@ -2200,9 +2207,12 @@ void pn533_recv_frame(struct pn533 *dev, struct sk_buff *skb, int status)
->>   	}
->>   
->>   	print_hex_dump_debug("PN533 RX: ", DUMP_PREFIX_NONE, 16, 1, skb->data,
->> -			     dev->ops->rx_frame_size(skb->data), false);
->> +			     skb->len, false);
->>   
->> -	if (!dev->ops->rx_is_frame_valid(skb->data, dev)) {
->> +	if (skb->len < PN533_STD_FRAME_HEADER_LEN + PN533_STD_FRAME_TAIL_LEN ||
->> +	    skb->len < dev->ops->rx_header_len ||
->> +	    skb->len < dev->ops->rx_frame_size(skb->data) ||
->> +	    !dev->ops->rx_is_frame_valid(skb->data, dev)) {
->>   		nfc_err(dev->dev, "Received an invalid frame\n");
->>   		dev->cmd->status = -EIO;
->>   	} else if (!pn533_rx_frame_is_cmd_response(dev, skb->data)) {
->> -- 
->> 2.56.0
->>
 
