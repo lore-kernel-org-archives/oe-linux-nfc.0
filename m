@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798569999;
-	b=Oyp51brkFuBzGcRj0iaA884VJZAc7unroSQgjMMmYzi4dy/lWTF7gmSH9AmEGm8e/HLh
-	 dwVw8cE9B3jU+ZL3Ga4sfbtz7U/C3UFjX1iclCiVgdt3ZNPEE394vL0y197A5CmFCf/SS
-	 WzYgiOuZ4KmgYsMYe4VxZYuYCKjP/qPlkL5/SytIZSIQTKI8K80Ci8UZqDgJPHxa2Iii5
-	 32/IbVLZ4mHR2GBV8fx5DjUEs8VJmH53VX45wtF9L+STf4lAYwsMlFVlcpp9psbM/Xl3A
-	 i10Wy6vekYneqYKNCR+xiJ018eqyvtbOoI7QJq7RnIP1d9B1szrwIG2dEdUaSftBMjg==
+	t=1798570000;
+	b=woe4Ej8eOY6inDGVeo63e2Z8qUTYAT1ZvWgmJiRN6SeVoK12M/GwINydmhH1hzQ4okWS
+	 7R9IVv/ZEzE7BZHE3+LJnwNooDiHOen49oAKyf2bawc2CNnGDRC1X5sHmhF26xSQW6kAU
+	 Yn7x5p2f9A++Wkwl8Hj+Guoy7IxrCb82iQ5Ng48mPj+auoZwXxdahR+2bPHmU5o73NIFj
+	 WIN8eURHXnjOhBWM7Nd15vr2M2s/4Opa2LeH4psQLeh607CZMQgwEFZhoUFIqgi9/cu6n
+	 aCvLo0d9aABlDAOlGlV0uoojEBDpLiCDpPqcfdPgUMocIbBv9eKyQ3kUVpU9yt4fhGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798569999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798570000;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=WOkYXwAo1HPVg/lOaTV0Ecph9U32hTwXwIKyq+jlLVg=;
-	b=Ul2zy/h2S1Dg42FnEK51aeqL2tkR0Lg/9fO9LS6J1ctE41fkJFBBP66ve2iySw4JTp8H
-	 TvXLgd1uzDa3mRu+Ngnve6TDbDWZUASUQaPHYlHOR2iKmiG2GWsthXL+ibKhIy6mrE/hm
-	 8Ayp/nlhAnrqYxDW+swGgPiYuqvWpt5UlvP1BEaBtb/t/8Ll6R9WD1k+mgjdeXnvfDtz1
-	 Gg80J3GBevsEQojTtTCskXuf1PcFUZK+L83x5ZrLeKMkvtJa3S2l9nZqfJnSCK0cVfpqa
-	 v0lGa5eqCreLV0IiGlHJhP1ZG9laD4oWwhgAstv7ESDjXBk5d2ttmNWLnExIeaW10iw==
+	bh=Ys2d9XP2NYqm+M5TVUXizooUwx+g64+mD61iern+gig=;
+	b=zh3iWzXoiHh/CFJWI9gcVOaGaYF/wd27hVg3csjAsmy+FH9Sl3zqUnt5O9L+KRIA08+7
+	 m/fZYqebEyUT+r0pbeZT/RGmIk/nype9g+tVXUSX9HSqY8ff7QIqz+QxmsJCcUyo28Vxv
+	 RMNh8Emc9y/wg1MiMsuz9oJxvcMM2htLSDUF4RhOFuEj7IxS1+UApk+xiOnAZVlMOScQw
+	 OMvNg4RsuzoqnJSXZNc94ebZ2nobyVRuHbOSc/4Q5xQVn+cWCFPQ03ydnr6SjqePhi4mB
+	 ru+l0oKZq+r4q15sTh12KvoGMIhk86vjyZgNYeFwPY/uVQIEbEJMzIyfMkpttJIeZmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NET8aZz9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJ4EywUh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A954606A31F;
-	Tue, 29 Dec 2026 18:46:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF13606A68B;
+	Tue, 29 Dec 2026 18:46:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NET8aZz9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B201F000D9;
-	Tue, 29 Dec 2026 18:46:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJ4EywUh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D2731F000D9;
+	Tue, 29 Dec 2026 18:46:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798569998;
-	bh=WOkYXwAo1HPVg/lOaTV0Ecph9U32hTwXwIKyq+jlLVg=;
+	s=k20260515; t=1798569999;
+	bh=Ys2d9XP2NYqm+M5TVUXizooUwx+g64+mD61iern+gig=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NET8aZz9fXERO6xgGlEtdDxs03w/77DYZaY1wJzLmvhTvlFDcHNSipZrNyKgQcrS0
-	 aK1qqvbdf8keD58g1XZqja+PBH3vxLgn6kJzKlK/u7+wPdGSCw8X6yVIMdjbjNYRYr
-	 tUAjnY9wwoDyDrFI8ZIvQ+5h1LWI9zmhKI1pgiTGkgcgV5of/idhSJLX3W/KsSddjP
-	 RD/2JPMbgrH2/0CeP+BHUO1XSu3N4QHYVG1MYfkaaZY3szaG9Zf4lUHazKqtBSqL2K
-	 8cfDL4vA75v3+ztT5kiYapwYgYm5VpLDR4XncgJ0HH/WgGnLxp761OCHL1BqtS3OxD
-	 lraLoghdd5xcg==
-Subject: Re: [PATCH net 1/3] nfc: nci: cancel msg_rx_work and purge queues on
- HCI teardown
+	b=ZJ4EywUhAK+hYgK669r9YPAeKFyAUvCYNJLS7og3O6kSUvCW0ApJe5Py8dpxJ+eOI
+	 f6yg2Sc0zz6DSp4/IBcu0ooymc6HnexxE2HtwTZ4y1dRUCDCky/IF3FkfIrm/cd83z
+	 eLTbM0cz0VTo9HyxB0RJLP6xmvO/snIqjUFxfynBz7CMB2RCUbMHoCQgjfE8AHzsgs
+	 4JAR3aSUETavTi6Cts+nPJamm5THVtQR0mBU9CuoEmiVcB+pNBR2AKPkZWMLfM96N7
+	 hodhndti19QuOQU4FMGFI9t7wSrOD+QM4MyQXBaNrngAWg86YbwR5pLY1MjHVlyvt4
+	 niY26CVSSxhnA==
+Subject: Re: [PATCH net 2/3] nfc: nci: purge rx_hcp_frags on reassembly
+ allocation failure
 From: netdev-bot+sashiko@kernel.org
 To: congnt264@gmail.com
 Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  pabeni@redhat.com, willemb@google.com, horms@kernel.org,
  oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Tue, 29 Dec 2026 18:46:37 +0000
-Message-ID: <179856999764.2435140.15593998066686844261@kernel.org>
-In-Reply-To: <20261227134418.612271-1-congnt264@gmail.com>
-References: <20261227134418.612271-1-congnt264@gmail.com>
+Date: Tue, 29 Dec 2026 18:46:38 +0000
+Message-ID: <179856999880.2435140.12845514386045665839@kernel.org>
+In-Reply-To: <20261227134418.612271-2-congnt264@gmail.com>
+References: <20261227134418.612271-2-congnt264@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:oe-linux-nfc+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (4) · Medium: 1 · Low: 1
+Critical: 0 (1) · High: 1 (2) · Medium: 0 (4) · Low: 0 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,247 +76,91 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix does not close the use-after-free it targets.
-- [Medium] The new teardown code purges msg_rx_queue and rx_hcp_frags but
-  not ndev->tx_q, which msg_rx_work feeds.
-- [Low] nfc: nci: duplicated HCI teardown and direct hci_dev access in
-  core.c
+- [High] The fix is incomplete.
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but HCI over NCI
-  reception is gated on a flag that HCI requests never set, so HCI…
-- [High] This problem wasn't introduced by this patch, but the st-nci
-  driver never stops its secure element timers on removal, so they can…
+- [Critical] This problem wasn't introduced by this patch, but
+  nci_core_conn_close_rsp_packet() (net/nfc/nci/rsp.c:357-376) frees the…
+- [High] This problem wasn't introduced by this patch, but it determines
+  whether the patched branch can run at all.
 - [High] This problem wasn't introduced by this patch, but
-  nci_core_conn_close_rsp_packet() (net/nfc/nci/rsp.c) frees the HCI…
-- [High] This problem wasn't introduced by this patch, but a pending HCI
-  request can be completed successfully by a message that is not its…
+  nci_req_complete() completes whatever request is pending, with no lock…
+- [Medium] This problem wasn't introduced by this patch, but
+  nfc_hci_recv_from_llc() in net/nfc/hci/core.c has the same defect.
+- [Medium] This problem wasn't introduced by this patch, but
+  nci_hci_data_received_cb() leaks the skb it is given when err is non-…
+- [Medium] This problem wasn't introduced by this patch, but HCI response
+  skbs stored in conn_info->rx_skb are leaked whenever the requester…
+- [Medium] This problem wasn't introduced by this patch, but HCI event
+  skbs are leaked when the driver handler does not consume them.
+- [Low] This problem wasn't introduced by this patch, but the -ENOMEM
+  passed to nci_req_complete() on the patched branch…
 
 --
 
-nfc: nci: cancel msg_rx_work and purge queues on HCI teardown
+nfc: nci: purge rx_hcp_frags on reassembly allocation failure
 
-This commit cancels hdev->msg_rx_work and purges msg_rx_queue and
-rx_hcp_frags in nci_unregister_device() after rx_wq is destroyed, and again
-in nci_hci_deallocate() before hci_dev is freed. The goal is to prevent
-msg_rx_work from touching ndev, conn_info and hci_dev after they are torn
-down, and to avoid leaking queued skbs.
+This commit purges ndev->hci_dev->rx_hcp_frags in nci_hci_data_received_cb()
+when nfc_alloc_recv_skb() fails for the reassembled HCP message. Before this
+change, the queued fragments stayed on the list and were prepended to the
+next HCP message.
 
-> diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
-> index 73e3a96470ace..baebfb5b5c556 100644
-> --- a/net/nfc/nci/core.c
-> +++ b/net/nfc/nci/core.c
-> @@ -1331,6 +1331,11 @@ void nci_unregister_device(struct nci_dev *ndev)
->  
->  	destroy_workqueue(ndev->cmd_wq);
->  	destroy_workqueue(ndev->rx_wq);
-> +	if (ndev->hci_dev) {
-> +		cancel_work_sync(&ndev->hci_dev->msg_rx_work);
-
-[Severity: Low]
-This isn't a functional bug, but could this teardown live in a helper in
-net/nfc/nci/hci.c instead of being open-coded in core.c?
-
-The patch adds the same sequence twice, once here in
-nci_unregister_device() and once in nci_hci_deallocate(): the hci_dev
-NULL check, cancel_work_sync() on msg_rx_work, and skb_queue_purge() on
-msg_rx_queue and rx_hcp_frags. If another work item or queue is added to
-struct nci_hci_dev later, both copies have to be updated, and missing
-one could bring back the kind of use-after-free or skb leak that this
-patch is fixing.
-
-Before this change, core.c also never touched those struct nci_hci_dev
-members directly. Their setup and lifetime were handled in hci.c, through
-nci_hci_allocate() and nci_hci_deallocate().
-
-Would a small helper, for example nci_hci_cleanup(ndev), work here? It
-could be defined in hci.c, declared in include/net/nfc/nci_core.h, and
-called from both nci_unregister_device() and nci_hci_deallocate().
-
-[Severity: High]
-Can a msg_rx_work instance that runs before this cancel_work_sync() still
-lead to a use-after-free of ndev, through data_timer?
-
-The last deletion of data_timer on the unregister path is in
-nci_close_device():
-
-net/nfc/nci/core.c:nci_close_device() {
-    ...
-	timer_delete_sync(&ndev->cmd_timer);
-	timer_delete_sync(&ndev->data_timer);
-    ...
-}
-
-msg_rx_work is on system_wq and is not stopped at that point. If it then
-handles a queued HCP command, it always sends a reply:
-
-nci_hci_msg_rx_work()
-  nci_hci_hcp_message_rx()
-    nci_hci_cmd_received()
-      nci_hci_send_data()
-        nci_send_data()
-          skb_queue_tail(&ndev->tx_q, skb);
-          queue_work(ndev->tx_wq, &ndev->tx_work);
-
-There is no NCI_UP or NCI_UNREG check on that path, and cancel_work_sync()
-does not undo the queued tx_work.
-
-The tx_work then runs on its own, or is drained by
-destroy_workqueue(ndev->tx_wq). conn_info_list is still populated, so with
-non-zero credits nci_tx_work() re-arms the timer even if the send fails:
-
-net/nfc/nci/core.c:nci_tx_work() {
-    ...
-		nci_send_frame(ndev, skb);
-
-		mod_timer(&ndev->data_timer,
-			  jiffies + msecs_to_jiffies(NCI_DATA_TIMEOUT));
-    ...
-}
-
-Nothing deletes data_timer after this, and nci_free_device() ends with
-kfree(ndev). When the timer expires, nci_data_timer() would do a set_bit()
-on the freed ndev->flags and a queue_work() on the destroyed rx_wq.
-
-Would it make sense to call timer_shutdown_sync(&ndev->data_timer) in the
-unregister path before rx_wq is destroyed, so later mod_timer() calls have
-no effect?
-
-Alternatively, once rx_wq is quiesced, could msg_rx_work be cancelled and
-tx_wq flushed before a final data_timer deletion, while rx_wq still exists?
-
-[Severity: High]
-This is a pre-existing issue, but can the st-nci secure element timers fire
-after ndev and the driver data are freed?
-
-msg_rx_work can arm bwi_timer when the controller sends a WTX request:
-
-drivers/nfc/st-nci/se.c:st_nci_hci_apdu_reader_event_received() {
-    ...
-	case ST_NCI_EVT_WTX_REQUEST:
-		mod_timer(&info->se_info.bwi_timer, jiffies +
-			  msecs_to_jiffies(info->se_info.wt_timeout));
-    ...
-}
-
-st_nci_se_io() also arms bwi_timer, and se_active_timer is armed by
-st_nci_control_se() and st_nci_hci_admin_event_received().
-
-The new cancel_work_sync() stops msg_rx_work from re-arming these timers, but
-not a timer that is already pending. On removal, ndlc_remove() deletes only
-t1_timer and t2_timer, and then:
-
-drivers/nfc/st-nci/core.c:st_nci_remove() {
-    ...
-	ndlc_close(info->ndlc);
-
-	nci_unregister_device(ndev);
-	nci_free_device(ndev);
-}
-
-If bwi_timer expires after that, st_nci_se_wt_timeout() passes the freed
-info->ndlc->ndev to nci_hci_send_event(). The timer is also embedded in
-info, which is devm-allocated and released after remove.
-
-st_nci_se_deinit() looks like the intended cleanup, but it has no callers.
-Calling it as written would not be enough, because it deletes bwi_timer only
-if bwi_active is set, and the WTX path does not set that flag.
-
-Could both timers be shut down unconditionally after msg_rx_work is cancelled
-and before ndev is freed?
-
-> +		skb_queue_purge(&ndev->hci_dev->msg_rx_queue);
-> +		skb_queue_purge(&ndev->hci_dev->rx_hcp_frags);
-> +	}
->  	destroy_workqueue(ndev->tx_wq);
-
-[Severity: Medium]
-Should ndev->tx_q be purged here as well?
-
-nci_close_device() purges tx_q while msg_rx_work can still run. If
-msg_rx_work handles an HCP command after that purge and before the new
-cancel_work_sync(), nci_hci_cmd_received()->nci_hci_send_data()->
-nci_send_data() appends a reply skb to tx_q.
-
-nci_tx_work() dequeues only while the connection has credits:
-
-net/nfc/nci/core.c:nci_tx_work() {
-    ...
-	while (atomic_read(&conn_info->credits_cnt)) {
-		skb = skb_dequeue(&ndev->tx_q);
-    ...
-}
-
-If the controller has not returned any credits, the reply skb is still on
-tx_q when destroy_workqueue(ndev->tx_wq) returns. Neither
-nci_unregister_device() nor nci_free_device() purges tx_q after this, so
-does the skb leak when nci_free_device() calls kfree(ndev)?
-
-Adding skb_queue_purge(&ndev->tx_q) after destroy_workqueue(ndev->tx_wq)
-would address this.
-
->  
->  	list_for_each_entry_safe(conn_info, n, &ndev->conn_info_list, list) {
 > diff --git a/net/nfc/nci/hci.c b/net/nfc/nci/hci.c
-> index c03e8a0bd3bd6..98fcb4b919100 100644
+> index 98fcb4b919100..57fac07c6d9af 100644
 > --- a/net/nfc/nci/hci.c
 > +++ b/net/nfc/nci/hci.c
-> @@ -801,5 +801,11 @@ struct nci_hci_dev *nci_hci_allocate(struct nci_dev *ndev)
->  
->  void nci_hci_deallocate(struct nci_dev *ndev)
->  {
-> +	if (!ndev->hci_dev)
-> +		return;
-> +
-> +	cancel_work_sync(&ndev->hci_dev->msg_rx_work);
+> @@ -464,6 +464,7 @@ void nci_hci_data_received_cb(void *context,
+>  		hcp_skb = nfc_alloc_recv_skb(NCI_HCI_HCP_PACKET_HEADER_LEN +
+>  					     msg_len, GFP_KERNEL);
+>  		if (!hcp_skb) {
+> +			skb_queue_purge(&ndev->hci_dev->rx_hcp_frags);
 
 [Severity: High]
-This isn't a bug introduced by this patch, but can a pending HCI request be
-completed by a message that is not its response, leaving the requester to
-dereference a NULL or stale conn_info->rx_skb?
+Can rx_hcp_frags still be left populated through the other exits? The commit
+message says the aim is to avoid fragments being "prepended to the next HCP
+message", but two earlier returns in nci_hci_data_received_cb() keep any
+fragments that are already queued:
 
-nci_hci_send_cmd(), nci_hci_set_param() and nci_hci_get_param() all use
-rx_skb without a NULL check once nci_request() returns NCI_STATUS_OK:
-
-net/nfc/nci/hci.c:nci_hci_get_param() {
+net/nfc/nci/hci.c:nci_hci_data_received_cb() {
     ...
-	if (r == NCI_STATUS_OK) {
-		message = (struct nci_hcp_message *)conn_info->rx_skb->data;
+	if (err) {
+		nci_req_complete(ndev, err);
+		return;
+	}
+
+	if (!pskb_may_pull(skb, NCI_HCI_HCP_PACKET_HEADER_LEN)) {
+		kfree_skb(skb);
+		return;
+	}
     ...
 }
 
-For HCI connections only nci_hci_resp_received() sets rx_skb. However,
-nci_hci_hcp_message_rx(), called from msg_rx_work, ends with
-nci_req_complete(ndev, NCI_STATUS_OK) for commands and events too.
+With a non-final fragment queued, the err branch can be reached on the HCI
+connection from:
 
-NCI control responses such as NFCEE_MODE_SET_RSP also complete whatever
-request is pending, using a status supplied by the controller.
+  - nci_add_rx_data_frag() in net/nfc/nci/data.c, with -ENOMEM when
+    skb_cow_head() fails. This is also a reassembly allocation failure.
+  - nci_core_conn_intf_error_ntf_packet() in net/nfc/nci/ntf.c, with -EIO.
+  - nci_rx_work() in net/nfc/nci/core.c, with -ETIMEDOUT when cur_conn_id is
+    the HCI connection.
 
-If no HCI response has arrived yet, rx_skb is NULL. For example, during
-nci_hci_dev_session_init(), one unsolicited NFCEE_MODE_SET_RSP with status 0
-can complete the open-pipe request, and a second can complete the request
-sent by nci_hci_get_param().
+The next complete message then finds skb_queue_len() != 0 and is merged behind
+the stale payload, so its type and instruction are parsed from old data.
 
-If an earlier response was handed out through *skb and freed by the caller,
-as nci_hci_create_pipe() does, rx_skb is dangling. Would the next false
-completion then call skb_pull() on the freed skb and return it to a caller
-that frees it again?
+nci_close_device() and nci_hci_dev_session_init() don't reset the queue
+either, so stale fragments survive a device down/up cycle. The later commit
+"nfc: nci: cancel msg_rx_work and purge queues on HCI teardown" only adds
+purges in nci_unregister_device() and nci_hci_deallocate().
 
-Could rx_skb be cleared before each request and when ownership is handed
-over, and checked for NULL, with only a matching response completing the
-request?
-
-> +	skb_queue_purge(&ndev->hci_dev->msg_rx_queue);
-> +	skb_queue_purge(&ndev->hci_dev->rx_hcp_frags);
+Would it make sense to also purge on the early returns, and at close or
+session init?
 
 [Severity: High]
-This is a pre-existing issue, but are HCI responses being dropped before
-nci_hci_data_received_cb() can add them to these queues?
+This isn't a bug introduced by this patch, but can this branch be reached
+without an unrelated RF transceive pending?
 
-HCI data packets go through nci_rx_data_packet()->nci_add_rx_data_frag()->
-nci_data_exchange_complete(). Since commit 8265a626cc14 ("nfc: nci: fix
-double completion race in nci_data_exchange_complete"), that function
-returns before the callback if NCI_DATA_EXCHANGE is clear:
+nci_data_exchange_complete() only invokes the connection callback when the
+device-wide NCI_DATA_EXCHANGE bit is set:
 
 net/nfc/nci/data.c:nci_data_exchange_complete() {
     ...
@@ -327,65 +171,209 @@ net/nfc/nci/data.c:nci_data_exchange_complete() {
     ...
 }
 
-The only place that sets the bit is the test_and_set_bit() in
-nci_transceive(), for RF exchanges. nci_hci_send_cmd(), nci_hci_open_pipe(),
-nci_hci_set_param() and nci_hci_get_param() all wait in nci_request()
-without setting it.
+The only place that sets the bit is nci_transceive() in net/nfc/nci/core.c,
+for the static RF connection. The HCI transmit path, nci_hci_send_data() ->
+nci_send_data(), never sets it.
 
-Their responses would be freed here and the requests would time out. For
-st-nci, nci_hci_dev_session_init() would fail at its first open-pipe request,
-and secure element discovery would fail with it. Unsolicited HCP commands and
-events would be dropped in the same way.
+With no transceive pending, it looks like every HCI response, event and
+fragment is freed before nci_hci_data_received_cb() runs, and requests such as
+the one in nci_hci_open_pipe() time out.
 
-If an RF exchange is in flight, does an incoming HCI packet consume the bit
-instead, so that the real RF response is discarded and its callback is never
-called?
+With a transceive pending, the HCI packet stops data_timer and clears the
+transceive's bit. The real RF response is then dropped and the transceive
+callback never runs. For rawsock, that skips the sock_put() in
+rawsock_data_exchange_complete().
 
->  	kfree(ndev->hci_dev);
+Multi-fragment reassembly would need a separate pending transceive for each
+fragment. The commit message doesn't mention this dependency.
+
+The check appears to come from commit 8265a626cc14 ("nfc: nci: fix double
+completion race in nci_data_exchange_complete"). Should it apply only to the
+RF connection?
+
+[Severity: Medium]
+This is a pre-existing issue, but does nfc_hci_recv_from_llc() need the same
+purge? It also queues the final fragment before an allocation that can fail:
+
+net/nfc/hci/core.c:nfc_hci_recv_from_llc() {
+    ...
+		skb_queue_tail(&hdev->rx_hcp_frags, skb);
+    ...
+		if (hcp_skb == NULL) {
+			nfc_hci_failure(hdev, -ENOMEM);
+			return;
+		}
+    ...
+}
+
+nfc_hci_failure() doesn't touch rx_hcp_frags, so when nfc_alloc_recv_skb()
+fails the fragments stay queued and are prepended to the next HCP message.
+
+Could a companion patch add skb_queue_purge(&hdev->rx_hcp_frags) there?
+
+>  			nci_req_complete(ndev, -ENOMEM);
+
+[Severity: Low]
+This is a pre-existing issue, but does the waiter ever see -ENOMEM here?
+
+__nci_request() in net/nfc/nci/core.c converts the stored result:
+
+	case NCI_REQ_DONE:
+		rc = nci_to_errno(ndev->req_result);
+		break;
+
+nci_to_errno() takes a __u8 NCI status code, so -ENOMEM is truncated to 0xf4,
+matches no known status and is returned as -ENOSYS.
+
+The negative errno values passed from the err branch at the top of
+nci_hci_data_received_cb() go through the same conversion.
 
 [Severity: High]
-This isn't a bug introduced by this patch, but can hci_dev->conn_info point
-to freed memory while hci_dev is still in use?
+This isn't a bug introduced by this patch, but how does nci_req_complete()
+know that the pending request is the one being completed? It takes no lock and
+completes whatever is pending:
 
-nci_core_conn_close_rsp_packet() frees the conn_info matching
-ndev->cur_conn_id. It clears ndev->rf_conn_info on a match, but not
-hci_dev->conn_info:
+net/nfc/nci/core.c:nci_req_complete() {
+	if (ndev->req_status == NCI_REQ_PEND) {
+		ndev->req_result = result;
+		ndev->req_status = NCI_REQ_DONE;
+		complete(&ndev->req_completion);
+	}
+}
+
+In this branch, a pending request fails with -ENOMEM even if the lost message
+was an event or a command.
+
+The opposite case looks worse. nci_hci_send_cmd(), nci_hci_set_param() and
+nci_hci_get_param() treat NCI_STATUS_OK as proof that a response was stored:
+
+	if (r == NCI_STATUS_OK) {
+		message = (struct nci_hcp_message *)conn_info->rx_skb->data;
+
+Unrelated completions with an OK status can come from:
+
+  - nci_core_set_config_rsp_packet() in net/nfc/nci/rsp.c, for an unsolicited
+    response.
+  - nci_rf_deactivate_ntf_packet() in net/nfc/nci/ntf.c.
+  - the unconditional nci_req_complete() at the end of
+    nci_hci_hcp_message_rx(), which runs for every HCP type and is a second
+    completion for responses.
+
+rx_skb is NULL until the first HCI response arrives. If the controller answers
+the open-pipe request and then the nci_hci_get_param() request in
+nci_hci_dev_session_init() with CORE_SET_CONFIG_RSP status 0, can
+nci_hci_get_param() dereference a NULL rx_skb?
+
+Nothing in hci.c clears rx_skb after nci_hci_create_pipe() or
+nci_hci_dev_session_init() frees the skb. Can a later unmatched OK completion
+also lead to a use of the freed skb?
+
+[Severity: Critical]
+This is a pre-existing issue, but can ndev->hci_dev->conn_info be left
+pointing to freed memory?
+
+nci_core_conn_close_rsp_packet() frees the conn_info for cur_conn_id and only
+clears the cached RF pointer:
 
 net/nfc/nci/rsp.c:nci_core_conn_close_rsp_packet() {
     ...
+		if (conn_info) {
 			list_del(&conn_info->list);
 			if (conn_info == ndev->rf_conn_info)
 				ndev->rf_conn_info = NULL;
 			devm_kfree(&ndev->nfc_dev->dev, conn_info->dest_params);
 			devm_kfree(&ndev->nfc_dev->dev, conn_info);
-    ...
+		}
+	}
 	nci_req_complete(ndev, status);
 }
 
-nci_rsp_packet() accepts a CORE_CONN_CLOSE_RSP even if no close was
-requested, and nci_send_data() sets cur_conn_id to the HCI connection on
-every HCI transmit. That seems to allow this sequence without a tight race:
+nci_send_data() sets cur_conn_id to the HCI connection when an HCI request is
+sent, and nci_rsp_packet() doesn't check that a close command is outstanding.
 
-nci_hci_get_param()
-  conn_info = ndev->hci_dev->conn_info;
-  nci_request() sends the request and waits
+If the controller sends an unsolicited CORE_CONN_CLOSE_RSP with status OK
+while an HCI request is pending, the HCI conn_info is freed and the request
+completes with success. The waiting nci_hci_send_cmd(), nci_hci_set_param() or
+nci_hci_get_param() then reads conn_info->rx_skb from the freed object.
 
-rx_work
-  nci_core_conn_close_rsp_packet() with status OK
-    frees conn_info
-    nci_req_complete() completes the request with success
+Later HCI calls also pass their !conn_info check with the dangling pointer.
 
-nci_hci_get_param()
-  reads conn_info->rx_skb from freed memory
+Should hci_dev->conn_info be cleared here in the same way as rf_conn_info?
+Clearing it alone wouldn't cover a waiter that already loaded the pointer.
 
-Later HCI calls would also load the stale hci_dev->conn_info, and the NULL
-check in nci_hci_send_data() does not catch it.
+[Severity: Medium]
+This is a pre-existing issue, but does nci_hci_data_received_cb() leak the
+incoming skb when err is non-zero?
 
-msg_rx_work has the same exposure. nci_hci_send_data() reads
-hci_dev->conn_info and nci_send_data() walks conn_info_list, with no lock
-against rx_work, which runs on a different workqueue.
+nci_add_rx_data_frag() in net/nfc/nci/data.c can forward a valid skb together
+with an error:
 
->  }
+	if (status) {
+		err = status;
+		goto exit;
+	}
+
+nci_data_exchange_complete() passes both to the callback and doesn't free the
+skb afterwards. The err branch in nci_hci_data_received_cb() then returns
+without calling kfree_skb(skb).
+
+This can happen when target_active_prot is MIFARE, JEWEL, FELICA or ISO15693
+and a transceive is pending. nci_rx_data_packet() then takes the last payload
+byte as a status without checking conn_id, so a non-zero last byte in an HCI
+packet is treated as an error.
+
+Since kfree_skb(NULL) is safe, could the err branch free skb unconditionally?
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but who frees the response skb
+stored in conn_info->rx_skb?
+
+nci_hci_resp_received() in net/nfc/nci/hci.c overwrites the pointer without
+freeing the previous response:
+
+	conn_info->rx_skb = skb;
+
+Several requesters never free the response or hand it to their caller:
+
+  - nci_hci_set_param() parses it but doesn't free it.
+  - nci_hci_open_pipe() ignores it.
+  - nci_hci_send_cmd() and nci_hci_get_param() only pass it on when
+    (!r && skb), so it is lost on an HCI error or when the caller passes NULL,
+    as nci_hci_clear_all_pipes() and nci_hci_delete_pipe() do.
+
+Does each of these leak one skb per delivered response?
+
+[Severity: Medium]
+This is a pre-existing issue, but are HCI event skbs leaked when the driver
+handler doesn't consume them?
+
+nci_hci_hcp_message_rx() hands the skb to nci_hci_event_received() and never
+frees it. For a hot-plug event on the st-nci admin gate, the call chain is:
+
+nci_hci_msg_rx_work()
+  nci_hci_hcp_message_rx()
+    nci_hci_event_received()
+      st_nci_hci_event_received()
+        st_nci_hci_admin_event_received()
+
+Nothing on that path calls kfree_skb().
+
+Other paths in drivers/nfc/st-nci/se.c look similar:
+
+  - st_nci_hci_event_received() has no default case for unknown gates and
+    ignores the return values of its sub-handlers.
+  - st_nci_hci_apdu_reader_event_received() and
+    st_nci_hci_connectivity_event_received() return 1 for unknown events
+    without freeing the skb.
+  - st_nci_hci_connectivity_event_received() also returns -EPROTO and -ENOMEM
+    without freeing it, although its comment says the skb is consumed for
+    return values <= 0.
+
+nci_hci_event_received() also drops the skb if ops->hci_event_received is
+NULL, though no in-tree driver appears to reach that case.
+
+>  			return;
+>  		}
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227134418.612271-1-congnt264%40gmail.com
